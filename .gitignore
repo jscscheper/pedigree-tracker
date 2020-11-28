@@ -16,9 +16,6 @@ dist/
 # Log files
 *.log
 
-# Package files
-*.jar
-
 # Maven
 target/
 dist/
@@ -47,4 +44,18 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+
+# Gradle
+.gradle
+/.idea
+/gradle
+/build
+gradlew
+gradlew.bat
+CLIdemo.iml
+
+# Other extensions
+*.class
+*.log
+*.jar
 
