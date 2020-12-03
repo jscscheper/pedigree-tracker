@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet(name = "HomeServlet", urlPatterns = "/Home", loadOnStartup = 1)
+@WebServlet(name = "HomeServlet", urlPatterns = "/home", loadOnStartup = 1)
 public class HomeServlet extends HttpServlet {
     @Override
     public void init() throws ServletException {
