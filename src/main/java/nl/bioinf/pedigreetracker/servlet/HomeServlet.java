@@ -15,7 +15,6 @@ import java.io.IOException;
 public class HomeServlet extends HttpServlet {
     @Override
     public void init() throws ServletException {
-        System.out.println("Initializing Thymeleaf template engine");
         final ServletContext servletContext = this.getServletContext();
         WebConfig.createTemplateEngine(servletContext);
     }
@@ -24,12 +23,12 @@ public class HomeServlet extends HttpServlet {
     public void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         process(request, response);
     }
+
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException{
         process(request, response);
     }
-    public void process(HttpServletRequest request, HttpServletResponse response)
-            throws IOException {
-        //this step is optional; standard settings also suffice
+
+    public void process(HttpServletRequest request, HttpServletResponse response) throws IOException {
         WebConfig.configureResponse(response);
         WebContext ctx = new WebContext(
                 request,
@@ -38,6 +37,6 @@ public class HomeServlet extends HttpServlet {
                 request.getLocale());
 
         WebConfig.createTemplateEngine(getServletContext())
-                .process("Home", ctx, response.getWriter());
+                .process("home", ctx, response.getWriter());
     }
 }

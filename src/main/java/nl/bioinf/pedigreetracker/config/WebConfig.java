@@ -13,14 +13,12 @@ public class WebConfig {
         templateResolver.setPrefix("/WEB-INF/templates/");
         templateResolver.setSuffix(".html");
         templateResolver.setCacheTTLMs(3600000L);
-        // Cache is set to true by default.
-        // Set to false if you want templates to be automatically
-        // updated when modified.
         templateResolver.setCacheable(true);
         TemplateEngine templateEngine = new TemplateEngine();
         templateEngine.setTemplateResolver(templateResolver);
         return templateEngine;
     }
+
     /**
      * Configures the response in a standard way.
      * @param response
