@@ -1,0 +1,27 @@
+<!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thymeleaf Starter</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <script src="/js/go-debug.js"></script>
+    <script type="text/javascript" src="/js/TestGraph.js"></script>
+</head>
+<body>
+<table>
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Year of release</th>
+        <th>IMDB rating</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="individual:${individuals}">
+        <td th:text="${individual.firstName}">_name_</td>
+        <td th:text="${individual.gender}">_gender_</td>
+        <td th:text="${individual.phenotype}">_phenotype_</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

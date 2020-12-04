@@ -19,8 +19,8 @@ dependencies {
     // JUnit5
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
-    implementation ''
-    compile group: 'mysql', name: 'mysql-connector-java', version: '5.1.6'
+    //implementation ''
+    //compile group: 'mysql', name: 'mysql-connector-java', version: '5.1.6'
 }
 
 test {

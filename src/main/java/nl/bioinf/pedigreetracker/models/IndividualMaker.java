@@ -4,17 +4,18 @@ public class IndividualMaker {
     private char identifier; // VB A of simpelweg 1; relatie dan A-B of 1-2
     private String firstName;
     private String lastName;
-    private char gender;
+    private boolean gender;
     private boolean phenotype;
     private boolean deceased;
     private String father;
     private String mother;
     private String relationship; // Arraylist met relationship, as in: relationship = ['partner' : [A-B],
-    //                                                    'children : [C-D-E] ]
+    //                                                    'children' : [C-D-E] ]
     // Hier een string en later in een array stoppen?
 
-    public IndividualMaker(char identifier, String firstName, String lastName, char gender, boolean phenotype,
-                           boolean deceased, String father, String mother, String relationship) {
+    public IndividualMaker(char identifier, String firstName, String lastName, boolean gender,
+                           boolean phenotype, boolean deceased, String father, String mother,
+                           String relationship) {
         this.identifier = identifier;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -24,7 +25,6 @@ public class IndividualMaker {
         this.father = father;
         this.mother = mother;
         this.relationship = relationship; // Ergens anders definieren?
-
     }
 
     public void setIdentifier(char identifier) {
@@ -39,7 +39,7 @@ public class IndividualMaker {
         this.lastName = lastName;
     }
 
-    public void setGender(char gender) {
+    public void setGender(boolean gender) {
         this.gender = gender;
     }
 
@@ -75,7 +75,7 @@ public class IndividualMaker {
         return lastName;
     }
 
-    public char getGender() {
+    public boolean getGender() {
         return gender;
     }
 
