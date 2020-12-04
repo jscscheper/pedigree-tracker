@@ -38,10 +38,10 @@ public class PedigreeServlet extends HttpServlet {
                 request.getServletContext(),
                 request.getLocale());
 
+        ctx.setVariable("individuals", InstanceMaker.getAllIndividuals());
+
         WebConfig.createTemplateEngine(getServletContext())
                 .process("pedigree", ctx, response.getWriter());
-
-        ctx.setVariable("individuals", InstanceMaker.getAllIndividuals());
     }
 }
 
