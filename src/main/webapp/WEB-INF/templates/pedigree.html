@@ -7,24 +7,46 @@
     <script type="text/javascript" src="/js/TestGraph.js"></script>
 </head>
 <body>
+
 <table>
     <thead>
     <tr>
-        <th>Title</th>
-        <th>Year of release</th>
-        <th>IMDB rating</th>
+        <th>Full name</th>
+        <th>Gender</th>
+        <th>Deceased</th>
+        <th>Father</th>
+        <th>Mother</th>
+        <th>Phenotype</th>
+        <th>Relationship</th>
     </tr>
     </thead>
     <tbody>
     <tr th:each="individual:${individuals}">
-        <td th:text="${individual.firstName}">_name_</td>
-        <td th:text="${individual.gender}">_gender_</td>
-        <td th:text="${individual.phenotype}">_phenotype_</td>
+        <td th:text="${individual.firstName} + ' ' + ${individual.lastName}">_name_</td>
+        <td th:text="${individual.gender}">_gender_</td> <!-- Adjust to slide format -->
+        <td th:text="${individual.deceased}">_deceased_</td> <!-- Adjust to checkbox format -->
+        <td th:text="${individual.father}">_mother_</td> <!-- Only here for test purposes -->
+        <td th:text="${individual.mother}">_father_</td> <!-- Only here for test purposes -->
+        <td th:text="${individual.phenotype}">_phenotype_</td> <!-- Adjust to checkbox format -->
+        <td th:text="${individual.relationship}">_relationship_</td> <!-- Only here for test purposes -->
     </tr>
     </tbody>
 </table>
 
-<div id="myDiagramDiv" style="border: solid 1px blue; width:400px; height:150px"></div>
+<!-- Temp form -->
+<form action="#" th:action="@{/pedigree}" th:object="${individuals}" method="POST">
+    <input type="text" th:field="*{firstName}" placeholder="First name" />
+    <input type="text" th:field="*{lastName}" placeholder="Last name" />
+    <input type="text" th:field="*{gender}" placeholder="Gender" />
+    <input type="text" th:field="*{deceased}" placeholder="Deceased" />
+    <input type="text" th:field="*{father}" placeholder="Father" />
+    <input type="text" th:field="*{mother}" placeholder="Mother" />
+    <input type="text" th:field="*{phenotype}" placeholder="Phenotype" />
+    <input type="text" th:field="*{relationship}" placeholder="Relationship" />
+    <button> Submit!</button>
+</form>
+
+<div id="myDiagramDiv" style="border: solid 1px blue; width:600px; height:150px"></div>
 <script type="text/javascript" src="/js/TestGraph.js"></script>
 </body>
 </html>
