@@ -1,7 +1,6 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
-import nl.bioinf.pedigreetracker.models.IndividualMaker;
 import nl.bioinf.pedigreetracker.models.InstanceMaker;
 import org.thymeleaf.context.WebContext;
 
