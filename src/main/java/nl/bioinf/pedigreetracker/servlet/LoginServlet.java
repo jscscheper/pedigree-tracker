@@ -1,9 +1,10 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
+import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
-import javax.servlet.ServletContext;
+import javax.servlet.ServletConfig;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -11,32 +12,48 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet(name = "LoginServlet", urlPatterns = "/login", loadOnStartup = 1)
+@WebServlet(name = "LoginServlet",
+        urlPatterns = "/login")
+
 public class LoginServlet extends HttpServlet {
+    private TemplateEngine templateEngine;
+
     @Override
     public void init() throws ServletException {
-        final ServletContext servletContext = this.getServletContext();
-        WebConfig.createTemplateEngine(servletContext);
+        System.out.println("[Login] Running...");
+        this.templateEngine = WebConfig.getTemplateEngine();
     }
 
-    private static final long serialVersionUID = 1L;
-    public void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        process(request, response);
+    @Override
+    public void init(ServletConfig config) throws ServletException {
+        super.init();
+        System.out.println("[Login] Running with init...");
     }
 
-    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException{
-        process(request, response);
+    @Override
+    public void destroy() {
+        super.destroy();
+        System.out.println("[Login] Shutting down...");
     }
 
-    public void process(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         WebConfig.configureResponse(response);
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
                 request.getLocale());
-
-        WebConfig.createTemplateEngine(getServletContext())
-                .process("login", ctx, response.getWriter());
+        templateEngine.process("login", ctx, response.getWriter());
     }
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        WebConfig.configureResponse(response);
+        WebContext ctx = new WebContext(
+                request,
+                response,
+                request.getServletContext(),
+                request.getLocale());
+        templateEngine.process("login", ctx, response.getWriter());
+    }
+
 }

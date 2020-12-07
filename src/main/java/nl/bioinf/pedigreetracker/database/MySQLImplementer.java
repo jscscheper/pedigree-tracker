@@ -1,0 +1,114 @@
+package nl.bioinf.pedigreetracker.database;
+
+import nl.bioinf.pedigreetracker.models.Role;
+import nl.bioinf.pedigreetracker.models.User;
+
+import javax.xml.crypto.Data;
+import java.sql.*;
+import java.util.HashMap;
+import java.util.Map;
+
+public final class MySQLImplementer implements DatabaseInterface {
+    private static final String GET_USER = "get_user";
+    private static final String INSERT_USER = "insert_user";
+    private final String url;
+    private final String dbUser;
+    private final String dbPassword;
+    private Connection connection;
+    private Map<String, PreparedStatement> preparedStatements = new HashMap<>();
+    private static MySQLImplementer uniqueInstance;
+
+    private MySQLImplementer(String url, String dbUser, String dbPassword) {
+        this.url = url;
+        this.dbUser = dbUser;
+        this.dbPassword = dbPassword;
+    }
+
+    public static MySQLImplementer getInstance(String url, String dbUser, String dbPassword) {
+        if (uniqueInstance == null) {
+            uniqueInstance = new MySQLImplementer(url, dbUser, dbPassword);
+        }
+        return uniqueInstance;
+    }
+
+    @Override
+    public void connect() throws DatabaseException {
+        try {
+            Class.forName("com.mysql.jdbc.Driver");
+            connection = DriverManager.getConnection(url, dbUser, dbPassword);
+            prepareStatements();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            throw new DatabaseException("We tried to connect you to the database, but something went wrong: ",
+                    ex.getCause());
+        }
+    }
+
+    private void prepareStatements() throws SQLException {
+        String fetchQuery = "SELECT * FROM Users WHERE user_name = ? AND user_password = ?";
+        PreparedStatement statement = connection.prepareStatement(fetchQuery);
+        this.preparedStatements.put(GET_USER, statement);
+        String insertQuery = "INSERT INTO Users (user_name, user_password, user_email, user_role) " +
+                " VALUES (?, ?, ?, ?)";
+        statement = connection.prepareStatement(insertQuery);
+        this.preparedStatements.put(INSERT_USER, statement);
+    }
+
+    @Override
+    public User getUser(String userName, String password) throws DatabaseException {
+        try {
+            PreparedStatement statement = this.preparedStatements.get(GET_USER);
+            statement.setString(1, userName);
+            statement.setString(2, password);
+            ResultSet result = statement.executeQuery();
+            while (result.next()) {
+                String userMail = result.getString("user_email");
+                String userIdStr = result.getString("user_id");
+                String userRoleStr = result.getString("user_role");
+                Role role = Role.valueOf(userRoleStr);
+                User user = new User(userName, userMail, password, role);
+                return user;
+            }
+            result.close();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            throw new DatabaseException("Something went wrong with loading an already existing user: ",
+                    ex.getCause());
+        }
+        return null;
+    }
+
+    @Override
+    public void insertUser(String userName, String password, String email, Role role) throws DatabaseException {
+        try {
+            PreparedStatement statement = this.preparedStatements.get(INSERT_USER);
+            statement.setString(1, userName);
+            statement.setString(2, password);
+            statement.setString(3, email);
+            statement.setString(4, role.toString());
+            statement.executeUpdate();
+            statement.close();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            throw new DatabaseException("Something went wrong with creating a new user: ", ex.getCause());
+        }
+    }
+
+    @Override
+    public void disconnect() throws DatabaseException {
+        try {
+            for(String key : this.preparedStatements.keySet()) {
+                this.preparedStatements.get(key).close();
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        finally {
+            try {
+                connection.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+}

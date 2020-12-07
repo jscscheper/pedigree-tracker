@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InstanceMaker {
-
+    // This is all for testing purposes!
     public static List<IndividualMaker> getAllIndividuals() {
         List<IndividualMaker> indiList = new ArrayList<>();
         IndividualMaker personOne = new IndividualMaker('A', "Dennis", "Scheper",

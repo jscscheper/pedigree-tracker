@@ -16,11 +16,13 @@ dependencies {
     implementation 'javax.servlet:javax.servlet-api:3.1.0'
     // Thymeleaf
     implementation 'org.thymeleaf:thymeleaf:3.0.11.RELEASE'
+    // MySQL
+    implementation 'mysql:mysql-connector-java:8.0.21'
     // JUnit5
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
-    //implementation ''
-    //compile group: 'mysql', name: 'mysql-connector-java', version: '5.1.6'
+    // .my.cnf
+    compile files('C:/Users/Dennis/Desktop/Libs/DButils-1.0.2.jar')
 }
 
 test {
