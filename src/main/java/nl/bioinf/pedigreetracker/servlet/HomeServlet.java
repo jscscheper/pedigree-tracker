@@ -5,56 +5,57 @@ import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
 import javax.servlet.ServletConfig;
+import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Locale;
 
-@WebServlet(name = "HomeServlet",
-        urlPatterns = {"/home", "/index"},
-        loadOnStartup = 1)
+@WebServlet(name = "HomeServlet", urlPatterns = "/home")
 public class HomeServlet extends HttpServlet {
     private TemplateEngine templateEngine;
 
     @Override
     public void init() throws ServletException {
-        System.out.println("[Homepage] Running...");
+        System.out.println("[HomeServlet] Running no-arg init()");
         this.templateEngine = WebConfig.getTemplateEngine();
     }
 
     @Override
     public void init(ServletConfig config) throws ServletException {
-        super.init();
-        System.out.println("[Homepage] Running with init...");
-        // Other parameters
+        super.init(config);
+        System.out.println("[HomeServlet] Running init(ServletConfig config)");
+        config.getServletContext().getInitParameter("admin_email");
     }
 
     @Override
     public void destroy() {
         super.destroy();
-        System.out.println("[Homepage] Shutting down...");
+        System.out.println("[HomeServlet] Shutting down servlet service");
     }
 
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        WebConfig.configureResponse(response);
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                request.getLocale());
+                locale);
         templateEngine.process("home", ctx, response.getWriter());
     }
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        WebConfig.configureResponse(response);
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                request.getLocale());
+                locale);
         templateEngine.process("home", ctx, response.getWriter());
     }
-
 }

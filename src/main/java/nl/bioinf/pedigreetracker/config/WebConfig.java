@@ -4,7 +4,6 @@ import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
-
 import javax.servlet.ServletContext;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
@@ -18,13 +17,13 @@ public class WebConfig implements ServletContextListener {
     @Override
     public void contextInitialized(ServletContextEvent servletContextEvent) {
         System.out.println("[WebConfig] Initializing template engine");
-        createTemplateEngine(servletContextEvent.getServletContext());
         String dbType = servletContextEvent.getServletContext().getInitParameter("db-type");
         try {
             DatabaseInitializer.initializeDataSource(dbType);
         } catch (DatabaseException e) {
-            e.printStackTrace(); // adjust
+            e.printStackTrace();
         }
+        createTemplateEngine(servletContextEvent.getServletContext());
     }
 
     @Override
@@ -39,6 +38,9 @@ public class WebConfig implements ServletContextListener {
         templateResolver.setPrefix("/WEB-INF/templates/");
         templateResolver.setSuffix(".html");
         templateResolver.setCacheTTLMs(3600000L);
+        // Cache is set to true by default.
+        // Set to false if you want templates to be automatically
+        // updated when modified.
         templateResolver.setCacheable(true);
 
         TemplateEngine templateEngine = new TemplateEngine();
@@ -54,6 +56,10 @@ public class WebConfig implements ServletContextListener {
         return templateEngine;
     }
 
+    /**
+     * Configures the response in a standard way.
+     * @param response
+     */
     public static void configureResponse(HttpServletResponse response) {
         response.setContentType("text/html;charset=UTF-8");
         response.setHeader("Pragma", "no-cache");
