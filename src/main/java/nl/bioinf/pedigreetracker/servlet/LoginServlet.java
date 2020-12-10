@@ -1,16 +1,20 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
+import nl.bioinf.pedigreetracker.database.DatabaseException;
+import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
+import nl.bioinf.pedigreetracker.database.DatabaseInterface;
+import nl.bioinf.pedigreetracker.models.User;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
 import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -37,6 +41,52 @@ public class LoginServlet extends HttpServlet {
         System.out.println("[LoginServlet] Shutting down servlet service");
     }
 
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String user = request.getParameter("username");
+        String password = request.getParameter("password");
+
+        Locale locale = request.getLocale();
+        WebContext ctx = new WebContext(
+                request,
+                response,
+                request.getServletContext(),
+                locale);
+
+        HttpSession session = request.getSession();
+        String nextPage;
+
+        if (session.getAttribute("user") == null) {
+            User userAuthenticated = authenticate(user, password);
+            if (userAuthenticated != null) {
+                session.setAttribute("user", new User(userAuthenticated.getUserName(),
+                                                            userAuthenticated.getEmail(),
+                                                            userAuthenticated.getRole()));
+                nextPage = "login";
+                response.sendRedirect("/home");
+            } else {
+                ctx.setVariable("message", "Combination of Username and password is incorrect.");
+                ctx.setVariable("message_type", "error");
+                nextPage = "login";
+            }
+        } else {
+            nextPage = "login";
+            response.sendRedirect("/home");
+        }
+        templateEngine.process(nextPage, ctx, response.getWriter());
+    }
+
+    private User authenticate(String userName, String password) {
+        final DatabaseInterface source = DatabaseInitializer.getDataSource();
+        try {
+            return source.getUser(userName, password);
+        } catch (DatabaseException ex) {
+            ex.printStackTrace();
+        }
+        // Return statement is needed here, even if it does not do anything.
+        return null;
+    }
+
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         Locale locale = request.getLocale();
@@ -45,17 +95,8 @@ public class LoginServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 locale);
-        templateEngine.process("login", ctx, response.getWriter());
-    }
-
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        Locale locale = request.getLocale();
-        WebContext ctx = new WebContext(
-                request,
-                response,
-                request.getServletContext(),
-                locale);
+        ctx.setVariable("message", "Fill out the login form!");
+        ctx.setVariable("message_type", "info");
         templateEngine.process("login", ctx, response.getWriter());
     }
 }

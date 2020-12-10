@@ -3,7 +3,6 @@ package nl.bioinf.pedigreetracker.database;
 import nl.bioinf.pedigreetracker.models.Role;
 import nl.bioinf.pedigreetracker.models.User;
 
-import javax.xml.crypto.Data;
 import java.sql.*;
 import java.util.HashMap;
 import java.util.Map;
@@ -37,9 +36,10 @@ public final class MySQLImplementer implements DatabaseInterface {
             Class.forName("com.mysql.jdbc.Driver");
             connection = DriverManager.getConnection(url, dbUser, dbPassword);
             prepareStatements();
+            prepareStatements();
         } catch (Exception ex) {
             ex.printStackTrace();
-            throw new DatabaseException("We tried to connect you to the database, but something went wrong: ",
+            throw new DatabaseException("We tried to connect you to the database, but something went wrong.",
                     ex.getCause());
         }
     }

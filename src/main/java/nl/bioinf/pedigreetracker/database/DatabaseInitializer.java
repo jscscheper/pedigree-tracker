@@ -34,6 +34,7 @@ public class DatabaseInitializer {
             String password = mySQLUser.getDatabasePassword();
             databaseInstance = MySQLImplementer.getInstance(dbUrl, dbUser, password);
             databaseInstance.connect();
+            System.out.println("HERE - 3");
         } catch (IOException | NoSuchFieldException ex) {
             throw new DatabaseException(ex);
         }
