@@ -3,10 +3,9 @@
 <head>
         <title>Thymeleaf Starter</title>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <link rel="stylesheet" type="text/css" th:href="@{/home.css}" href="/css/home.css"/>
 </head>
 <body>
-        <a th:href="@{/pedigree}">Go to the pedigree page!</a>
-        <a th:href="@{/login}">Go to the login page!</a>
-        <a th:href="@{/register}">Go the register page!</a>
+        <div th:insert="/template :: navbar"></div>
 </body>
 </html>
