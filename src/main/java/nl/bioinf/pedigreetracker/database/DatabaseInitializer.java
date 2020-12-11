@@ -29,12 +29,11 @@ public class DatabaseInitializer {
     private static void createMySQLInstance() throws DatabaseException {
         try {
             DbUser mySQLUser = DbCredentials.getMySQLuser();
-            String dbUrl = "jdbc:mysql//" + mySQLUser.getHost() + "/" + mySQLUser.getDatabaseName();
+            String dbUrl = "jdbc:mysql://" + mySQLUser.getHost() + ":3306/" + mySQLUser.getDatabaseName() + "?useLegacyDatetimeCode=false&serverTimezone=UTC";
             String dbUser = mySQLUser.getUserName();
             String password = mySQLUser.getDatabasePassword();
             databaseInstance = MySQLImplementer.getInstance(dbUrl, dbUser, password);
             databaseInstance.connect();
-            System.out.println("HERE - 3");
         } catch (IOException | NoSuchFieldException ex) {
             throw new DatabaseException(ex);
         }

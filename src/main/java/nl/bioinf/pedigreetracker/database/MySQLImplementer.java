@@ -36,7 +36,6 @@ public final class MySQLImplementer implements DatabaseInterface {
             Class.forName("com.mysql.jdbc.Driver");
             connection = DriverManager.getConnection(url, dbUser, dbPassword);
             prepareStatements();
-            prepareStatements();
         } catch (Exception ex) {
             ex.printStackTrace();
             throw new DatabaseException("We tried to connect you to the database, but something went wrong.",
