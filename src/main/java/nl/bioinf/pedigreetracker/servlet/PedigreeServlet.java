@@ -14,6 +14,8 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Locale;
 
+import static nl.bioinf.pedigreetracker.models.InstanceMaker.getAllIndividuals;
+
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
     private TemplateEngine templateEngine;
@@ -45,6 +47,7 @@ public class PedigreeServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 locale);
+        ctx.setVariable("individual", getAllIndividuals());
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
 
