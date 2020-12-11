@@ -30,7 +30,6 @@ public class PedigreeServlet extends HttpServlet {
     public void init(ServletConfig config) throws ServletException {
         super.init(config);
         System.out.println("[PedigreeServlet] Running init(ServletConfig config)");
-        config.getServletContext().getInitParameter("admin_email");
     }
 
     @Override
@@ -47,7 +46,6 @@ public class PedigreeServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 locale);
-        ctx.setVariable("individual", getAllIndividuals());
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
 
@@ -59,6 +57,7 @@ public class PedigreeServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 locale);
+        ctx.setVariable("individual", getAllIndividuals());
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
 }

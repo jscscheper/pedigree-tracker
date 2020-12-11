@@ -1,0 +1,10 @@
+var node = new go.Node(go.Panel.Auto);
+var shape = new go.Shape();
+shape.figure = "RoundedRectangle";
+shape.fill = "lightblue";
+node.add(shape);
+var textblock = new go.TextBlock();
+textblock.text = "Hello!";
+textblock.margin = 5;
+node.add(textblock);
+diagram.add(node);

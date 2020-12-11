@@ -97,29 +97,7 @@ function init() {
         // here's the family data
         var nodeDataArray = [
                 { key: 0, name: "George V", gender: "M", birthYear: "1865", deathYear: "1936", reign: "1910-1936" },
-                { key: 1, parent: 0, name: "Edward VIII", gender: "M", birthYear: "1894", deathYear: "1972", reign: "1936" },
-                { key: 2, parent: 0, name: "George VI", gender: "M", birthYear: "1895", deathYear: "1952", reign: "1936-1952" },
-                { key: 7, parent: 2, name: "Elizabeth II", gender: "F", birthYear: "1926", reign: "1952-" },
-                { key: 16, parent: 7, name: "Charles, Prince of Wales", gender: "M", birthYear: "1948" },
-                { key: 38, parent: 16, name: "Prince William", gender: "M", birthYear: "1982" },
-                { key: 39, parent: 16, name: "Prince Harry of Wales", gender: "M", birthYear: "1984" },
-                { key: 17, parent: 7, name: "Anne, Princess Royal", gender: "F", birthYear: "1950" },
-                { key: 40, parent: 17, name: "Peter Phillips", gender: "M", birthYear: "1977" },
-                { key: 82, parent: 40, name: "Savannah Phillips", gender: "F", birthYear: "2010" },
-                { key: 41, parent: 17, name: "Zara Phillips", gender: "F", birthYear: "1981" },
-                { key: 18, parent: 7, name: "Prince Andrew", gender: "M", birthYear: "1960" },
-                { key: 42, parent: 18, name: "Princess Beatrice of York", gender: "F", birthYear: "1988" },
-                { key: 43, parent: 18, name: "Princess Eugenie of York", gender: "F", birthYear: "1990" },
-                { key: 19, parent: 7, name: "Prince Edward", gender: "M", birthYear: "1964" },
-                { key: 44, parent: 19, name: "Lady Louise Windsor", gender: "F", birthYear: "2003" },
-                { key: 45, parent: 19, name: "James, Viscount Severn", gender: "M", birthYear: "2007" },
-                { key: 8, parent: 2, name: "Princess Margaret", gender: "F", birthYear: "1930", deathYear: "2002" },
-                { key: 20, parent: 8, name: "David Armstrong-Jones", gender: "M", birthYear: "1961" },
-                { key: 21, parent: 8, name: "Lady Sarah Chatto", gender: "F", birthYear: "1964" },
-                { key: 46, parent: 21, name: "Samuel Chatto", gender: "M", birthYear: "1996" },
-                { key: 47, parent: 21, name: "Arthur Chatto", gender: "M", birthYear: "1999" },
-                { key: 3, parent: 0, name: "Mary, Princess Royal", gender: "F", birthYear: "1897", deathYear: "1965" },
-
+                { key: 1, parent: 0, name: "Edward VIII", gender: "M", birthYear: "1894", deathYear: "1972", reign: "1936" }
         ];
 
         // create the model for the family tree
