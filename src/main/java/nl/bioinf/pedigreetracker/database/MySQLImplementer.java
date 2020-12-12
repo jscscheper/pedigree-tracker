@@ -10,6 +10,7 @@ import java.util.Map;
 public final class MySQLImplementer implements DatabaseInterface {
     private static final String GET_USER = "get_user";
     private static final String INSERT_USER = "insert_user";
+    private static final String CHECK_USER = "check_user";
     private final String url;
     private final String dbUser;
     private final String dbPassword;
@@ -47,6 +48,11 @@ public final class MySQLImplementer implements DatabaseInterface {
         String fetchQuery = "SELECT * FROM Users WHERE user_name = ? AND user_password = ?";
         PreparedStatement statement = connection.prepareStatement(fetchQuery);
         this.preparedStatements.put(GET_USER, statement);
+
+        String checkUserQuery = "SELECT user_name, user_email FROM Users WHERE user_name = ? user_email = ?";
+        statement = connection.prepareStatement(checkUserQuery);
+        this.preparedStatements.put(CHECK_USER, statement);
+
         String insertQuery = "INSERT INTO Users (user_name, user_password, user_email, user_role) " +
                 " VALUES (?, ?, ?, ?)";
         statement = connection.prepareStatement(insertQuery);
@@ -71,10 +77,25 @@ public final class MySQLImplementer implements DatabaseInterface {
             result.close();
         } catch (SQLException ex) {
             ex.printStackTrace();
-            throw new DatabaseException("Something went wrong with loading an already existing user: ",
+            throw new DatabaseException("Something went wrong with loading an already existing user: " + userName,
                     ex.getCause());
         }
         return null;
+    }
+
+    @Override
+    public boolean checkUser(String userName, String email) throws DatabaseException {
+        try {
+            PreparedStatement statement = this.preparedStatements.get(CHECK_USER);
+            statement.setString(1, userName);
+            statement.setString(2, email);
+            ResultSet result = statement.executeQuery();
+            return !result.next();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            throw new DatabaseException("Something went wrong when trying to look if " + userName + " and " + email +
+                    " are unique.", ex.getCause());
+        }
     }
 
     @Override

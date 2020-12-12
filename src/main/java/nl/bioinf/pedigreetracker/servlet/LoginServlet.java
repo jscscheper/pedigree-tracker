@@ -32,7 +32,6 @@ public class LoginServlet extends HttpServlet {
     public void init(ServletConfig config) throws ServletException {
         super.init(config);
         System.out.println("[LoginServlet] Running init(ServletConfig config)");
-        config.getServletContext().getInitParameter("admin_email");
     }
 
     @Override
