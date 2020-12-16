@@ -1,22 +1,17 @@
 package nl.bioinf.pedigreetracker.models;
 
 public class IndividualMaker {
-    private char identifier; // VB A of simpelweg 1; relatie dan A-B of 1-2
     private String firstName;
     private String lastName;
-    private boolean gender;
-    private boolean phenotype;
-    private boolean deceased;
+    private String gender;
+    private String phenotype;
+    private String deceased;
     private String father;
     private String mother;
-    private String relationship; // Arraylist met relationship, as in: relationship = ['partner' : [A-B],
-    //                                                    'children' : [C-D-E] ]
-    // Hier een string en later in een array stoppen?
 
-    public IndividualMaker(char identifier, String firstName, String lastName, boolean gender,
-                           boolean phenotype, boolean deceased, String father, String mother,
-                           String relationship) {
-        this.identifier = identifier;
+    public IndividualMaker(String firstName, String lastName, String gender,
+                           String phenotype, String deceased, String father, String mother) {
+        //this.identifier = identifier;
         this.firstName = firstName;
         this.lastName = lastName;
         this.gender = gender;
@@ -24,12 +19,11 @@ public class IndividualMaker {
         this.deceased = deceased;
         this.father = father;
         this.mother = mother;
-        this.relationship = relationship; // Ergens anders definieren?
     }
 
-    public void setIdentifier(char identifier) {
-        this.identifier = identifier;
-    }
+    //public void setIdentifier(int identifier) {
+    //    this.identifier = identifier;
+    //}
 
     public void setFirstName(String firstName) {
         this.firstName = firstName;
@@ -39,15 +33,15 @@ public class IndividualMaker {
         this.lastName = lastName;
     }
 
-    public void setGender(boolean gender) {
+    public void setGender(String gender) {
         this.gender = gender;
     }
 
-    public void setPhenotype(boolean phenotype) {
+    public void setPhenotype(String phenotype) {
         this.phenotype = phenotype;
     }
 
-    public void setDeceased(boolean deceased) {
+    public void setDeceased(String deceased) {
         this.deceased = deceased;
     }
 
@@ -59,13 +53,9 @@ public class IndividualMaker {
         this.mother = mother;
     }
 
-    public void setRelationship(String relationship) {
-        this.relationship = relationship;
-    }
-
-    public char getIdentifier() {
-        return identifier;
-    }
+    //public int getIdentifier() {
+    //    return identifier;
+    //}
 
     public String getFirstName() {
         return firstName;
@@ -75,15 +65,15 @@ public class IndividualMaker {
         return lastName;
     }
 
-    public boolean getGender() {
+    public String getGender() {
         return gender;
     }
 
-    public boolean getPhenotype() {
+    public String getPhenotype() {
         return phenotype;
     }
 
-    public boolean getDeceased() {
+    public String getDeceased() {
         return deceased;
     }
 
@@ -95,19 +85,15 @@ public class IndividualMaker {
         return mother;
     }
 
-    public String getRelationship() {
-        return relationship;
-    }
-
-    @Override
-    public String toString() {
-        return "Individual properties: " +
-                "\n - Identifier: " + identifier +
-                "\n - Name: " + firstName + lastName +
-                "\n - Gender: " + gender +
-                "\n - Phenotype: " + phenotype +
-                "\n - Deceased: " + deceased +
-                "\n - Mother and Father: " + mother + " " + father +
-                "\n - Relationships: " + relationship;
-    }
+//    @Override
+//    public String toString() {
+//        return "Individual properties: " +
+//                "\n - Identifier: " + identifier +
+//                "\n - Name: " + firstName + lastName +
+//                "\n - Gender: " + gender +
+//                "\n - Phenotype: " + phenotype +
+//                "\n - Deceased: " + deceased +
+//                "\n - Mother and Father: " + mother + " " + father +
+//                "\n - Relationships: " + relationship;
+//    }
 }

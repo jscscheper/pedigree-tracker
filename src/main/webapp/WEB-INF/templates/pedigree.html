@@ -4,34 +4,9 @@
     <title>Thymeleaf Starter</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <script type="text/javascript" th:src="@{/js/go-debug.js}"></script>
+    <script type="text/javascript" th:src="@{js/TestGraph.js}"></script>
 </head>
 <body>
-
-<!--
-<table>
-    <thead>
-    <tr>
-        <th>Full name</th>
-        <th>Gender</th>
-        <th>Deceased</th>
-        <th>Father</th>
-        <th>Mother</th>
-        <th>Phenotype</th>
-        <th>Relationship</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="individual:${individual}">
-        <td th:text="${individual.firstName} + ' ' + ${individual.lastName}">_name_</td>
-        <td th:text="${individual.gender}">_gender_</td> Adjust to slide format -->
-        <!--<td th:text="${individual.deceased}">_deceased_</td> Adjust to checkbox format -->
-        <!--<td th:text="${individual.father}">_mother_</td> Only here for test purposes -->
-        <!--<td th:text="${individual.mother}">_father_</td> Only here for test purposes -->
-        <!--<td th:text="${individual.phenotype}">_phenotype_</td> Adjust to checkbox format -->
-        <!--<td th:text="${individual.relationship}">_relationship_</td> Only here for test purposes -->
-    <!--</tr>
-    </tbody>
-</table>-->
 <div class="container card card-color">
     <form action="pedigree" id="sampleForm", method="post">
         <h2>Sample Form to JSON API</h2>
@@ -43,6 +18,32 @@
             <label for="LastName">Last Name</label>
             <input type="text" class="input-text input-text-block w-100" id="LastName" name="LastName">
         </div>
+        <div class="form-row">
+            <legend>Choose your gender:</legend>
+            <label for="male">Male</label>
+            <input type="radio" name="gender" id="male" value="male" checked>
+            <label for="female">Female</label>
+            <input type="radio" name="gender" id="female" value="female">
+        </div>
+        <div class="form-row">
+            <label for="Phenotype">Phenotype</label>
+            <input type="text" class="input-text input-text-block w-100" id="Phenotype" name="Phenotype">
+        </div>
+        <div class="form-row">
+            <legend>Deceased:</legend>
+            <label for="yes">Yes</label>
+            <input type="radio" name="deceased" id="yes" value="yes" checked>
+            <label for="no">No</label>
+            <input type="radio" name="deceased" id="no" value="no">
+        </div>
+        <div class="form-row">
+            <label for="Mother">Mother's name</label>
+            <input type="text" class="input-text input-text-block w-100" id="Mother" name="Mother">
+        </div>
+        <div class="form-row">
+            <label for="Father">Father's name</label>
+            <input type="text" class="input-text input-text-block w-100" id="Father" name="Father">
+        </div>
         <div class="form-row mx-auto">
             <button type="submit" class="btn-submit" id="btnSubmit">
                 Submit
@@ -51,29 +52,12 @@
     </form>
 </div>
 
-<!-- Temp form
-<form action="#" th:action="@{/pedigree}" th:object="${individuals}" method="POST">
-    <input type="text" th:field="*{firstName}" placeholder="First name" />
-    <input type="text" th:field="*{lastName}" placeholder="Last name" />
-    <input type="text" th:field="*{gender}" placeholder="Gender" />
-    <input type="text" th:field="*{deceased}" placeholder="Deceased" />
-    <input type="text" th:field="*{father}" placeholder="Father" />
-    <input type="text" th:field="*{mother}" placeholder="Mother" />
-    <input type="text" th:field="*{phenotype}" placeholder="Phenotype" />
-    <input type="text" th:field="*{relationship}" placeholder="Relationship" />
-    <button> Submit!</button>
-</form>
--->
-<!--
-    <div id="Pedigree" class="container">
-        <div id="myDiagramDiv" style="background-color: white; border: solid 1px black; width: 100%; height: 550px"></div>
-    </div>
--->
+<div id="Pedigree" class="container">
+    <div id="myDiagramDiv" style="background-color: white; border: solid 1px black; width: 100%; height: 550px"></div>
+</div>
 </body>
 
-<!--
 <script type="text/javascript">
     init()
 </script>
--->
 </html>
