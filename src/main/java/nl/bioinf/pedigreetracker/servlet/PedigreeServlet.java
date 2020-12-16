@@ -12,7 +12,10 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
+
 import org.json.JSONObject;
 
 import static nl.bioinf.pedigreetracker.models.InstanceMaker.getAllIndividuals;
@@ -70,7 +73,13 @@ public class PedigreeServlet extends HttpServlet {
         firstPerson.put("firstname", FirstName);
         firstPerson.put("lastname", LastName);
 
-        System.out.println(firstPerson);
+        Map<String, String> namesMap = new HashMap<String, String>();
+        namesMap.put("firstname", FirstName);
+        namesMap.put("lastname", LastName);
+
+        System.out.println(namesMap);
+
+        System.out.println(firstPerson.toString());
 
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
