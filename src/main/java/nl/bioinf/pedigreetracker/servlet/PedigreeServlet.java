@@ -1,22 +1,24 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
+import nl.bioinf.pedigreetracker.models.IndividualMaker;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
 import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.Locale;
+<<<<<<< HEAD
 import java.util.Map;
 
 import org.json.JSONObject;
+=======
+>>>>>>> c9a9716195d799eb4eb236db919c41625949ed88
 
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
@@ -61,10 +63,9 @@ public class PedigreeServlet extends HttpServlet {
                 request.getServletContext(),
                 locale);
 
-        // read form fields
-        String FirstName = request.getParameter("FirstName");
-        String LastName = request.getParameter("LastName");
+        System.out.println(getFormInputUser(request).getDeceased());
 
+<<<<<<< HEAD
         //First person JSON object created
         JSONObject firstPerson = new JSONObject();
         firstPerson.put("firstname", FirstName);
@@ -73,13 +74,24 @@ public class PedigreeServlet extends HttpServlet {
         Map<String, Object> namesMap = new HashMap<String, Object>();
         namesMap.put("firstname", FirstName);
         namesMap.put("lastname", LastName);
-
-        System.out.println(namesMap);
-
-        System.out.println(firstPerson.toString());
-
+=======
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
+>>>>>>> c9a9716195d799eb4eb236db919c41625949ed88
+
+    protected IndividualMaker getFormInputUser(HttpServletRequest request) {
+
+        IndividualMaker individualMaker = new IndividualMaker(request.getParameter("FirstName"),
+                request.getParameter("LastName"),
+                request.getParameter("gender"),
+                request.getParameter("Phenotype"),
+                request.getParameter("deceased"),
+                request.getParameter("Mother"),
+                request.getParameter("Father"));
+
+        return individualMaker;
+    }
+
 }
 
 
