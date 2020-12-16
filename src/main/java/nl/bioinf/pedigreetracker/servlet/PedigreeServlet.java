@@ -18,8 +18,6 @@ import java.util.Map;
 
 import org.json.JSONObject;
 
-import static nl.bioinf.pedigreetracker.models.InstanceMaker.getAllIndividuals;
-
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
     private TemplateEngine templateEngine;
@@ -62,7 +60,6 @@ public class PedigreeServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 locale);
-        ctx.setVariable("individual", getAllIndividuals());
 
         // read form fields
         String FirstName = request.getParameter("FirstName");
@@ -73,7 +70,7 @@ public class PedigreeServlet extends HttpServlet {
         firstPerson.put("firstname", FirstName);
         firstPerson.put("lastname", LastName);
 
-        Map<String, String> namesMap = new HashMap<String, String>();
+        Map<String, Object> namesMap = new HashMap<String, Object>();
         namesMap.put("firstname", FirstName);
         namesMap.put("lastname", LastName);
 

@@ -61,8 +61,7 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("user", new User(userAuthenticated.getUserName(),
                                                             userAuthenticated.getEmail(),
                                                             userAuthenticated.getRole()));
-                nextPage = "login";
-                response.sendRedirect("/home");
+                nextPage = "home";
             } else {
                 ctx.setVariable("message", "Combination of Username and password is incorrect.");
                 ctx.setVariable("message_type", "error");
@@ -70,7 +69,6 @@ public class LoginServlet extends HttpServlet {
             }
         } else {
             nextPage = "login";
-            response.sendRedirect("/home");
         }
         templateEngine.process(nextPage, ctx, response.getWriter());
     }

@@ -1,7 +1,7 @@
 package nl.bioinf.pedigreetracker.models;
 
 public class IndividualMaker {
-    private char identifier; // VB A of simpelweg 1; relatie dan A-B of 1-2
+    private char identifier; // Might be redundant
     private String firstName;
     private String lastName;
     private boolean gender;
@@ -9,13 +9,9 @@ public class IndividualMaker {
     private boolean deceased;
     private String father;
     private String mother;
-    private String relationship; // Arraylist met relationship, as in: relationship = ['partner' : [A-B],
-    //                                                    'children' : [C-D-E] ]
-    // Hier een string en later in een array stoppen?
 
     public IndividualMaker(char identifier, String firstName, String lastName, boolean gender,
-                           boolean phenotype, boolean deceased, String father, String mother,
-                           String relationship) {
+                           boolean phenotype, boolean deceased, String father, String mother) {
         this.identifier = identifier;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -24,7 +20,6 @@ public class IndividualMaker {
         this.deceased = deceased;
         this.father = father;
         this.mother = mother;
-        this.relationship = relationship; // Ergens anders definieren?
     }
 
     public void setIdentifier(char identifier) {
@@ -59,10 +54,6 @@ public class IndividualMaker {
         this.mother = mother;
     }
 
-    public void setRelationship(String relationship) {
-        this.relationship = relationship;
-    }
-
     public char getIdentifier() {
         return identifier;
     }
@@ -95,10 +86,6 @@ public class IndividualMaker {
         return mother;
     }
 
-    public String getRelationship() {
-        return relationship;
-    }
-
     @Override
     public String toString() {
         return "Individual properties: " +
@@ -107,7 +94,6 @@ public class IndividualMaker {
                 "\n - Gender: " + gender +
                 "\n - Phenotype: " + phenotype +
                 "\n - Deceased: " + deceased +
-                "\n - Mother and Father: " + mother + " " + father +
-                "\n - Relationships: " + relationship;
+                "\n - Mother and Father: " + mother + " " + father;
     }
 }
