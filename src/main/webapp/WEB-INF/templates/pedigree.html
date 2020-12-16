@@ -4,10 +4,10 @@
     <title>Thymeleaf Starter</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <script type="text/javascript" th:src="@{/js/go-debug.js}"></script>
-    <script type="text/javascript" th:src="@{/js/TestGraph.js}"></script>
 </head>
 <body>
 
+<!--
 <table>
     <thead>
     <tr>
@@ -23,15 +23,33 @@
     <tbody>
     <tr th:each="individual:${individual}">
         <td th:text="${individual.firstName} + ' ' + ${individual.lastName}">_name_</td>
-        <td th:text="${individual.gender}">_gender_</td> <!-- Adjust to slide format -->
-        <td th:text="${individual.deceased}">_deceased_</td> <!-- Adjust to checkbox format -->
-        <td th:text="${individual.father}">_mother_</td> <!-- Only here for test purposes -->
-        <td th:text="${individual.mother}">_father_</td> <!-- Only here for test purposes -->
-        <td th:text="${individual.phenotype}">_phenotype_</td> <!-- Adjust to checkbox format -->
-        <td th:text="${individual.relationship}">_relationship_</td> <!-- Only here for test purposes -->
-    </tr>
+        <td th:text="${individual.gender}">_gender_</td> Adjust to slide format -->
+        <!--<td th:text="${individual.deceased}">_deceased_</td> Adjust to checkbox format -->
+        <!--<td th:text="${individual.father}">_mother_</td> Only here for test purposes -->
+        <!--<td th:text="${individual.mother}">_father_</td> Only here for test purposes -->
+        <!--<td th:text="${individual.phenotype}">_phenotype_</td> Adjust to checkbox format -->
+        <!--<td th:text="${individual.relationship}">_relationship_</td> Only here for test purposes -->
+    <!--</tr>
     </tbody>
-</table>
+</table>-->
+<div class="container card card-color">
+    <form action="pedigree" id="sampleForm", method="post">
+        <h2>Sample Form to JSON API</h2>
+        <div class="form-row">
+            <label for="FirstName">First Name</label>
+            <input type="text" class="input-text input-text-block w-100" id="FirstName" name="FirstName">
+        </div>
+        <div class="form-row">
+            <label for="LastName">Last Name</label>
+            <input type="text" class="input-text input-text-block w-100" id="LastName" name="LastName">
+        </div>
+        <div class="form-row mx-auto">
+            <button type="submit" class="btn-submit" id="btnSubmit">
+                Submit
+            </button>
+        </div>
+    </form>
+</div>
 
 <!-- Temp form
 <form action="#" th:action="@{/pedigree}" th:object="${individuals}" method="POST">
@@ -46,13 +64,16 @@
     <button> Submit!</button>
 </form>
 -->
+<!--
     <div id="Pedigree" class="container">
         <div id="myDiagramDiv" style="background-color: white; border: solid 1px black; width: 100%; height: 550px"></div>
     </div>
-
+-->
 </body>
 
+<!--
 <script type="text/javascript">
     init()
 </script>
+-->
 </html>

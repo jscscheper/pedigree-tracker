@@ -13,6 +13,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Locale;
+import org.json.JSONObject;
 
 import static nl.bioinf.pedigreetracker.models.InstanceMaker.getAllIndividuals;
 
@@ -51,6 +52,7 @@ public class PedigreeServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
@@ -58,6 +60,18 @@ public class PedigreeServlet extends HttpServlet {
                 request.getServletContext(),
                 locale);
         ctx.setVariable("individual", getAllIndividuals());
+
+        // read form fields
+        String FirstName = request.getParameter("FirstName");
+        String LastName = request.getParameter("LastName");
+
+        //First person JSON object created
+        JSONObject firstPerson = new JSONObject();
+        firstPerson.put("firstname", FirstName);
+        firstPerson.put("lastname", LastName);
+
+        System.out.println(firstPerson);
+
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
 }
