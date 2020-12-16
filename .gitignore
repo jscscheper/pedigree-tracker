@@ -53,6 +53,7 @@ Thumbs.db
 gradlew
 gradlew.bat
 CLIdemo.iml
+build.gradle
 
 # Other extensions
 *.class
