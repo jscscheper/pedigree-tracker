@@ -1,10 +1,8 @@
 package nl.bioinf.pedigreetracker.models;
 
 public class IndividualMaker {
-<<<<<<< HEAD
-    private char identifier; // Might be redundant
-=======
->>>>>>> c9a9716195d799eb4eb236db919c41625949ed88
+
+    //private char identifier;
     private String firstName;
     private String lastName;
     private String gender;
@@ -13,15 +11,10 @@ public class IndividualMaker {
     private String father;
     private String mother;
 
-<<<<<<< HEAD
-    public IndividualMaker(char identifier, String firstName, String lastName, boolean gender,
-                           boolean phenotype, boolean deceased, String father, String mother) {
-        this.identifier = identifier;
-=======
     public IndividualMaker(String firstName, String lastName, String gender,
                            String phenotype, String deceased, String father, String mother) {
+
         //this.identifier = identifier;
->>>>>>> c9a9716195d799eb4eb236db919c41625949ed88
         this.firstName = firstName;
         this.lastName = lastName;
         this.gender = gender;
@@ -63,15 +56,9 @@ public class IndividualMaker {
         this.mother = mother;
     }
 
-<<<<<<< HEAD
-    public char getIdentifier() {
-        return identifier;
-    }
-=======
     //public int getIdentifier() {
     //    return identifier;
     //}
->>>>>>> c9a9716195d799eb4eb236db919c41625949ed88
 
     public String getFirstName() {
         return firstName;
@@ -101,18 +88,6 @@ public class IndividualMaker {
         return mother;
     }
 
-<<<<<<< HEAD
-    @Override
-    public String toString() {
-        return "Individual properties: " +
-                "\n - Identifier: " + identifier +
-                "\n - Name: " + firstName + lastName +
-                "\n - Gender: " + gender +
-                "\n - Phenotype: " + phenotype +
-                "\n - Deceased: " + deceased +
-                "\n - Mother and Father: " + mother + " " + father;
-    }
-=======
 //    @Override
 //    public String toString() {
 //        return "Individual properties: " +
@@ -124,5 +99,5 @@ public class IndividualMaker {
 //                "\n - Mother and Father: " + mother + " " + father +
 //                "\n - Relationships: " + relationship;
 //    }
->>>>>>> c9a9716195d799eb4eb236db919c41625949ed88
 }
+

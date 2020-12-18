@@ -13,12 +13,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Locale;
-<<<<<<< HEAD
-import java.util.Map;
-
 import org.json.JSONObject;
-=======
->>>>>>> c9a9716195d799eb4eb236db919c41625949ed88
 
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
@@ -63,33 +58,31 @@ public class PedigreeServlet extends HttpServlet {
                 request.getServletContext(),
                 locale);
 
-        System.out.println(getFormInputUser(request).getDeceased());
+        System.out.println(getFormInputUser(request));
 
-<<<<<<< HEAD
-        //First person JSON object created
-        JSONObject firstPerson = new JSONObject();
-        firstPerson.put("firstname", FirstName);
-        firstPerson.put("lastname", LastName);
-
-        Map<String, Object> namesMap = new HashMap<String, Object>();
-        namesMap.put("firstname", FirstName);
-        namesMap.put("lastname", LastName);
-=======
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
->>>>>>> c9a9716195d799eb4eb236db919c41625949ed88
 
-    protected IndividualMaker getFormInputUser(HttpServletRequest request) {
+    protected JSONObject getFormInputUser(HttpServletRequest request) {
 
         IndividualMaker individualMaker = new IndividualMaker(request.getParameter("FirstName"),
                 request.getParameter("LastName"),
                 request.getParameter("gender"),
                 request.getParameter("Phenotype"),
                 request.getParameter("deceased"),
-                request.getParameter("Mother"),
-                request.getParameter("Father"));
+                request.getParameter("Father"),
+                request.getParameter("Mother"));
 
-        return individualMaker;
+        JSONObject person = new JSONObject();
+        person.put("firstname", individualMaker.getFirstName());
+        person.put("lastname", individualMaker.getLastName());
+        person.put("gender", individualMaker.getGender());
+        person.put("phenotype", individualMaker.getPhenotype());
+        person.put("deceased", individualMaker.getDeceased());
+        person.put("mother", individualMaker.getMother());
+        person.put("father", individualMaker.getFather());
+
+        return person;
     }
 
 }
