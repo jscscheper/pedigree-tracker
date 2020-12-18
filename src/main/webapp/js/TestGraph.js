@@ -5,14 +5,16 @@ function init() {
         $(go.Diagram, "myDiagramDiv",
             {
                 initialAutoScale: go.Diagram.Uniform,
+                "linkingTool.isEnabled": false,
+                "linkingTool.direction": go.LinkingTool.ForwardsOnly,
                 "undoManager.isEnabled": true,
                 // when a node is selected, draw a big yellow circle behind it
-                nodeSelectionAdornmentTemplate:
-                    $(go.Adornment, "Auto",
-                        { layerName: "Grid" },  // the predefined layer that is behind everything else
-                        $(go.Shape, "Circle", { fill: "#c1cee3", stroke: null }),
-                        $(go.Placeholder, { margin: 2 })
-                    ),
+                //nodeSelectionAdornmentTemplate:
+                  //  $(go.Adornment, "Auto",
+                  //      { layerName: "Grid" },  // the predefined layer that is behind everything else
+                  //      $(go.Shape, "Circle", { fill: "#c1cee3", stroke: null }),
+                   //     $(go.Placeholder, { margin: 2 })
+                  //  ),
                 layout:  // use a custom layout, defined below
                     $(GenogramLayout, { direction: 90, layerSpacing: 30, columnSpacing: 10 })
             });
@@ -91,6 +93,7 @@ function init() {
 
     // two different node templates, one for each sex,
     // named by the category value in the node data object
+
     myDiagram.nodeTemplateMap.add("M",  // male
         $(go.Node, "Vertical",
             { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
@@ -113,9 +116,19 @@ function init() {
                 )
             ),
             $(go.TextBlock,
-                { textAlign: "center", maxSize: new go.Size(80, NaN) },
-                new go.Binding("text", "n"))
-        ));
+                {
+                    name: "TEXTBLOCK",  // named so that editText can start editing it
+                    margin: 3,
+                    textAlign: "center",
+                    maxSize:  new go.Size(80, NaN),
+                    // use the following property if you want users to interactively start
+                    // editing the text by clicking on it or by F2 if the node is selected:
+                    editable: true,
+                    overflow: go.TextBlock.OverflowEllipsis,
+                    maxLines: 5
+                },
+                new go.Binding("text", "n").makeTwoWay()))  );
+
 
     myDiagram.nodeTemplateMap.add("F",  // female
         $(go.Node, "Vertical",
@@ -137,11 +150,40 @@ function init() {
                     },
                     new go.Binding("itemArray", "a")
                 )
+            ),$(go.TextBlock,
+            {
+                name: "TEXTBLOCK",  // named so that editText can start editing it
+                margin: 3,
+                textAlign: "center",
+                maxSize:  new go.Size(80, NaN),
+                // use the following property if you want users to interactively start
+                // editing the text by clicking on it or by F2 if the node is selected:
+                editable: true,
+                overflow: go.TextBlock.OverflowEllipsis,
+                maxLines: 5
+            },
+            new go.Binding("text", "n").makeTwoWay()))  );
+
+    myDiagram.nodeTemplate.selectionAdornmentTemplate =
+        $(go.Adornment, "Spot",
+            $(go.Panel, "Auto",
+                $(go.Shape, { stroke: "dodgerblue", strokeWidth: 2, fill: null }),
+                $(go.Placeholder)
             ),
-            $(go.TextBlock,
-                { textAlign: "center", maxSize: new go.Size(80, NaN) },
-                new go.Binding("text", "n"))
-        ));
+            $(go.Panel, "Horizontal",
+                { alignment: go.Spot.Top, alignmentFocus: go.Spot.Bottom },
+                $("Button",
+                    { click: editText },  // defined below, to support editing the text of the node
+                    $(go.TextBlock, "t",
+                        { font: "bold 10pt sans-serif", desiredSize: new go.Size(15, 15), textAlign: "center" })
+                )
+            )
+        );
+
+    function editText(e, button) {
+        var node = button.part.adornedPart;
+        e.diagram.commandHandler.editTextBlock(node.findObject("TEXTBLOCK"));
+    }
 
     // the representation of each label node -- nothing shows on a Marriage Link
     myDiagram.nodeTemplateMap.add("LinkLabel",
@@ -165,28 +207,28 @@ function init() {
         ));
 
     var array = [{ key: 0, n: "Aaron", s: "M", m: -10, f: -11, ux: 1, a: ["C", "F", "K"] },
-                { key: 1, n: "Alice", s: "F", m: -12, f: -13, a: ["B", "H", "K"] },
-                { key: 2, n: "Bob", s: "M", m: 1, f: 0, ux: 3, a: ["C", "H", "L"] },
-                { key: 3, n: "Barbara", s: "F", a: ["C"] },
-                { key: 4, n: "Bill", s: "M", m: 1, f: 0, ux: 5, a: ["E", "H"] },
-                { key: 5, n: "Brooke", s: "F", a: ["B", "H", "L"] },
-                { key: 6, n: "Claire", s: "F", m: 1, f: 0, a: ["C"] },
-                { key: 7, n: "Carol", s: "F", m: 1, f: 0, a: ["C", "I"] },
-                { key: 8, n: "Chloe", s: "F", m: 1, f: 0, vir: 9, a: ["E"] },
-                { key: 9, n: "Chris", s: "M", a: ["B", "H"] },
-                { key: 10, n: "Ellie", s: "F", m: 3, f: 2, a: ["E", "G"] },
-                { key: 11, n: "Dan", s: "M", m: 3, f: 2, a: ["B", "J"] },
-                { key: 12, n: "Elizabeth", s: "F", vir: 13, a: ["J"] },
-                { key: 13, n: "David", s: "M", m: 5, f: 4, a: ["B", "H"] },
-                { key: 14, n: "Emma", s: "F", m: 5, f: 4, a: ["E", "G"] },
-                { key: 15, n: "Evan", s: "M", m: 8, f: 9, a: ["F", "H"] },
-                { key: 16, n: "Ethan", s: "M", m: 8, f: 9, a: ["D", "K"] },
-                { key: 17, n: "Eve", s: "F", vir: 16, a: ["B", "F", "L"] },
-                { key: 18, n: "Emily", s: "F", m: 8, f: 9 },
-                { key: 19, n: "Fred", s: "M", m: 17, f: 16, a: ["B"] },
-                { key: 20, n: "Faith", s: "F", m: 17, f: 16, a: ["L"] },
-                { key: 21, n: "Felicia", s: "F", m: 12, f: 13, a: ["H"] },
-                { key: 22, n: "Frank", s: "M", m: 12, f: 13, a: ["B", "H"] }]
+        { key: 1, n: "Alice", s: "F", m: -12, f: -13, a: ["B", "H", "K"] },
+        { key: 2, n: "Bob", s: "M", m: 1, f: 0, ux: 3, a: ["C", "H", "L"] },
+        { key: 3, n: "Barbara", s: "F", a: ["C"] },
+        { key: 4, n: "Bill", s: "M", m: 1, f: 0, ux: 5, a: ["E", "H"] },
+        { key: 5, n: "Brooke", s: "F", a: ["B", "H", "L"] },
+        { key: 6, n: "Claire", s: "F", m: 1, f: 0, a: ["C"] },
+        { key: 7, n: "Carol", s: "F", m: 1, f: 0, a: ["C", "I"] },
+        { key: 8, n: "Chloe", s: "F", m: 1, f: 0, vir: 9, a: ["E"] },
+        { key: 9, n: "Chris", s: "M", a: ["B", "H"] },
+        { key: 10, n: "Ellie", s: "F", m: 3, f: 2, a: ["E", "G"] },
+        { key: 11, n: "Dan", s: "M", m: 3, f: 2, a: ["B", "J"] },
+        { key: 12, n: "Elizabeth", s: "F", vir: 13, a: ["J"] },
+        { key: 13, n: "David", s: "M", m: 5, f: 4, a: ["B", "H"] },
+        { key: 14, n: "Emma", s: "F", m: 5, f: 4, a: ["E", "G"] },
+        { key: 15, n: "Evan", s: "M", m: 8, f: 9, a: ["F", "H"] },
+        { key: 16, n: "Ethan", s: "M", m: 8, f: 9, a: ["D", "K"] },
+        { key: 17, n: "Eve", s: "F", vir: 16, a: ["B", "F", "L"] },
+        { key: 18, n: "Emily", s: "F", m: 8, f: 9 },
+        { key: 19, n: "Fred", s: "M", m: 17, f: 16, a: ["B"] },
+        { key: 20, n: "Faith", s: "F", m: 17, f: 16, a: ["L"] },
+        { key: 21, n: "Felicia", s: "F", m: 12, f: 13, a: ["H"] },
+        { key: 22, n: "Frank", s: "M", m: 12, f: 13, a: ["B", "H"] }]
 
     var size = Object.keys(array).length;
     function addToArray(array, name, sex, mother, father, vir, attributes) {
