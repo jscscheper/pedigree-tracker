@@ -2,90 +2,90 @@ package nl.bioinf.pedigreetracker.models;
 
 public class IndividualMaker {
 
-    //private char identifier;
-    private String firstName;
-    private String lastName;
-    private String gender;
-    private String phenotype;
-    private String deceased;
-    private String father;
-    private String mother;
+    private int key;
+    private String n;
+    private String s;
+    private int m;
+    private int f;
+    private int ux;
+    private int vir;
+    private char[] a;
 
-    public IndividualMaker(String firstName, String lastName, String gender,
-                           String phenotype, String deceased, String father, String mother) {
+    public IndividualMaker(int key, String n, String s, int m, int f, int ux, int vir, char[] a) {
 
-        //this.identifier = identifier;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.gender = gender;
-        this.phenotype = phenotype;
-        this.deceased = deceased;
-        this.father = father;
-        this.mother = mother;
+        this.key =key;
+        this.n = n;
+        this.s = s;
+        this.m = m;
+        this.f = f;
+        this.ux = ux;
+        this.vir = vir;
+        this.a = a;
+
     }
 
-    //public void setIdentifier(int identifier) {
-    //    this.identifier = identifier;
-    //}
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setKey(int key) {
+        this.key = key;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setName(String n) {
+        this.n = n;
     }
 
-    public void setGender(String gender) {
-        this.gender = gender;
+    public void setSex(String s) {
+        this.s = s;
     }
 
-    public void setPhenotype(String phenotype) {
-        this.phenotype = phenotype;
+    public void setMotherKey(int m) {
+        this.m = m;
     }
 
-    public void setDeceased(String deceased) {
-        this.deceased = deceased;
+    public void setFatherKey(int f) {
+        this.f = f;
     }
 
-    public void setFather(String father) {
-        this.father = father;
+    public void setWife(int ux) {
+        this.ux = ux;
     }
 
-    public void setMother(String mother) {
-        this.mother = mother;
+    public void setHusband(int vir) {
+        this.vir = vir;
     }
 
-    //public int getIdentifier() {
-    //    return identifier;
-    //}
-
-    public String getFirstName() {
-        return firstName;
+    public void setAttributes(char[] a) {
+        this.a = a;
     }
 
-    public String getLastName() {
-        return lastName;
+    public int getKey() {
+        return key;
     }
 
-    public String getGender() {
-        return gender;
+    public String getName() {
+        return n;
     }
 
-    public String getPhenotype() {
-        return phenotype;
+    public String getSex() {
+        return s;
     }
 
-    public String getDeceased() {
-        return deceased;
+    public int getMotherKey() {
+        return m;
     }
 
-    public String getFather() {
-        return father;
+    public int getFatherKey() {
+        return f;
     }
 
-    public String getMother() {
-        return mother;
+    public int getWife() {
+        return ux;
+    }
+
+    public int getHusband() {
+        return vir;
+    }
+
+    public char[] getAttributes() {
+        return a;
     }
 
 //    @Override

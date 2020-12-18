@@ -10,41 +10,51 @@
 
 <div class="container card card-color">
     <form action="pedigree" id="sampleForm", method="post">
-        <h2>Sample Form to JSON API</h2>
+        <h2>Sample Form For Tree Building</h2>
+
         <div class="form-row">
-            <label for="FirstName">First Name</label>
-            <input type="text" class="input-text input-text-block w-100" id="FirstName" name="FirstName">
+            <label for="key">Key</label>
+            <input type="text" class="input-text input-text-block w-100" id="key" name="key">
         </div>
+
         <div class="form-row">
-            <label for="LastName">Last Name</label>
-            <input type="text" class="input-text input-text-block w-100" id="LastName" name="LastName">
+            <label for="name">Name</label>
+            <input type="text" class="input-text input-text-block w-100" id="name" name="name">
         </div>
+
         <div class="form-row">
             <legend>Choose your gender:</legend>
-            <label for="male">Male</label>
-            <input type="radio" name="gender" id="male" value="male" checked>
-            <label for="female">Female</label>
-            <input type="radio" name="gender" id="female" value="female">
+            <label for="M">Male</label>
+            <input type="radio" name="sex" id="M" value="M" checked>
+            <label for="F">Female</label>
+            <input type="radio" name="sex" id="F" value="F">
         </div>
+
         <div class="form-row">
-            <label for="Phenotype">Phenotype</label>
-            <input type="text" class="input-text input-text-block w-100" id="Phenotype" name="Phenotype">
+            <label for="indexMother">Mother at key..</label>
+            <input type="text" class="input-text input-text-block w-100" id="indexMother" name="indexMother">
         </div>
+
         <div class="form-row">
-            <legend>Deceased:</legend>
-            <label for="yes">Yes</label>
-            <input type="radio" name="deceased" id="yes" value="yes" checked>
-            <label for="no">No</label>
-            <input type="radio" name="deceased" id="no" value="no">
+            <label for="indexFather">Father at key..</label>
+            <input type="text" class="input-text input-text-block w-100" id="indexFather" name="indexFather">
         </div>
+
         <div class="form-row">
-            <label for="Mother">Mother's name</label>
-            <input type="text" class="input-text input-text-block w-100" id="Mother" name="Mother">
+            <label for="indexWife">Wife at key..</label>
+            <input type="text" class="input-text input-text-block w-100" id="indexWife" name="indexWife">
         </div>
+
         <div class="form-row">
-            <label for="Father">Father's name</label>
-            <input type="text" class="input-text input-text-block w-100" id="Father" name="Father">
+            <label for="indexHusband">Husband at key..</label>
+            <input type="text" class="input-text input-text-block w-100" id="indexHusband" name="indexHusband">
         </div>
+
+        <div class="form-row">
+            <label for="attributes">Attributes</label>
+            <input type="text" class="input-text input-text-block w-100" id="attributes" name="attributes">
+        </div>
+
         <div class="form-row mx-auto">
             <button type="submit" class="btn-submit" id="btnSubmit">
                 Submit
