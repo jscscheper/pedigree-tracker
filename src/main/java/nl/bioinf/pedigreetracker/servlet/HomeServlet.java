@@ -28,7 +28,6 @@ public class HomeServlet extends HttpServlet {
     public void init(ServletConfig config) throws ServletException {
         super.init(config);
         System.out.println("[HomeServlet] Running init(ServletConfig config)");
-        config.getServletContext().getInitParameter("admin_email");
     }
 
     @Override
