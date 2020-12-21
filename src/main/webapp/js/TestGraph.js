@@ -123,7 +123,7 @@ function init() {
                     maxSize:  new go.Size(80, NaN),
                     // use the following property if you want users to interactively start
                     // editing the text by clicking on it or by F2 if the node is selected:
-                    editable: true,
+                    //editable: true,
                     overflow: go.TextBlock.OverflowEllipsis,
                     maxLines: 5
                 },
@@ -158,7 +158,7 @@ function init() {
                 maxSize:  new go.Size(80, NaN),
                 // use the following property if you want users to interactively start
                 // editing the text by clicking on it or by F2 if the node is selected:
-                editable: true,
+                //editable: true,
                 overflow: go.TextBlock.OverflowEllipsis,
                 maxLines: 5
             },
