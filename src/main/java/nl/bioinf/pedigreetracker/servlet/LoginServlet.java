@@ -94,6 +94,7 @@ public class LoginServlet extends HttpServlet {
                 locale);
         ctx.setVariable("message", "Fill out the login form!");
         ctx.setVariable("message_type", "info");
+
         templateEngine.process("login", ctx, response.getWriter());
     }
 }
