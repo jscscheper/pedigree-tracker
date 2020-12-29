@@ -24,40 +24,35 @@ public class LogoutServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        System.out.println("[LoginServlet] Running no-arg init()");
+        System.out.println("[LogoutServlet] Running no-arg init()");
         this.templateEngine = WebConfig.getTemplateEngine();
     }
 
     @Override
     public void init(ServletConfig config) throws ServletException {
         super.init(config);
-        System.out.println("[LoginServlet] Running init(ServletConfig config)");
+        System.out.println("[LogoutServlet] Running init(ServletConfig config)");
     }
 
     @Override
     public void destroy() {
         super.destroy();
-        System.out.println("[LoginServlet] Shutting down servlet service");
+        System.out.println("[LogoutServlet] Shutting down servlet service");
     }
 
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response) throws ServletException, IOException {
-
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
                 locale);
-
-        // TODO Auto-generated method stub
         response.setContentType("text/html");
-        PrintWriter out = response.getWriter();
 
         HttpSession session = request.getSession(false);
-        // session.setAttribute("user", null);
         session.removeAttribute("user");
         session.getMaxInactiveInterval();
-        templateEngine.process("logout", ctx, response.getWriter());
+        templateEngine.process("home", ctx, response.getWriter());
     }
 }

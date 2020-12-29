@@ -24,11 +24,31 @@
                 <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/pedigree}">Pedigree Tracker</a></li>
             </ul>
-            <ul class="nav navbar-nav navbar-right">
-                <li class="nav-item"><a class="nav-link" th:href="@{/register}"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/login}"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
-                <li><form th:action="logout" method="post"><button type="submit" class="btn btn-link navbar-btn navbar-link">Log off</button></form></li>
-            </ul>
+            <div th:if="${session.user} == null">
+                <ul class="nav navbar-nav navbar-right" id="navGuest">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/register}"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/login}"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+                </ul>
+            </div>
+            <div th:if="${session.user} != null"><!--th:switch="${session.user.role}"> -->
+               <!-- <div th:case="ADMIN"> -->
+                    <ul class="nav navbar-nav navbar-right" id="navUser">
+                        <li class="nav-item"><a class="nav-link" th:href="@{/profile}" th:text="${session.user.userName}">
+                            <span class="glyphicon glyphicon-user"></span> _user_</a></li>
+                        <li><form th:action="logout" method="post"><button type="submit" class="btn btn-link navbar-btn navbar-link">
+                            Log off</button></form></li>
+                    </ul>
+                <!--
+                </div>
+                <div th:case="*">
+                    <ul class="nav navbar-nav navbar-right" id="navUser">
+                        <li class="nav-item"><a class="nav-link" th:href="@{/profile}"><span class="glyphicon glyphicon-user"></span> Profile User</a></li>
+                        <li><form th:action="logout" method="post"><button type="submit" class="btn btn-link navbar-btn navbar-link">
+                            Log off</button></form></li>
+                    </ul>
+                </div>
+                -->
+            </div>
         </div>
     </nav>
 </div>

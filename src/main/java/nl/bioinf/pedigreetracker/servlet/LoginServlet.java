@@ -61,9 +61,9 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("user", new User(userAuthenticated.getUserName(),
                                                             userAuthenticated.getEmail(),
                                                             userAuthenticated.getRole()));
-                nextPage = "home";
+                nextPage = "profile";
             } else {
-                ctx.setVariable("message", "Combination of Username and password is incorrect.");
+                ctx.setVariable("message", "Combination of username and password is incorrect.");
                 ctx.setVariable("message_type", "error");
                 nextPage = "login";
             }
@@ -92,7 +92,10 @@ public class LoginServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 locale);
-        ctx.setVariable("message", "Fill out the login form!");
+        // Is this a necessity?
+        //ctx.getVariable("message");
+
+        ctx.setVariable("message", "Please sign in");
         ctx.setVariable("message_type", "info");
 
         templateEngine.process("login", ctx, response.getWriter());

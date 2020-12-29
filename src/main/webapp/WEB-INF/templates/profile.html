@@ -1,0 +1,22 @@
+<!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <title>Home Page</title>
+</head>
+<body>
+<div th:insert="template :: navbar"></div>
+
+<ul th:object="${session.user}">
+    <h2 th:text="'Welcome ' + *{userName}">_username_</h2>
+    <h3 th:text="'Your account email: ' + *{email}">_email_</h3>
+    <h3 th:text="'Your Role: ' + *{role}">_role_</h3>
+</ul>
+
+<div th:insert="template :: footer"></div>
+</body>
+</html>
