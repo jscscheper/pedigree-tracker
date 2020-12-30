@@ -13,4 +13,10 @@ public interface DatabaseInterface {
     void insertUser(String userName, String email, String password, Role role) throws DatabaseException;
 
     boolean checkUser(String userName, String email) throws DatabaseException;
+
+    //void updateData() throws DatabaseException;
+
+    //void insertData() throws DatabaseException;
+
+    //void deleteData() throws DatabaseException;
 }

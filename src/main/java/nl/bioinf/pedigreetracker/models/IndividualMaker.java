@@ -1,103 +1,102 @@
 package nl.bioinf.pedigreetracker.models;
 
+import java.util.Date;
+
 public class IndividualMaker {
+    private char ID;
+    private String name;
+    private int age;
+    private Date dateOfBirth;
+    private String gender;
+    private boolean sick;
+    private boolean deceased;
+    private String reproduction;
+    private String[] relationships;
 
-    private int key;
-    private String n;
-    private String s;
-    private int m;
-    private int f;
-    private int ux;
-    private int vir;
-    private char[] a;
-
-    public IndividualMaker(int key, String n, String s, int m, int f, int ux, int vir, char[] a) {
-
-        this.key =key;
-        this.n = n;
-        this.s = s;
-        this.m = m;
-        this.f = f;
-        this.ux = ux;
-        this.vir = vir;
-        this.a = a;
-
+    public IndividualMaker(char ID, String name, int age, Date dateOfBirth,
+                           String gender, boolean sick, boolean deceased,
+                           String reproduction, String[] relationships) {
+        this.ID = ID;
+        this.name = name;
+        this.age = age;
+        this.dateOfBirth = dateOfBirth;
+        this.gender = gender;
+        this.sick = sick;
+        this.deceased = deceased;
+        this.reproduction = reproduction;
+        this.relationships = relationships;
     }
 
-    public void setKey(int key) {
-        this.key = key;
+    public void setID(char ID) {
+        this.ID = ID;
     }
 
-    public void setName(String n) {
-        this.n = n;
+    public char getID() {
+        return ID;
     }
 
-    public void setSex(String s) {
-        this.s = s;
-    }
-
-    public void setMotherKey(int m) {
-        this.m = m;
-    }
-
-    public void setFatherKey(int f) {
-        this.f = f;
-    }
-
-    public void setWife(int ux) {
-        this.ux = ux;
-    }
-
-    public void setHusband(int vir) {
-        this.vir = vir;
-    }
-
-    public void setAttributes(char[] a) {
-        this.a = a;
-    }
-
-    public int getKey() {
-        return key;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getName() {
-        return n;
+        return name;
     }
 
-    public String getSex() {
-        return s;
+    public void setAge(int age) {
+        this.age = age;
     }
 
-    public int getMotherKey() {
-        return m;
+    public int getAge() {
+        return age;
     }
 
-    public int getFatherKey() {
-        return f;
+    public void setDateOfBirth(Date dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
     }
 
-    public int getWife() {
-        return ux;
+    public Date getDateOfBirth() {
+        return dateOfBirth;
     }
 
-    public int getHusband() {
-        return vir;
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 
-    public char[] getAttributes() {
-        return a;
+    public String getGender() {
+        return gender;
     }
 
-//    @Override
-//    public String toString() {
-//        return "Individual properties: " +
-//                "\n - Identifier: " + identifier +
-//                "\n - Name: " + firstName + lastName +
-//                "\n - Gender: " + gender +
-//                "\n - Phenotype: " + phenotype +
-//                "\n - Deceased: " + deceased +
-//                "\n - Mother and Father: " + mother + " " + father +
-//                "\n - Relationships: " + relationship;
-//    }
+    public void setSick(boolean sick) {
+        this.sick = sick;
+    }
+
+    public boolean getSick() {
+        return sick;
+    }
+
+    public void setDeceased(boolean deceased) {
+        this.deceased = deceased;
+    }
+
+    public boolean getDeceased() {
+        return deceased;
+    }
+
+    public void setReproduction(String reproduction) {
+        this.reproduction = reproduction;
+    }
+
+    public String getReproduction() {
+        return reproduction;
+    }
+
+    public void setRelationships(String[] relationships) {
+        this.relationships = relationships;
+    }
+
+    public String[] getRelationships() {
+        return relationships;
+    }
 }
 

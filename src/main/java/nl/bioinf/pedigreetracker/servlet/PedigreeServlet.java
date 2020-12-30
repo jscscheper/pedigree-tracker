@@ -59,16 +59,16 @@ public class PedigreeServlet extends HttpServlet {
                 request.getServletContext(),
                 locale);
 
-        IndividualMaker person = new IndividualMaker(Integer.parseInt(request.getParameter("key")),
-                request.getParameter("name"),
-                request.getParameter("sex"),
-                Integer.parseInt(request.getParameter("indexMother")),
-                Integer.parseInt(request.getParameter("indexFather")),
-                Integer.parseInt(request.getParameter("indexWife")),
-                Integer.parseInt(request.getParameter("indexHusband")),
-                request.getParameter("attributes").toCharArray());
+        //IndividualMaker person = new IndividualMaker(Integer.parseInt(request.getParameter("key")),
+        //        request.getParameter("name"),
+        //        request.getParameter("sex"),
+         //       Integer.parseInt(request.getParameter("indexMother")),
+        //        Integer.parseInt(request.getParameter("indexFather")),
+        //        Integer.parseInt(request.getParameter("indexWife")),
+        //        Integer.parseInt(request.getParameter("indexHusband")),
+        //        request.getParameter("attributes").toCharArray());
 
-        System.out.println(ToJSON.buildJSON(person));
+        //System.out.println(ToJSON.buildJSON(person));
 
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
