@@ -2,8 +2,8 @@ package nl.bioinf.pedigreetracker.models;
 
 import java.util.Date;
 
-public class IndividualMaker {
-    private char ID;
+public class PedigreeConstructor {
+    private char UserID;
     private String name;
     private int age;
     private Date dateOfBirth;
@@ -13,10 +13,13 @@ public class IndividualMaker {
     private String reproduction;
     private String[] relationships;
 
-    public IndividualMaker(char ID, String name, int age, Date dateOfBirth,
-                           String gender, boolean sick, boolean deceased,
-                           String reproduction, String[] relationships) {
-        this.ID = ID;
+    public PedigreeConstructor() {
+    }
+
+    public PedigreeConstructor(char ID, String name, int age, Date dateOfBirth,
+                               String gender, boolean sick, boolean deceased,
+                               String reproduction, String[] relationships) {
+        this.UserID = ID;
         this.name = name;
         this.age = age;
         this.dateOfBirth = dateOfBirth;
@@ -28,11 +31,11 @@ public class IndividualMaker {
     }
 
     public void setID(char ID) {
-        this.ID = ID;
+        this.UserID = ID;
     }
 
     public char getID() {
-        return ID;
+        return UserID;
     }
 
     public void setName(String name) {

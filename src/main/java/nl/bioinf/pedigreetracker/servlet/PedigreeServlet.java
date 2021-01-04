@@ -1,7 +1,6 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
-import nl.bioinf.pedigreetracker.models.IndividualMaker;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -13,7 +12,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Locale;
-import nl.bioinf.pedigreetracker.models.ToJSON;
 
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {

@@ -3,7 +3,7 @@ import org.json.JSONObject;
 
 public class ToJSON {
 
-    public static JSONObject buildJSON(IndividualMaker person) {
+    public static JSONObject buildJSON(PedigreeConstructor person) {
         JSONObject jsonObject = new JSONObject();
 
         //jsonObject.put("key", person.getKey());
