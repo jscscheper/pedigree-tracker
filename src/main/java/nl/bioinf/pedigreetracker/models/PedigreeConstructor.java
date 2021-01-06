@@ -13,9 +13,6 @@ public class PedigreeConstructor {
     private String reproduction;
     private String[] relationships;
 
-    public PedigreeConstructor() {
-    }
-
     public PedigreeConstructor(char ID, String name, int age, Date dateOfBirth,
                                String gender, boolean sick, boolean deceased,
                                String reproduction, String[] relationships) {

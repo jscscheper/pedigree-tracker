@@ -1,5 +1,4 @@
 DROP TABLE IF EXISTS Pedigree;
-
 CREATE TABLE Nodes (
                        node_id INT NOT NULL auto_increment,
                        name VARCHAR(100) NOT NULL,
@@ -14,7 +13,6 @@ CREATE TABLE Nodes (
 );
 
 DROP TABLE IF EXISTS Pedigrees;
-
 CREATE TABLE Pedigrees (
     pedigree_id INT NOT NULL auto_increment,
     user_id INT,

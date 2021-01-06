@@ -3,92 +3,235 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
-    <title>Register</title>
+    <title>Pedigree Builder</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <link href="https://code.jquery.com/ui/1.12.1/themes/cupertino/jquery-ui.min.css" rel="stylesheet" type="text/css" media="all" />
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" media="all" />
     <link rel="stylesheet" th:href="@{@/pedigree.css}">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-    <!--<script type="text/javascript" th:src="@{/js/go-debug.js}"></script>
-    <script type="text/javascript" th:src="@{js/TestGraph.js}"></script>-->
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3@5.16.0/dist/d3.min.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
     <script type="text/javascript" th:src="@{js/pedigree-builder.js}"></script>
+
     <script type="text/javascript">
+        function capitaliseFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+        var DEFAULT_DISEASES = [
+            {'type': 'Diabetes', 'colour': '#f67f90'}
+        ];
+
         $( document ).ready(function() {
             var parent_width = $('#pedigrees').parent().width();
-            var margin = ($(window).width()-parent_width > 10 ? 100 : 30);
-            var svg_width = (parent_width > 750 ? (parent_width*8/12 - margin) : parent_width- margin);
+            var margin = ($(window).width() - parent_width > 10 ? 100 : 30);
+            var svg_width = (parent_width > 750 ? (parent_width * 8 / 12 - margin) : parent_width - margin);
 
             var dataset = [
-                {"name": "m11", "display_name": "John",  "sex": "M", "diabetes_diagnosis_age": 55, "top_level": true},
-                {"name": "f11", "display_name": "Jane",  "sex": "F", "status": 1, "top_level": true},
+                {"name": "m11", "display_name": "John", "sex": "M", "diabetes_diagnosis_age": 55, "top_level": true},
+                {"name": "f11", "display_name": "Jane", "sex": "F", "status": 1, "top_level": true},
                 {"name": "m12", "display_name": "Jack", "sex": "M", "top_level": true},
                 {"name": "f12", "display_name": "Jill", "sex": "F", "top_level": true},
                 {"name": "m21", "display_name": "Jim", "sex": "M", "mother": "f11", "father": "m11", "age": 56},
                 {"name": "f21", "display_name": "Jan", "sex": "F", "mother": "f12", "father": "m12", "age": 63},
                 {"name": "ch1", "display_name": "Ana", "sex": "F", "mother": "f21", "father": "m21", "proband": true, "age": 25}
             ];
+
+            // Store_type can either be 'array', 'session' and 'local'
             var opts = {
                 'targetDiv': 'pedigrees',
-                'btn_target': 'history_ex8',
+                'btn_target': 'demo_history',
                 'store_type': 'session',
                 'width': svg_width,
                 'height': 500,
                 'symbol_size': 35,
                 'edit': true,
-                'diseases': [
-                    {'type': 'diabetes', 'colour': '#F68F35'},
-                ],
+                'diseases': $.extend(true, [], DEFAULT_DISEASES),
                 'DEBUG': (pedigree_util.urlParam('debug') === null ? false : true)
             };
-            //$('#opts').append(JSON.stringify(opts, null, 4));
+
+            $('#opts').append(JSON.stringify(opts, null, 4));
             var local_dataset = pedcache.current(opts);
             if (local_dataset !== undefined && local_dataset !== null) {
                 opts.dataset = local_dataset;
             } else {
                 opts.dataset = dataset;
             }
-            opts= ptree.build(opts);
 
-
-            function search_pedigree_data(search) {
-                var pedigree = pedcache.current(opts);		// current pedigree data
-                var html = "";
-                for(var p=0; p<pedigree.length; p++){
-                    var found = false;
-                    var attr = '';
-                    $.each(pedigree[p], function(key, value) {
-                        if(search == key || search == value ||
-                            key.indexOf(search) !== -1 || (""+value).indexOf(search) !== -1) {
-                            found = true;
-                            attr += "<strong><font color='red'>"+ key + ":" + value + "; " + "</font></strong>";
-                        } else {
-                            attr += key + ":" + value + "; ";
-                        }
-                    });
-                    if(found) {
-                        html += attr + "<br>";
-                    }
-                }
-                if(html !== '') {
-                    $('#search_result').html(html);
-                } else {
-                    $('#search_result').html("No matches");
-                }
+            var dis = localStorage.getItem('diseases');
+            if (dis !== undefined && dis !== null) {
+                opts.diseases = JSON.parse(dis);
             }
 
-            $('button').click(function() {
-                search_pedigree_data($('input[type="text"]').val());
-            });
+            localStorage.setItem("pedigreeData", JSON.stringify(pedcache.current(opts)));
+            opts = ptree.build(opts);
 
-            $('input[type="text"]').keypress(function(e){
-                if(e.which == 13) // enter key pressed
-                    search_pedigree_data($('input[type="text"]').val());
+            <!-- edit disease configuration -->
+            $('#fh_edit_settings').on("click", function () {
+                $('#fh_settings').dialog({
+                    autoOpen: false,
+                    title: "Disease Configuration",
+                    buttons: [
+                        {
+                            text: "RESET",
+                            click: function () {
+                                $("#reset_dialog").dialog({
+                                    modal: true,
+                                    buttons: {
+                                        Yes: function () {
+                                            newdataset = ptree.copy_dataset(pedcache.current(opts));
+                                            opts.dataset = newdataset;
+                                            opts.diseases = $.extend(true, [], DEFAULT_DISEASES);
+                                            ptree.rebuild(opts);
+                                            update_diseases();
+                                            localStorage.setItem('diseases', JSON.stringify(opts.diseases));
+                                            $(this).dialog("close");
+                                        },
+                                        No: function () {
+                                            $(this).dialog("close");
+                                        }
+                                    }
+                                });
+                            }
+                        },
+                        {
+                            text: "OK",
+                            click: function () {
+                                $(this).dialog("close");
+                                newdataset = ptree.copy_dataset(pedcache.current(opts));
+                                opts.dataset = newdataset;
+                                ptree.rebuild(opts);
+                            }
+                        }
+                    ],
+                    width: ($(window).width() > 400 ? 450 : $(window).width() - 30)
+                });
+                var html_dis =
+                    '<br><div class="row">' +
+                    '<div class="col-md-4 text-right">' +
+                    '<label for="dis_name">Add Disease:</label>' +
+                    '</div>' +
+                    '<div class="col-md-6">' +
+                    '<input type="text" class="form-control" id="dis_name">' +
+                    '</div>' +
+                    '<div class="col-md-2">' +
+                    '<label class="btn btn-default btn-file">' +
+                    '<input id="add_disease" type="button" style="display: none;"/><i class="fa fa-plus" aria-hidden="true"></i>' +
+                    '</label>' +
+                    '</div>' +
+                    '</div><br><div id="disease_table"></div>';
+
+                function validTextColour(stringToTest) {
+                    //Alter the following conditions according to your need.
+                    if (stringToTest === "") {
+                        return false;
+                    }
+                    if (stringToTest === "inherit") {
+                        return false;
+                    }
+                    if (stringToTest === "transparent") {
+                        return false;
+                    }
+
+                    var image = document.createElement("img");
+                    image.style.color = "rgb(0, 0, 0)";
+                    image.style.color = stringToTest;
+                    if (image.style.color !== "rgb(0, 0, 0)") {
+                        return true;
+                    }
+                    image.style.color = "rgb(255, 255, 255)";
+                    image.style.color = stringToTest;
+                    var isValid = image.style.color !== "rgb(255, 255, 255)";
+                    image.remove();
+                    return isValid;
+                }
+
+                function update_diseases() {
+                    var tab = "<table class='table table-condensed table-striped table-bordered'>" +
+                        "<thead><tr><th>Disease</th><th>Colour</th><th></th></tr></thead>";
+                    $.each(opts.diseases, function (k, v) {
+                        var disease_colour = '&thinsp;<span style="padding-left:5px;background:' + opts.diseases[k].colour + '"></span>';
+                        tab += "<tr>" +
+                            "<td style='text-align:right'>" + capitaliseFirstLetter(v.type.replace(/_/g, " ")) +
+                            disease_colour + "&nbsp;</td>" +
+                            "<td>" +
+                            "<input type='text' class='form-control' id='disease_colour-" + v.type + "' value='" + opts.diseases[k].colour + "'>" +
+                            "</td>" +
+                            "<td>" +
+                            "<label class='btn btn-default btn-sm'>" +
+                            "<input id='delete_disease-" + v.type + "' type='button' style='display: none;'/>" +
+                            "<i class='fa fa-times' aria-hidden='true' style='color:#8B0000'></i>" +
+                            "</label>" +
+                            "</td>" +
+                            "</tr>";
+                    });
+                    tab += "</table>";
+                    $('#disease_table').html(tab);
+
+                    $("input[id^='delete_disease-']").on("click", function () {
+                        var this_disease = $(this).attr('id').replace('delete_disease-', '');
+                        var new_diseases = $.extend(true, [], opts.diseases);
+                        new_diseases = new_diseases.filter(function (el) {
+                            return el.type !== this_disease;
+                        });
+                        opts.diseases = new_diseases;
+                        localStorage.setItem('diseases', JSON.stringify(opts.diseases));
+                        update_diseases();
+                    });
+
+                    $('input[id^="disease_colour-"]').on('keypress mouseleave', function (e) {
+                        var code = (e.keyCode ? e.keyCode : e.which);
+                        if (code == 13 || code == 0) {
+                            var this_disease = $(this).attr('id').replace('disease_colour-', '');
+                            var this_colour = $(this).val();
+                            // test if valid colour string or hex
+                            if (!validTextColour(this_colour) && !/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(this_colour)) {
+                                console.error('Invalid colour!', this_colour);
+                                return;
+                            }
+                            var new_diseases = $.extend(true, [], opts.diseases);
+                            $.each(new_diseases, function (index, value) {
+                                if (value.type == this_disease) {
+                                    value.colour = this_colour;
+                                }
+                            });
+                            opts.diseases = new_diseases;
+                            localStorage.setItem('diseases', JSON.stringify(opts.diseases));
+                            update_diseases();
+                        }
+                    });
+                }
+
+                $('#fh_settings').html(html_dis);
+                update_diseases();
+                $('#fh_settings').dialog('open');
+
+                $('#add_disease').on("click", function () {
+                    if ($('#dis_name').val() == "")
+                        return;
+                    var new_diseases = $.extend(true, [], opts.diseases);
+                    new_diseases.push({'type': $('#dis_name').val().replace(/\s/g, "_"), 'colour': 'red'});
+                    opts.diseases = new_diseases;
+                    localStorage.setItem('diseases', JSON.stringify(opts.diseases));
+                    update_diseases();
+                });
             });
         });
+
+        $(function() {
+            $('#pedigree-data').click(saveForm());
+        })
+
+        function saveForm() {
+            var pedigree = localStorage.getItem('pedigreeData');
+            $.ajax ({
+                method: "POST",
+                url: "/pedigree",
+                data: {"data":pedigree},
+                success: console.log("")
+            })
+        }
     </script>
 </head>
 <body>
@@ -97,65 +240,37 @@
 
 <div class="text-center">
     <h2>Pedigree Builder</h2>
-    <div id='search_result'></div>
-    <div id='history_ex8'></div>
+    <label class="btn btn-default btn-file">
+        <input id="load" type="file" style="display: none;"/>Load
+    </label>
+    <label class="btn btn-default btn-file">
+        <input id="save" type="button" style="display: none;"/>Save
+    </label>
+    <label class="btn btn-default btn-file">
+        <input id="print" type="button" style="display: none;"/>Print
+    </label>
+    <label class="btn btn-default btn-file">
+        <input id="svg_download" type="button" style="display: none;"/>SVG
+    </label>
+    <label class="btn btn-default btn-file">
+        <input id="png_download" type="button" style="display: none;"/>PNG
+    </label>
+
+    <form method="post">
+        <input type="hidden" name="data" id="pedigree-data"/>
+        <input type="submit" value="Post" />
+    </form>
+
+    <label class="btn btn-default btn-file">
+        <input id="fh_edit_settings" type="button" style="display: none;"/><i class="fa fa-cog" aria-hidden="true"></i>
+    </label>
+    <div id='demo_history'></div>
     <div id="pedigrees"></div>
     <div id="node_properties"></div>
+    <div id="fh_settings"></div>
+    <div id="reset_dialog" title="Confirmation Disease Reset"></div>
 </div>
 
-<div class="container card card-color">
-    <form action="pedigree" id="sampleForm" method="post">
-        <h2>Sample Form For Tree Building</h2>
-
-        <div class="form-row">
-            <label for="key">Key</label>
-            <input type="text" class="input-text input-text-block w-100" id="key" name="key">
-        </div>
-
-        <div class="form-row">
-            <label for="name">Name</label>
-            <input type="text" class="input-text input-text-block w-100" id="name" name="name">
-        </div>
-
-        <div class="form-row">
-            <legend>Choose your gender:</legend>
-            <label for="M">Male</label>
-            <input type="radio" name="sex" id="M" value="M" checked>
-            <label for="F">Female</label>
-            <input type="radio" name="sex" id="F" value="F">
-        </div>
-
-        <div class="form-row">
-            <label for="indexMother">Mother at key..</label>
-            <input type="text" class="input-text input-text-block w-100" id="indexMother" name="indexMother">
-        </div>
-
-        <div class="form-row">
-            <label for="indexFather">Father at key..</label>
-            <input type="text" class="input-text input-text-block w-100" id="indexFather" name="indexFather">
-        </div>
-
-        <div class="form-row">
-            <label for="indexWife">Wife at key..</label>
-            <input type="text" class="input-text input-text-block w-100" id="indexWife" name="indexWife">
-        </div>
-
-        <div class="form-row">
-            <label for="indexHusband">Husband at key..</label>
-            <input type="text" class="input-text input-text-block w-100" id="indexHusband" name="indexHusband">
-        </div>
-
-        <div class="form-row">
-            <label for="attributes">Attributes</label>
-            <input type="text" class="input-text input-text-block w-100" id="attributes" name="attributes">
-        </div>
-
-        <div class="form-row mx-auto">
-            <button type="submit" class="btn-submit" id="btnSubmit">
-                Submit
-            </button>
-        </div>
-    </form>
-</div>
+<div th:insert="template :: footer"></div>
 </body>
 </html>
