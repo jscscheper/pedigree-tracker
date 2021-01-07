@@ -11,6 +11,7 @@ public final class MySQLImplementer implements DatabaseInterface {
     private static final String GET_USER = "get_user";
     private static final String INSERT_USER = "insert_user";
     private static final String CHECK_USER = "check_user";
+    private static final String INSERT_PEDIGREE = "insert_pedigree";
     private final String url;
     private final String dbUser;
     private final String dbPassword;
@@ -57,6 +58,10 @@ public final class MySQLImplementer implements DatabaseInterface {
                 " VALUES (?, ?, ?, ?)";
         statement = connection.prepareStatement(insertQuery);
         this.preparedStatements.put(INSERT_USER, statement);
+
+        String insertPedigree = "INSERT INTO pedigrees (pedigree_build)" + "VALUES (?)";
+        statement = connection.prepareStatement(insertPedigree);
+        this.preparedStatements.put(INSERT_PEDIGREE, statement);
     }
 
     @Override
@@ -95,6 +100,19 @@ public final class MySQLImplementer implements DatabaseInterface {
             ex.printStackTrace();
             throw new DatabaseException("Something went wrong when trying to look if " + userName + " and " + email +
                     " are unique.", ex.getCause());
+        }
+    }
+
+    @Override
+    public void insertPedigree(String JSONData) throws DatabaseException {
+        try {
+            //System.out.println(JSONData);
+            PreparedStatement statement = this.preparedStatements.get(INSERT_PEDIGREE);
+            statement.setString(1, JSONData);
+            statement.executeUpdate();
+            statement.close();
+        } catch (Exception ex) {
+            throw new DatabaseException("Something is wrong with the pedigree:", ex.getCause());
         }
     }
 

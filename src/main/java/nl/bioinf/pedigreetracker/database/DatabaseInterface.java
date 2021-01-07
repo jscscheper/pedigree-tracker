@@ -16,7 +16,7 @@ public interface DatabaseInterface {
 
     //void updateData() throws DatabaseException;
 
-    //void insertData() throws DatabaseException;
+    void insertPedigree(String JSONData) throws DatabaseException;
 
     //void deleteData() throws DatabaseException;
 }

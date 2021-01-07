@@ -1,6 +1,10 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
+import nl.bioinf.pedigreetracker.database.DatabaseException;
+import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
+import nl.bioinf.pedigreetracker.database.DatabaseInterface;
+import nl.bioinf.pedigreetracker.models.Role;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -19,6 +23,7 @@ import java.util.Map;
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
     private TemplateEngine templateEngine;
+    final DatabaseInterface source = DatabaseInitializer.getDataSource();
 
     @Override
     public void init() throws ServletException {
@@ -61,8 +66,19 @@ public class PedigreeServlet extends HttpServlet {
                 request.getServletContext(),
                 locale);
 
+        addPedigree(data);
+
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
+
+    private void addPedigree(String JSONData) {
+        try {
+            source.insertPedigree(JSONData);
+        } catch (DatabaseException ex) {
+            ex.printStackTrace();
+        }
+    }
+
 }
 
 
