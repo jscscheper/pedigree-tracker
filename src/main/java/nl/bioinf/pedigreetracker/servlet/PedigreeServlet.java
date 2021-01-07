@@ -40,14 +40,6 @@ public class PedigreeServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String df = request.getParameter("df");
-        System.out.println(df);
-
-        String lastname = request.getParameter("lastname");
-        System.out.println(lastname);
-
-        System.out.println(request.getParameter("id"));
-
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
@@ -60,21 +52,7 @@ public class PedigreeServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String data = request.getParameter("data");
-        String df = request.getParameter("df");
         System.out.println("data: " + data);
-        System.out.println("df: " + df);
-
-
-        System.out.println("Here!");
-        Map<String, String[]> data_ = request.getParameterMap();
-
-        for (Object item : data_.values()) {
-            String[] stringArray = (String[]) item;
-            System.out.println(Arrays.toString(stringArray));
-        }
-
-        HttpSession session = request.getSession();
-        System.out.println(session.getAttributeNames());
 
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(

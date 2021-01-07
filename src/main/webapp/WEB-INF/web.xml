@@ -7,4 +7,23 @@
         <param-name>db-type</param-name>
         <param-value>mysql</param-value>
     </context-param>
+
+    <servlet-mapping>
+        <servlet-name>FileUploadServlet</servlet-name>
+        <url-pattern>/pedigree/data-upload</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>FileUploadServlet</servlet-name>
+        <servlet-class>nl.bioinf.pedigreetracker.servlet.FileUploadServlet</servlet-class>
+        <init-param>
+            <param-name>upload_dir</param-name>
+            <param-value>...</param-value>
+        </init-param>
+        <multipart-config>
+            <location>...</location>
+            <max-file-size>20848820</max-file-size>
+            <max-request-size>418018841</max-request-size>
+            <file-size-threshold>1048576</file-size-threshold>
+        </multipart-config>
+    </servlet>
 </web-app>

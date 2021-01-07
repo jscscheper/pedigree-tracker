@@ -7,21 +7,25 @@ import org.thymeleaf.context.WebContext;
 import javax.servlet.ServletConfig;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
+import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.io.File;
 import java.io.IOException;
 import java.util.Locale;
 
-@WebServlet(name = "FileUploadServlet", urlPatterns = "/pedigree/upload-file")
+@WebServlet(name = "FileUploadServlet", urlPatterns = "/pedigree/data-upload")
 public class FileUploadServlet extends HttpServlet {
     private TemplateEngine templateEngine;
+    private String uploadDir;
 
     @Override
     public void init() throws ServletException {
         System.out.println("[FileUploadServlet] Running no-arg init()");
         this.templateEngine = WebConfig.getTemplateEngine();
+        this.uploadDir = getInitParameter("upload_dir");
     }
 
     @Override
@@ -49,6 +53,14 @@ public class FileUploadServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        File file = new File(this.uploadDir);
+
+        if (! file.exists()) {
+            throw new IllegalStateException("Upload directory does not exist!");
+        }
+
+        System.out.println(this.uploadDir);
+
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,

@@ -49,7 +49,7 @@ public final class MySQLImplementer implements DatabaseInterface {
         PreparedStatement statement = connection.prepareStatement(fetchQuery);
         this.preparedStatements.put(GET_USER, statement);
 
-        String checkUserQuery = "SELECT user_name, user_email FROM Users WHERE user_name = ? user_email = ?";
+        String checkUserQuery = "SELECT user_name, user_email FROM Users WHERE user_name = ? AND user_email = ?";
         statement = connection.prepareStatement(checkUserQuery);
         this.preparedStatements.put(CHECK_USER, statement);
 

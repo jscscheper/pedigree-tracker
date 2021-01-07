@@ -64,7 +64,7 @@
                 opts.diseases = JSON.parse(dis);
             }
 
-            localStorage.setItem("pedigreeData", JSON.stringify(pedcache.current(opts)));
+            localStorage.setItem("pedigreeData", JSON.stringify(opts.dataset));
             opts = ptree.build(opts);
 
             <!-- edit disease configuration -->
@@ -220,17 +220,17 @@
         });
 
         $(function() {
-            $('#pedigree-data').click(saveForm());
-        })
+            $('#pedigree-data').click(saveForm);
+        });
 
         function saveForm() {
-            var pedigree = localStorage.getItem('pedigreeData');
+            var pedigree = localStorage.getItem("pedigreeData");
             $.ajax ({
                 method: "POST",
                 url: "/pedigree",
                 data: {"data":pedigree},
                 success: console.log("")
-            })
+            });
         }
     </script>
 </head>
@@ -255,12 +255,10 @@
     <label class="btn btn-default btn-file">
         <input id="png_download" type="button" style="display: none;"/>PNG
     </label>
-
-    <form method="post">
-        <input type="hidden" name="data" id="pedigree-data"/>
-        <input type="submit" value="Post" />
+    <form method="post" id="pedigree-data">
+        <input type="hidden" name="data" />
+        <input type="button" value="Post" />
     </form>
-
     <label class="btn btn-default btn-file">
         <input id="fh_edit_settings" type="button" style="display: none;"/><i class="fa fa-cog" aria-hidden="true"></i>
     </label>

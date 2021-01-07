@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS Pedigree;
+DROP TABLE IF EXISTS Nodes;
 CREATE TABLE Nodes (
                        node_id INT NOT NULL auto_increment,
                        name VARCHAR(100) NOT NULL,
@@ -16,10 +16,8 @@ DROP TABLE IF EXISTS Pedigrees;
 CREATE TABLE Pedigrees (
     pedigree_id INT NOT NULL auto_increment,
     user_id INT,
-    node_id INT,
     pedigree_title VARCHAR(100),
     dateConstructed DATE NOT NULL,
     PRIMARY KEY (pedigree_id),
-    FOREIGN KEY (user_id) REFERENCES Users(user_id),
-    FOREIGN KEY (node_id) REFERENCES Nodes(node_id)
+    FOREIGN KEY (user_id) REFERENCES Users(user_id)
 );

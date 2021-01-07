@@ -10,7 +10,7 @@
 <!-- Banner -->
 <div th:fragment="banner">
 </div>
-
+<li class="nav-item"><a class="nav-link" th:href="@{/pedigree}">Pedigree Tracker</a></li>
 <!-- Navbar -->
 <div th:fragment="navbar">
     <nav class="navbar navbar-inverse">
@@ -22,8 +22,17 @@
                 <li class="nav-item"><a class="nav-link" th:href="@{/home}">Home</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/pedigree}">Pedigree Tracker</a></li>
             </ul>
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenu"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Pedigree Tracker
+                </button>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenu">
+                    <a class="dropdown-item" th:href="@{/pedigree}"> Build Pedigree</a>
+                    <a class="dropdown-item" th:href="@{/pedigree/data-upload}"> Upload File</a>
+                </div>
+            </div>
             <div th:if="${session.user} == null">
                 <ul class="nav navbar-nav navbar-right" id="navGuest">
                     <li class="nav-item"><a class="nav-link" th:href="@{/register}"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>

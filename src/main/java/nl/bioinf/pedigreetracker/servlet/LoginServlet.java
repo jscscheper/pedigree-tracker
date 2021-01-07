@@ -92,8 +92,6 @@ public class LoginServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 locale);
-        // Is this a necessity?
-        //ctx.getVariable("message");
 
         ctx.setVariable("message", "Please sign in");
         ctx.setVariable("message_type", "info");
