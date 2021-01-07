@@ -86,6 +86,13 @@ public class LoginServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        String message = "";
+
+        if (session.getAttribute("message") != null) {
+            message = session.getAttribute("message").toString();
+        }
+
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
@@ -93,7 +100,7 @@ public class LoginServlet extends HttpServlet {
                 request.getServletContext(),
                 locale);
 
-        ctx.setVariable("message", "Please sign in");
+        ctx.setVariable("message", message);
         ctx.setVariable("message_type", "info");
 
         templateEngine.process("login", ctx, response.getWriter());

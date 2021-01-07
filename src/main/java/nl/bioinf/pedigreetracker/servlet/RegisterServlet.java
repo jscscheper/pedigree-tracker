@@ -84,7 +84,7 @@ public class RegisterServlet extends HttpServlet {
                 nextPage = "home";
             } else {
                 nextPage = "register";
-                System.out.println("User: " + user + " already exists");
+                session.setAttribute("message", "User " + user + "already exists!");
             }
         } else {
             nextPage = "home";

@@ -13,7 +13,7 @@
 <body class="text-center">
 
 <form class="form-signin" action="login" method="POST">
-    <h1 class="h3 mb-3 font-weight-normal" th:text="${message}">_Message_</h1>
+    <h1 class="h3 mb-3 font-weight-normal">Login</h1>
     <h2>_Space for an image_</h2>
     <label for="inputUsername" class="sr-only">Username</label>
     <input id="inputUsername" type="text" class="form-control" placeholder="Username" name="username" required autofocus>
@@ -26,6 +26,7 @@
         </label>
     </div>
     -->
+    <p th:text="${message}" style="color:red;"></p>
     <p><a th:href="@{/register}"> New? Register here!</a></p>
     <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
 </form>
