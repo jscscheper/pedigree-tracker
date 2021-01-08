@@ -57,18 +57,12 @@ public class PedigreeServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String data = request.getParameter("data");
-        System.out.println("data: " + data);
-
-        Locale locale = request.getLocale();
-        WebContext ctx = new WebContext(
-                request,
-                response,
-                request.getServletContext(),
-                locale);
-
         addPedigree(data);
 
-        templateEngine.process("pedigree", ctx, response.getWriter());
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(data);
+        // Kijken of hij updated met een kleine wijziging
     }
 
     private void addPedigree(String JSONData) {
