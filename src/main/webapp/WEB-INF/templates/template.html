@@ -23,8 +23,8 @@
                 <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
                 <li class="dropdown">
-                    <a class="dropdown-toggle" data-toggle="dropdown"> Pedigree</a>
-                    <ul class="dropdown-menu">
+                    <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Pedigree </a>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <li><a th:href="@{/pedigree}"> Build Pedigree</a></li>
                         <li><a th:href="@{/pedigree/data-upload}"> Upload File</a></li>
                     </ul>
