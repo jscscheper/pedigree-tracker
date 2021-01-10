@@ -16,7 +16,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
 
@@ -45,6 +47,9 @@ public class PedigreeServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        System.out.println("Here! -- GET");
+        String data = request.getParameter("data");
+        System.out.println("data -- get: " + data);
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
@@ -57,12 +62,8 @@ public class PedigreeServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String data = request.getParameter("data");
-        addPedigree(data);
-
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(data);
-        // Kijken of hij updated met een kleine wijziging
+        System.out.println("data -- post: " + data);
+        //addPedigree(data);
     }
 
     private void addPedigree(String JSONData) {
