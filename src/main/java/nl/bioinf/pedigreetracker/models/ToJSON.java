@@ -1,10 +1,10 @@
 package nl.bioinf.pedigreetracker.models;
-import org.json.JSONObject;
+
 
 public class ToJSON {
 
-    public static JSONObject buildJSON(PedigreeConstructor person) {
-        JSONObject jsonObject = new JSONObject();
+    public static String buildJSON(PedigreeConstructor person) {
+
 
         //jsonObject.put("key", person.getKey());
         ///jsonObject.put("n", person.getName());
@@ -15,6 +15,6 @@ public class ToJSON {
        /// jsonObject.put("vir", person.getHusband());
        /// jsonObject.put("a", person.getAttributes());
 
-        return jsonObject;
+        return null;
     }
 }

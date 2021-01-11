@@ -2133,12 +2133,31 @@
 		});
 	};
 
+	ptree.get = function() {
+		var pedigree_data = $('#newData');
+		$.ajax({
+			url: "/pedigree",
+			type: 'POST',
+			dataType: 'json',
+			data: pedigree_data,
+			success: function(data) {
+				localStorage.setItem("newPedigreeData", data);
+			}
+		});
+	};
+
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
 		pedcache.add(opts);
-		//place to be
 		localStorage.setItem("pedigreeData", JSON.stringify(pedcache.current(opts)));
 		ptree.save();
+		ptree.get();
+
+		var new_pedigree = localStorage.getItem("newPedigreeData");
+		if(new_pedigree !== undefined && new_pedigree !== null) {
+			opts.dataset = JSON.parse(new_pedigree);
+		}
+
 		try {
 			ptree.build(opts);
 		} catch(e) {

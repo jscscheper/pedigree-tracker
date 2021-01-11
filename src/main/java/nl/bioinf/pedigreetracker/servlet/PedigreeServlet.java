@@ -1,5 +1,6 @@
 package nl.bioinf.pedigreetracker.servlet;
 
+import com.google.gson.Gson;
 import nl.bioinf.pedigreetracker.config.WebConfig;
 import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
@@ -63,7 +64,16 @@ public class PedigreeServlet extends HttpServlet {
             throws ServletException, IOException {
         String data = request.getParameter("data");
         System.out.println("data -- post: " + data);
+        // Add to (tmp?) database
         //addPedigree(data);
+        // Calculate distances
+        //calculateDisease();
+        // Get the updated information
+        String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true},{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true},{\"name\":\"BhJS\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true},{\"name\":\"eZHz\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"WRoc\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"bfTE\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}]";
+        // Return updated tree
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(new Gson().toJson(newData));
     }
 
     private void addPedigree(String JSONData) {
