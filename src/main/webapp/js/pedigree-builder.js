@@ -2149,6 +2149,7 @@
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
 		pedcache.add(opts);
+		// Place to be!
 		localStorage.setItem("pedigreeData", JSON.stringify(pedcache.current(opts)));
 		ptree.save();
 		ptree.get();

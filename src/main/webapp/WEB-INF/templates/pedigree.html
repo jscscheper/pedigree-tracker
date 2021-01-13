@@ -196,11 +196,12 @@
             });
         });
     });
-
+    
     $(function() {
-        $('#pedigree-button').click(ptree.save());
+        $('#pedigree-button').click(function () {
+            ptree.save();
+        });
     });
-
 </script>
 <body>
 
