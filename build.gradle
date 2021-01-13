@@ -25,6 +25,7 @@ dependencies {
     compile files('C:/Users/Dennis/Desktop/Libs/DButils-1.0.2.jar')
     // JSON
     implementation 'com.google.code.gson:gson:2.8.6'
+    implementation 'org.json:json:20171018'
 }
 
 test {

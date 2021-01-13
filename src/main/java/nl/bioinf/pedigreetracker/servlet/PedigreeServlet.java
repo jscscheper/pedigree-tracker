@@ -46,9 +46,6 @@ public class PedigreeServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        System.out.println("Here! -- GET");
-        String data = request.getParameter("data");
-        System.out.println("data -- get: " + data);
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
@@ -61,10 +58,7 @@ public class PedigreeServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String data = request.getParameter("data");
-        System.out.println("data -- post: " + data);
-        PedigreeGenerator pedigreeGenerator = new PedigreeGenerator();
-        System.out.println(pedigreeGenerator.createPedigree(data));
-
+        System.out.println(data);
         // Add to (tmp?) database
         //addPedigree(data);
         // Calculate distances
