@@ -5,8 +5,6 @@ import nl.bioinf.pedigreetracker.config.WebConfig;
 import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import nl.bioinf.pedigreetracker.database.DatabaseInterface;
-import nl.bioinf.pedigreetracker.models.PedigreeGenerator;
-import nl.bioinf.pedigreetracker.models.Role;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -16,9 +14,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.*;
 
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")

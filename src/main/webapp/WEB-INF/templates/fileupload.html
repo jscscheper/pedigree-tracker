@@ -14,11 +14,14 @@
 
 <div class="">
 <form class="upload-data" method="post" enctype="multipart/form-data" th:action="@{'data-upload'}">
-    <label><input type="file" id="file-input" accept=".txt" name="file-upload" /> Upload your file!</label>
+    <label><input type="text" id="title_pedigree" name="title" /> Titel Pedigree</label>
+    <label><input type="file" id="file-input" accept=".txt" name="file-upload" /> </label>
     <br/>
     <button type="submit" id="file-submit">Upload!</button>
 </form>
 </div>
+
+<p th:text="${message}" style="color:green;"></p>
 
 <div th:insert="template :: footer"></div>
 

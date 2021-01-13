@@ -2141,7 +2141,7 @@
 			dataType: 'json',
 			data: pedigree_data,
 			success: function(data) {
-				localStorage.setItem("newPedigreeData", data);
+				localStorage.setItem("pedigreeData", data);
 			}
 		});
 	};
@@ -2154,7 +2154,7 @@
 		ptree.save();
 		ptree.get();
 
-		var new_pedigree = localStorage.getItem("newPedigreeData");
+		var new_pedigree = localStorage.getItem("pedigreeData");
 		if(new_pedigree !== undefined && new_pedigree !== null) {
 			opts.dataset = JSON.parse(new_pedigree);
 		}

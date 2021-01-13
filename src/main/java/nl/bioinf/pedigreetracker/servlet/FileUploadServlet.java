@@ -1,6 +1,9 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
+import nl.bioinf.pedigreetracker.database.DatabaseException;
+import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
+import nl.bioinf.pedigreetracker.database.DatabaseInterface;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -12,20 +15,21 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.Part;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Locale;
 
 @WebServlet(name = "FileUploadServlet", urlPatterns = "/pedigree/data-upload")
 public class FileUploadServlet extends HttpServlet {
     private TemplateEngine templateEngine;
-    private String uploadDir;
+    final DatabaseInterface source = DatabaseInitializer.getDataSource();
 
     @Override
     public void init() throws ServletException {
         System.out.println("[FileUploadServlet] Running no-arg init()");
         this.templateEngine = WebConfig.getTemplateEngine();
-        this.uploadDir = getInitParameter("upload_dir");
     }
 
     @Override
@@ -53,13 +57,20 @@ public class FileUploadServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        File file = new File(this.uploadDir);
+        String message = "";
 
-        if (! file.exists()) {
-            throw new IllegalStateException("Upload directory does not exist!");
+        // Voor meerdere files:
+        for (Part part : request.getParts()) {
+            String fileName = "";
+            InputStream stream = part.getInputStream();
+            message = stream.toString();
+            try {
+                source.insertPedigree("test");
+                message = "Upload successful. Results are under <a th:href=@{/profile}> Profile</a>";
+            } catch (DatabaseException e) {
+                e.printStackTrace();
+            }
         }
-
-        System.out.println(this.uploadDir);
 
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
@@ -67,6 +78,7 @@ public class FileUploadServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 locale);
+        ctx.setVariable("message", message);
         templateEngine.process("fileupload", ctx, response.getWriter());
     }
 }

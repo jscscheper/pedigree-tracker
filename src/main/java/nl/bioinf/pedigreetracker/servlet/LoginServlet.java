@@ -21,6 +21,7 @@ import java.util.Locale;
 @WebServlet(name = "LoginServlet", urlPatterns = "/login")
 public class LoginServlet extends HttpServlet {
     private TemplateEngine templateEngine;
+    final DatabaseInterface source = DatabaseInitializer.getDataSource();
 
     @Override
     public void init() throws ServletException {
@@ -74,7 +75,6 @@ public class LoginServlet extends HttpServlet {
     }
 
     private User authenticate(String userName, String password) {
-        final DatabaseInterface source = DatabaseInitializer.getDataSource();
         try {
             return source.getUser(userName, password);
         } catch (DatabaseException ex) {

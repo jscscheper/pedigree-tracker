@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
     <context-param>
-        <param-name>db-type</param-name>
+        <param-name>db-type</param-name>z
         <param-value>mysql</param-value>
     </context-param>
 
@@ -17,10 +17,9 @@
         <servlet-class>nl.bioinf.pedigreetracker.servlet.FileUploadServlet</servlet-class>
         <init-param>
             <param-name>upload_dir</param-name>
-            <param-value>...</param-value>
+            <param-value></param-value>
         </init-param>
         <multipart-config>
-            <location>...</location>
             <max-file-size>20848820</max-file-size>
             <max-request-size>418018841</max-request-size>
             <file-size-threshold>1048576</file-size-threshold>
