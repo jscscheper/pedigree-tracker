@@ -1,13 +1,25 @@
 package nl.bioinf.pedigreetracker.models;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
-import java.util.List;
 
 public class PedigreeGenerator {
 
-    public PedigreeConstructor createPedigree(List<Object> attributes) {
-        // ArrayList<Object> arrayList = new ArrayList<>();
-        // Char student = 1
-        return null;
+    public ArrayList<String> createPedigree(String jsonString) {
+        ArrayList<String> array = new ArrayList<>();
+        JSONArray jsonArray = new JSONArray(jsonString);
+
+        for(int i=0; i<jsonArray.length(); i++) {
+            JSONObject jsonObject = jsonArray.getJSONObject(i);
+            String jsonObjectAsString = jsonObject.toString();
+            array.add(jsonObjectAsString);
+        }
+
+        System.out.println(array.get(0));
+
+        return array;
     }
+
 }

@@ -5,6 +5,7 @@ import nl.bioinf.pedigreetracker.config.WebConfig;
 import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import nl.bioinf.pedigreetracker.database.DatabaseInterface;
+import nl.bioinf.pedigreetracker.models.PedigreeGenerator;
 import nl.bioinf.pedigreetracker.models.Role;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
@@ -18,10 +19,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
@@ -64,6 +62,9 @@ public class PedigreeServlet extends HttpServlet {
             throws ServletException, IOException {
         String data = request.getParameter("data");
         System.out.println("data -- post: " + data);
+        PedigreeGenerator pedigreeGenerator = new PedigreeGenerator();
+        System.out.println(pedigreeGenerator.createPedigree(data));
+
         // Add to (tmp?) database
         //addPedigree(data);
         // Calculate distances
