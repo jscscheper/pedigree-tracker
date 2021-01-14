@@ -1,5 +1,6 @@
 package nl.bioinf.pedigreetracker.database;
 
+import nl.bioinf.pedigreetracker.models.PedigreeConstructor;
 import nl.bioinf.pedigreetracker.models.Role;
 import nl.bioinf.pedigreetracker.models.User;
 
@@ -12,6 +13,9 @@ public final class MySQLImplementer implements DatabaseInterface {
     private static final String INSERT_USER = "insert_user";
     private static final String CHECK_USER = "check_user";
     private static final String INSERT_PEDIGREE = "insert_pedigree";
+    private static final String GET_PEDIGREE = "get_pedigree";
+    private static final String UPDATE_PEDIGREE = "update_pedigree";
+    private static final String DELETE_PEDIGREE = "delete_pedigree";
     private final String url;
     private final String dbUser;
     private final String dbPassword;
@@ -62,6 +66,18 @@ public final class MySQLImplementer implements DatabaseInterface {
         String insertPedigree = "INSERT INTO pedigrees (pedigree_build)" + "VALUES (?)";
         statement = connection.prepareStatement(insertPedigree);
         this.preparedStatements.put(INSERT_PEDIGREE, statement);
+
+        String fetchQueryPedigree = "";
+        statement = connection.prepareStatement(fetchQueryPedigree);
+        this.preparedStatements.put(GET_PEDIGREE, statement);
+
+        String updatePedigree = "";
+        statement = connection.prepareStatement(updatePedigree);
+        this.preparedStatements.put(UPDATE_PEDIGREE, statement);
+
+        String deletePedigree = "DELETE FROM Pedigrees where pedigree_id = ?";
+        statement = connection.prepareStatement(deletePedigree);
+        this.preparedStatements.put(DELETE_PEDIGREE, statement);
     }
 
     @Override
@@ -104,6 +120,22 @@ public final class MySQLImplementer implements DatabaseInterface {
     }
 
     @Override
+    public void insertUser(String userName, String password, String email, Role role) throws DatabaseException {
+        try {
+            PreparedStatement statement = this.preparedStatements.get(INSERT_USER);
+            statement.setString(1, userName);
+            statement.setString(2, password);
+            statement.setString(3, email);
+            statement.setString(4, role.toString());
+            statement.executeUpdate();
+            statement.close();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            throw new DatabaseException("Something went wrong with creating a new user: ", ex.getCause());
+        }
+    }
+
+    @Override
     public void insertPedigree(String JSONData) throws DatabaseException {
         try {
             //System.out.println(JSONData);
@@ -117,18 +149,37 @@ public final class MySQLImplementer implements DatabaseInterface {
     }
 
     @Override
-    public void insertUser(String userName, String password, String email, Role role) throws DatabaseException {
+    public PedigreeConstructor getPedigree(int pedigreeID) throws DatabaseException {
         try {
-            PreparedStatement statement = this.preparedStatements.get(INSERT_USER);
-            statement.setString(1, userName);
-            statement.setString(2, password);
-            statement.setString(3, email);
-            statement.setString(4, role.toString());
-            statement.executeUpdate();
-            statement.close();
+            PreparedStatement statement = this.preparedStatements.get(GET_PEDIGREE);
+            // more
+            return null; // tmp
         } catch (Exception ex) {
             ex.printStackTrace();
-            throw new DatabaseException("Something went wrong with creating a new user: ", ex.getCause());
+            throw new DatabaseException("Getting pedigree failed", ex.getCause());
+        }
+    }
+
+    @Override
+    public void updatePedigree() throws DatabaseException {
+        try {
+            PreparedStatement statement = this.preparedStatements.get(UPDATE_PEDIGREE);
+            // more
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            throw new DatabaseException("Update of pedigree failed", ex.getCause());
+        }
+    }
+
+    @Override
+    public void deletePedigree(int pedigreeID) throws DatabaseException {
+        try {
+            PreparedStatement statement = this.preparedStatements.get(DELETE_PEDIGREE);
+            statement.setInt(1, pedigreeID);
+            statement.executeUpdate();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            throw new DatabaseException("Deletion of pedigree failed", ex.getCause());
         }
     }
 

@@ -1,5 +1,6 @@
 package nl.bioinf.pedigreetracker.database;
 
+import nl.bioinf.pedigreetracker.models.PedigreeConstructor;
 import nl.bioinf.pedigreetracker.models.Role;
 import nl.bioinf.pedigreetracker.models.User;
 
@@ -14,9 +15,11 @@ public interface DatabaseInterface {
 
     boolean checkUser(String userName, String email) throws DatabaseException;
 
-    //void updateData() throws DatabaseException;
-
     void insertPedigree(String JSONData) throws DatabaseException;
 
-    //void deleteData() throws DatabaseException;
+    void updatePedigree() throws DatabaseException;
+
+    PedigreeConstructor getPedigree(int pedigreeID) throws DatabaseException;
+
+    void deletePedigree(int pedigreeID) throws DatabaseException;
 }
