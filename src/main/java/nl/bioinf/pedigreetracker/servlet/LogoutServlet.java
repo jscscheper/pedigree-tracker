@@ -53,6 +53,6 @@ public class LogoutServlet extends HttpServlet {
         HttpSession session = request.getSession(false);
         session.removeAttribute("user");
         session.getMaxInactiveInterval();
-        templateEngine.process("home", ctx, response.getWriter());
+        response.sendRedirect("/home");
     }
 }

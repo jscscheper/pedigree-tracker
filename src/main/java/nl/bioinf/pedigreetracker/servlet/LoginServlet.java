@@ -63,6 +63,7 @@ public class LoginServlet extends HttpServlet {
                                                             userAuthenticated.getEmail(),
                                                             userAuthenticated.getRole()));
                 nextPage = "profile";
+                response.sendRedirect("/profile");
             } else {
                 ctx.setVariable("message", "Combination of username and password is incorrect.");
                 ctx.setVariable("message_type", "error");

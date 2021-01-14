@@ -3,7 +3,7 @@ package nl.bioinf.pedigreetracker.models;
 import java.util.Date;
 
 public class PedigreeConstructor {
-    private char UserID;
+    private char ID;
     private String name;
     private int age;
     private Date dateOfBirth;
@@ -16,7 +16,7 @@ public class PedigreeConstructor {
     public PedigreeConstructor(char ID, String name, int age, Date dateOfBirth,
                                String gender, boolean sick, boolean deceased,
                                String reproduction, String[] relationships) {
-        this.UserID = ID;
+        this.ID = ID;
         this.name = name;
         this.age = age;
         this.dateOfBirth = dateOfBirth;
@@ -28,11 +28,11 @@ public class PedigreeConstructor {
     }
 
     public void setID(char ID) {
-        this.UserID = ID;
+        this.ID = ID;
     }
 
     public char getID() {
-        return UserID;
+        return ID;
     }
 
     public void setName(String name) {
