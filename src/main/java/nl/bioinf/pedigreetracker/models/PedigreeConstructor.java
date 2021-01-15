@@ -1,30 +1,16 @@
 package nl.bioinf.pedigreetracker.models;
 
-import java.util.Date;
-
 public class PedigreeConstructor {
     private char ID;
-    private String name;
-    private int age;
-    private Date dateOfBirth;
-    private String gender;
-    private boolean sick;
-    private boolean deceased;
-    private String reproduction;
-    private String[] relationships;
+    private String title;
+    private String createdDate;
+    private String jsonData;
 
-    public PedigreeConstructor(char ID, String name, int age, Date dateOfBirth,
-                               String gender, boolean sick, boolean deceased,
-                               String reproduction, String[] relationships) {
+    public PedigreeConstructor(char ID, String title, String createdDate, String jsonData) {
         this.ID = ID;
-        this.name = name;
-        this.age = age;
-        this.dateOfBirth = dateOfBirth;
-        this.gender = gender;
-        this.sick = sick;
-        this.deceased = deceased;
-        this.reproduction = reproduction;
-        this.relationships = relationships;
+        this.title = title;
+        this.createdDate = createdDate;
+        this.jsonData = jsonData;
     }
 
     public void setID(char ID) {
@@ -35,68 +21,28 @@ public class PedigreeConstructor {
         return ID;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
-    public String getName() {
-        return name;
+    public String getTitle() {
+        return title;
     }
 
-    public void setAge(int age) {
-        this.age = age;
+    public void setCreatedDate(String createdDate) {
+        this.createdDate = createdDate;
     }
 
-    public int getAge() {
-        return age;
+    public String getCreatedDate() {
+        return createdDate;
     }
 
-    public void setDateOfBirth(Date dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
+    public void setJsonData(String jsonData) {
+        this.jsonData = jsonData;
     }
 
-    public Date getDateOfBirth() {
-        return dateOfBirth;
-    }
-
-    public void setGender(String gender) {
-        this.gender = gender;
-    }
-
-    public String getGender() {
-        return gender;
-    }
-
-    public void setSick(boolean sick) {
-        this.sick = sick;
-    }
-
-    public boolean getSick() {
-        return sick;
-    }
-
-    public void setDeceased(boolean deceased) {
-        this.deceased = deceased;
-    }
-
-    public boolean getDeceased() {
-        return deceased;
-    }
-
-    public void setReproduction(String reproduction) {
-        this.reproduction = reproduction;
-    }
-
-    public String getReproduction() {
-        return reproduction;
-    }
-
-    public void setRelationships(String[] relationships) {
-        this.relationships = relationships;
-    }
-
-    public String[] getRelationships() {
-        return relationships;
+    public String getJsonData() {
+        return jsonData;
     }
 }
 

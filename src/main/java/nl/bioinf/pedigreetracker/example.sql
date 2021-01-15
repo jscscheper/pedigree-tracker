@@ -8,26 +8,12 @@ CREATE TABLE Users (
     PRIMARY KEY (user_id)
 );
 
-DROP TABLE IF EXISTS Nodes;
-CREATE TABLE Nodes (
-    node_id INT NOT NULL auto_increment,
-    name varchar(100),
-    age char(3),
-    date_of_birth date,
-    gender tinyint(1),
-    sick tinyint(1),
-    deceased tinyint(1),
-    father INT,
-    mother INT,
-    pedigree_id INT,
-    PRIMARY KEY (node_id),
-    FOREIGN KEY (pedigree_id) REFERENCES Pedigrees(pedigree_id)
-);
-
 DROP TABLE IF EXISTS Pedigrees;
 CREATE TABLE Pedigrees (
     pedigree_id INT NOT NULL auto_increment,
     pedigree_title varchar(100),
+    created_date DATE,
+    pedigree_data JSON,
     PRIMARY KEY (pedigree_id)
 );
 
