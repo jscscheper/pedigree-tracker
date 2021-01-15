@@ -5,6 +5,7 @@ import nl.bioinf.pedigreetracker.config.WebConfig;
 import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import nl.bioinf.pedigreetracker.database.DatabaseInterface;
+import nl.bioinf.pedigreetracker.models.PedigreeGenerator;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -54,17 +55,20 @@ public class PedigreeServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String data = request.getParameter("data");
-        System.out.println(data);
+
         // Add to (tmp?) database
         //addPedigree(data);
         // Calculate distances
-        //calculateDisease();
+        //System.out.println(data);
+        PedigreeGenerator buildTree = new PedigreeGenerator();
+        buildTree.start(data);
+
         // Get the updated information
-        String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true},{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true},{\"name\":\"BhJS\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true},{\"name\":\"eZHz\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"WRoc\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"bfTE\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}]";
+        //String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true},{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true},{\"name\":\"BhJS\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true},{\"name\":\"eZHz\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"WRoc\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"bfTE\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}]";
         // Return updated tree
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(new Gson().toJson(newData));
+        response.getWriter();
     }
 
     private void addPedigree(String JSONData) {
