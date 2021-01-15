@@ -12,7 +12,11 @@ public class PedigreeGenerator {
 
     public void start(String jsonData) {
         PedigreeGenerator pedigreeGenerator = new PedigreeGenerator();
-        System.out.println(pedigreeGenerator.findDisease(createPedigree(jsonData)));
+        ArrayList<String> jsonAsArray = pedigreeGenerator.createPedigree(jsonData);
+        System.out.println("Here is the json data as array: " + jsonData);
+
+        ArrayList<String> matchedNodes = pedigreeGenerator.findDisease(jsonAsArray);
+        System.out.println("Matching json nodes regex: " + matchedNodes);
     }
 
     public ArrayList<String> createPedigree(String jsonString) {
@@ -39,7 +43,6 @@ public class PedigreeGenerator {
                 matchingObjects.add(s);
             }
         }
-
         return matchingObjects;
     }
 
