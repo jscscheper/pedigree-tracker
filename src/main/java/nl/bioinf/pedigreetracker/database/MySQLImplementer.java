@@ -6,6 +6,7 @@ import nl.bioinf.pedigreetracker.models.User;
 
 import java.sql.*;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public final class MySQLImplementer implements DatabaseInterface {
@@ -63,19 +64,21 @@ public final class MySQLImplementer implements DatabaseInterface {
         statement = connection.prepareStatement(insertQuery);
         this.preparedStatements.put(INSERT_USER, statement);
 
-        String insertPedigree = "INSERT INTO pedigrees (pedigree_build)" + "VALUES (?)";
+        String insertPedigree = "INSERT INTO Pedigrees (title, created_date, pedigree_data, user_id)" +
+                "VALUES (?, ?, ?, ?)";
         statement = connection.prepareStatement(insertPedigree);
         this.preparedStatements.put(INSERT_PEDIGREE, statement);
 
-        String fetchQueryPedigree = "";
+        String fetchQueryPedigree = "SELECT * FROM Pedigrees WHERE user_id = ? GROUP BY pedigree_id";
         statement = connection.prepareStatement(fetchQueryPedigree);
         this.preparedStatements.put(GET_PEDIGREE, statement);
 
-        String updatePedigree = "";
+        String updatePedigree = "UPDATE Pedigrees SET title = ?, last_modified = ?, pedigree_data = ? " +
+                "WHERE pedigree_id = ?";
         statement = connection.prepareStatement(updatePedigree);
         this.preparedStatements.put(UPDATE_PEDIGREE, statement);
 
-        String deletePedigree = "DELETE FROM Pedigrees where pedigree_id = ?";
+        String deletePedigree = "DELETE FROM Pedigrees WHERE pedigree_id = ?";
         statement = connection.prepareStatement(deletePedigree);
         this.preparedStatements.put(DELETE_PEDIGREE, statement);
     }
@@ -136,13 +139,14 @@ public final class MySQLImplementer implements DatabaseInterface {
     }
 
     @Override
-    public void insertPedigree(String JSONData) throws DatabaseException {
+    public void insertPedigree(String title, String created_date, String jsonData, int user_id) throws DatabaseException {
         try {
-            //System.out.println(JSONData);
             PreparedStatement statement = this.preparedStatements.get(INSERT_PEDIGREE);
-            statement.setString(1, JSONData);
+            statement.setString(1, title);
+            statement.setString(2, created_date);
+            statement.setString(3, jsonData);
+            statement.setInt(4, user_id);
             statement.executeUpdate();
-            statement.close();
         } catch (Exception ex) {
             throw new DatabaseException("Something is wrong with the pedigree:", ex.getCause());
         }
@@ -152,19 +156,33 @@ public final class MySQLImplementer implements DatabaseInterface {
     public PedigreeConstructor getPedigree(int pedigreeID) throws DatabaseException {
         try {
             PreparedStatement statement = this.preparedStatements.get(GET_PEDIGREE);
-            // more
-            return null; // tmp
+            statement.setInt(1, pedigreeID);
+            ResultSet result = statement.executeQuery();
+            while (result.next()) {
+                String title = result.getString("title");
+                String createdData = result.getString("created_date");
+                String lastModified = result.getString("last_modified");
+                String jsonData = result.getString("pedigree_data");
+                PedigreeConstructor ped = new PedigreeConstructor(title, createdData, lastModified, jsonData);
+                return ped;
+            }
+            result.close();
         } catch (Exception ex) {
             ex.printStackTrace();
             throw new DatabaseException("Getting pedigree failed", ex.getCause());
         }
+        return null;
     }
 
     @Override
-    public void updatePedigree() throws DatabaseException {
+    public void updatePedigree(int pedigreeID, String title, String last_modified, String jsonData) throws DatabaseException {
         try {
             PreparedStatement statement = this.preparedStatements.get(UPDATE_PEDIGREE);
-            // more
+            statement.setString(1, title);
+            statement.setString(2, last_modified);
+            statement.setString(3, jsonData);
+            statement.setInt(4, pedigreeID);
+            statement.executeUpdate();
         } catch (Exception ex) {
             ex.printStackTrace();
             throw new DatabaseException("Update of pedigree failed", ex.getCause());
@@ -191,6 +209,7 @@ public final class MySQLImplementer implements DatabaseInterface {
             }
         } catch (Exception ex) {
             ex.printStackTrace();
+
         }
         finally {
             try {

@@ -64,12 +64,12 @@ public class FileUploadServlet extends HttpServlet {
             String fileName = "";
             InputStream stream = part.getInputStream();
             message = stream.toString();
-            try {
-                source.insertPedigree("test");
+            //try {
+                //source.insertPedigree("test", "", "");
                 message = "Upload successful. Results are under <a th:href=@{/profile}> Profile</a>";
-            } catch (DatabaseException e) {
-                e.printStackTrace();
-            }
+            //} catch (DatabaseException e) {
+            //    e.printStackTrace();
+            //}
         }
 
         Locale locale = request.getLocale();

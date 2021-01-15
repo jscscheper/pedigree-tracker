@@ -1,10 +1,10 @@
 package nl.bioinf.pedigreetracker.servlet;
 
-import com.google.gson.Gson;
 import nl.bioinf.pedigreetracker.config.WebConfig;
 import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import nl.bioinf.pedigreetracker.database.DatabaseInterface;
+import nl.bioinf.pedigreetracker.models.PedigreeConstructor;
 import nl.bioinf.pedigreetracker.models.PedigreeGenerator;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
@@ -15,8 +15,12 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.xml.crypto.Data;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.*;
+
+import static java.time.LocalDate.now;
 
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
@@ -57,26 +61,58 @@ public class PedigreeServlet extends HttpServlet {
         String data = request.getParameter("data");
 
         // Add to (tmp?) database
-        //addPedigree(data);
         // Calculate distances
         //System.out.println(data);
-        PedigreeGenerator buildTree = new PedigreeGenerator();
-        buildTree.start(data);
+        //PedigreeGenerator buildTree = new PedigreeGenerator();
+        //buildTree.start(data);
 
         // Get the updated information
-        //String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true},{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true},{\"name\":\"BhJS\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true},{\"name\":\"eZHz\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"WRoc\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"bfTE\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}]";
+        String newData = "[{\"name\":\"m22\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true},{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true},{\"name\":\"BhJS\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true},{\"name\":\"eZHz\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"WRoc\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"bfTE\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}]";
         // Return updated tree
+        //addPedigree("poging_2", "2012-09-01", newData, 1); // Works!
+        //deletePedigree(6);    // Works!
+        // updatePedigree(10, "poging_3", "2009-01-01", newData); // Works!
+        getPed(10); // Works!
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter();
     }
 
-    private void addPedigree(String JSONData) {
+    private void addPedigree(String title, String date, String jsonData, int user_id) {
         try {
-            source.insertPedigree(JSONData);
+            source.insertPedigree(title, date, jsonData, user_id);
+            System.out.println("Added!");
         } catch (DatabaseException ex) {
             ex.printStackTrace();
         }
+    }
+
+    private void updatePedigree(int pedigreeID, String title, String date, String jsonData) {
+        try {
+            source.updatePedigree(pedigreeID, title, date, jsonData);
+            System.out.println("Updated!");
+        } catch (DatabaseException ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    private void deletePedigree(int pedigree_id) {
+        try {
+            source.deletePedigree(pedigree_id);
+            System.out.println("Deleted");
+        } catch (DatabaseException ex) {
+           ex.printStackTrace();
+        }
+    }
+
+    private PedigreeConstructor getPed(int pedID) {
+        try {
+            System.out.println("Getting pedigree");
+            return source.getPedigree(pedID);
+        } catch (DatabaseException ex) {
+            ex.printStackTrace();
+        }
+        return null;
     }
 
 }

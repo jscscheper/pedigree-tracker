@@ -11,16 +11,11 @@ CREATE TABLE Users (
 DROP TABLE IF EXISTS Pedigrees;
 CREATE TABLE Pedigrees (
     pedigree_id INT NOT NULL auto_increment,
-    pedigree_title varchar(100),
-    created_date DATE,
-    pedigree_data JSON,
-    PRIMARY KEY (pedigree_id)
-);
-
-DROP TABLE IF EXISTS Userpedigree;
-CREATE TABLE Userpedigree (
+    title varchar(100),
+    created_date DATE NOT NULL,
+    last_modified DATE,
+    pedigree_data JSON NOT NULL,
+    PRIMARY KEY (pedigree_id),
     user_id INT,
-    pedigree_id INT,
-    FOREIGN KEY (user_id) REFERENCES Users(user_id),
-    FOREIGN KEY (pedigree_id) REFERENCES Pedigrees(pedigree_id)
+    FOREIGN KEY (user_id) REFERENCES Users(user_id)
 );

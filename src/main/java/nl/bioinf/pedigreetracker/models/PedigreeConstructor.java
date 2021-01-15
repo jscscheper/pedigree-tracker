@@ -1,24 +1,16 @@
 package nl.bioinf.pedigreetracker.models;
 
 public class PedigreeConstructor {
-    private char ID;
     private String title;
     private String createdDate;
+    private String lastModified;
     private String jsonData;
 
-    public PedigreeConstructor(char ID, String title, String createdDate, String jsonData) {
-        this.ID = ID;
+    public PedigreeConstructor(String title, String createdDate, String lastModified, String jsonData) {
         this.title = title;
         this.createdDate = createdDate;
+        this.lastModified = lastModified;
         this.jsonData = jsonData;
-    }
-
-    public void setID(char ID) {
-        this.ID = ID;
-    }
-
-    public char getID() {
-        return ID;
     }
 
     public void setTitle(String title) {
@@ -35,6 +27,14 @@ public class PedigreeConstructor {
 
     public String getCreatedDate() {
         return createdDate;
+    }
+
+    public void setLastModified(String lastModified) {
+        this.lastModified = lastModified;
+    }
+
+    public String getLastModified() {
+        return lastModified;
     }
 
     public void setJsonData(String jsonData) {
