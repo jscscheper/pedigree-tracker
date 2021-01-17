@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-    <title>Home Page</title>
+    <title>_profile_</title>
 </head>
 <body>
 <div th:insert="template :: navbar"></div>
@@ -16,6 +16,23 @@
     <h3 th:text="'Your account email: ' + *{email}">_email_</h3>
     <h3 th:text="'Your Role: ' + *{role}">_role_</h3>
 </ul>
+
+<div id="container" th:each="pedigree:${allUserPedigrees}">
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-7">
+                    <h2 class="card-title" th:if="${pedigree.getTitle() != null}" th:text="${pedigree.getTitle()}">_title_</h2>
+                    <p th:if="${pedigree.getNotes() != null}" th:text="${pedigree.getNotes()}">_notes_</p>
+                    <p th:text="${pedigree.getCreatedDate()}">_creation-date_</p>
+                    <p th:text="${pedigree.getLastModified()}">_last-modified_</p>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/pedigree(id=${pedigree.getPedigreeID()})}" th:text="Modify">
+                        <span class="glyphicon glyphicon-user"></span> _id-link_</a></li>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div th:insert="template :: footer"></div>
 </body>

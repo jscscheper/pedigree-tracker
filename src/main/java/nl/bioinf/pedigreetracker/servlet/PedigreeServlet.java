@@ -17,8 +17,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.*;
 
-import static java.time.LocalDate.now;
-
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
     private TemplateEngine templateEngine;
@@ -64,23 +62,29 @@ public class PedigreeServlet extends HttpServlet {
 
         // Get the updated information
         String newData = "[{\"name\":\"m22\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true},{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true},{\"name\":\"BhJS\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true},{\"name\":\"eZHz\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"WRoc\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"bfTE\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}]";
-        // Return updated tree
-        response.setCharacterEncoding("UTF-8");
-        response.getWriter();
+
+        // Return new data to pedigree
+
+        //addPedigree("my_pedigree_1", "2021-01-17", "This is my first Pedigree", newData, 1);
+        addPedigree("my_pedigree_2", "2021-01-18", "This is my second pedigree", data, 1);
+        addPedigree("This is someone else's pedigree", "2021-01-19", "test pedigree", data, 2);
+        //response.setContentType("application/json");
+        //response.setCharacterEncoding("UTF-8");
+        //response.getWriter().write(newData);
     }
 
-    private void addPedigree(String title, String date, String jsonData, int user_id) {
+    private void addPedigree(String title, String date, String notes, String jsonData, int user_id) {
         try {
-            source.insertPedigree(title, date, jsonData, user_id);
+            source.insertPedigree(title, date, notes, jsonData, user_id);
             System.out.println("Added!");
         } catch (DatabaseException ex) {
             ex.printStackTrace();
         }
     }
 
-    private void updatePedigree(int pedigreeID, String title, String date, String jsonData) {
+    private void updatePedigree(int pedigreeID, String title, String date, String notes, String jsonData) {
         try {
-            source.updatePedigree(pedigreeID, title, date, jsonData);
+            source.updatePedigree(pedigreeID, title, date, notes, jsonData);
             System.out.println("Updated!");
         } catch (DatabaseException ex) {
             ex.printStackTrace();
@@ -110,8 +114,8 @@ public class PedigreeServlet extends HttpServlet {
         try {
             List<PedigreeConstructor> allPedigrees = source.getAllPedigrees(userID);
             return allPedigrees;
-        } catch (DatabaseException e) {
-            e.printStackTrace();
+        } catch (DatabaseException ex) {
+            ex.printStackTrace();
         }
         return null;
     }
