@@ -4,6 +4,8 @@ import nl.bioinf.pedigreetracker.models.PedigreeConstructor;
 import nl.bioinf.pedigreetracker.models.Role;
 import nl.bioinf.pedigreetracker.models.User;
 
+import java.util.List;
+
 public interface DatabaseInterface {
     void connect() throws DatabaseException;
 
@@ -20,6 +22,8 @@ public interface DatabaseInterface {
     void updatePedigree(int pedigreeID, String title, String last_modified, String jsonData) throws DatabaseException;
 
     PedigreeConstructor getPedigree(int pedigreeID) throws DatabaseException;
+
+    List<PedigreeConstructor> getAllPedigrees(int userID) throws DatabaseException;
 
     void deletePedigree(int pedigreeID) throws DatabaseException;
 }

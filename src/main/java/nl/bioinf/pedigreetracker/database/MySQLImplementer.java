@@ -5,6 +5,7 @@ import nl.bioinf.pedigreetracker.models.Role;
 import nl.bioinf.pedigreetracker.models.User;
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +16,7 @@ public final class MySQLImplementer implements DatabaseInterface {
     private static final String CHECK_USER = "check_user";
     private static final String INSERT_PEDIGREE = "insert_pedigree";
     private static final String GET_PEDIGREE = "get_pedigree";
+    private static final String GET_ALL_PEDIGREES = "get_all_pedigrees";
     private static final String UPDATE_PEDIGREE = "update_pedigree";
     private static final String DELETE_PEDIGREE = "delete_pedigree";
     private final String url;
@@ -69,9 +71,13 @@ public final class MySQLImplementer implements DatabaseInterface {
         statement = connection.prepareStatement(insertPedigree);
         this.preparedStatements.put(INSERT_PEDIGREE, statement);
 
-        String fetchQueryPedigree = "SELECT * FROM Pedigrees WHERE user_id = ? GROUP BY pedigree_id";
+        String fetchQueryPedigree = "SELECT * FROM Pedigrees WHERE pedigree_id = ?";
         statement = connection.prepareStatement(fetchQueryPedigree);
         this.preparedStatements.put(GET_PEDIGREE, statement);
+
+        String fetchQueryAllPedigrees = "SELECT * FROM Pedigrees WHERE user_id = ?";
+        statement = connection.prepareStatement(fetchQueryAllPedigrees);
+        this.preparedStatements.put(GET_ALL_PEDIGREES, statement);
 
         String updatePedigree = "UPDATE Pedigrees SET title = ?, last_modified = ?, pedigree_data = ? " +
                 "WHERE pedigree_id = ?";
@@ -148,7 +154,7 @@ public final class MySQLImplementer implements DatabaseInterface {
             statement.setInt(4, user_id);
             statement.executeUpdate();
         } catch (Exception ex) {
-            throw new DatabaseException("Something is wrong with the pedigree:", ex.getCause());
+            throw new DatabaseException("Something is wrong with the pedigree: ", ex.getCause());
         }
     }
 
@@ -158,7 +164,7 @@ public final class MySQLImplementer implements DatabaseInterface {
             PreparedStatement statement = this.preparedStatements.get(GET_PEDIGREE);
             statement.setInt(1, pedigreeID);
             ResultSet result = statement.executeQuery();
-            while (result.next()) {
+            if (result.next()) {
                 String title = result.getString("title");
                 String createdData = result.getString("created_date");
                 String lastModified = result.getString("last_modified");
@@ -169,9 +175,32 @@ public final class MySQLImplementer implements DatabaseInterface {
             result.close();
         } catch (Exception ex) {
             ex.printStackTrace();
-            throw new DatabaseException("Getting pedigree failed", ex.getCause());
+            throw new DatabaseException("Getting pedigree failed ", ex.getCause());
         }
         return null;
+    }
+
+    @Override
+    public List<PedigreeConstructor> getAllPedigrees(int userID) throws DatabaseException {
+        List<PedigreeConstructor> allPedigrees = new ArrayList<>();
+        try {
+            PreparedStatement statement = this.preparedStatements.get(GET_ALL_PEDIGREES);
+            statement.setInt(1, userID);
+            ResultSet result = statement.executeQuery();
+            while (result.next()) {
+                String title = result.getString("title");
+                String createdData = result.getString("created_date");
+                String lastModified = result.getString("last_modified");
+                String jsonData = result.getString("pedigree_data");
+                allPedigrees.add(new PedigreeConstructor(title, createdData, lastModified, jsonData));
+            }
+            result.close();
+            return allPedigrees;
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            throw new DatabaseException("Something went wrong getting all pedigrees",
+                    ex.getCause());
+        }
     }
 
     @Override

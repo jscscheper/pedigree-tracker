@@ -44,5 +44,13 @@ public class PedigreeConstructor {
     public String getJsonData() {
         return jsonData;
     }
+
+    @Override
+    public String toString() {
+        return "Title: " + title +
+                "\nCreated date: " + createdDate +
+                "\nLast modified: " + lastModified +
+                "\nData: " + jsonData;
+    }
 }
 
