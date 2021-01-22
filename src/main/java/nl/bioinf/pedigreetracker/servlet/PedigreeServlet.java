@@ -5,6 +5,7 @@ import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import nl.bioinf.pedigreetracker.database.DatabaseInterface;
 import nl.bioinf.pedigreetracker.models.PedigreeConstructor;
+import nl.bioinf.pedigreetracker.models.User;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -14,6 +15,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.*;
 
@@ -42,6 +44,15 @@ public class PedigreeServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        String pedigreeID = request.getParameter("id");
+        if (pedigreeID != null) {
+            User user = (User) session.getAttribute("user");
+            PedigreeConstructor data = getPed(Integer.parseInt(pedigreeID), user.getUserID());
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write(data.getJsonData());
+        }
         Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
@@ -53,8 +64,11 @@ public class PedigreeServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String data = request.getParameter("data");
-
+        HttpSession session = request.getSession();
+        String data_ = request.getParameter("PEDIGREE_pedigree_data_0");
+        String data = (String) session.getAttribute("PEDIGREE_pedigree_data_0");
+        System.out.println("data: " + data);
+        System.out.println("data_: " + data_);
         // Add to (tmp?) database
         // Calculate distances
         //PedigreeGenerator buildTree = new PedigreeGenerator();
@@ -66,11 +80,9 @@ public class PedigreeServlet extends HttpServlet {
         // Return new data to pedigree
 
         //addPedigree("my_pedigree_1", "2021-01-17", "This is my first Pedigree", newData, 1);
-        addPedigree("my_pedigree_2", "2021-01-18", "This is my second pedigree", data, 1);
-        addPedigree("This is someone else's pedigree", "2021-01-19", "test pedigree", data, 2);
-        //response.setContentType("application/json");
-        //response.setCharacterEncoding("UTF-8");
-        //response.getWriter().write(newData);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(newData);
     }
 
     private void addPedigree(String title, String date, String notes, String jsonData, int user_id) {
@@ -100,10 +112,10 @@ public class PedigreeServlet extends HttpServlet {
         }
     }
 
-    private PedigreeConstructor getPed(int pedID) {
+    private PedigreeConstructor getPed(int pedID, int userID) {
         try {
             System.out.println("Getting pedigree");
-            return source.getPedigree(pedID);
+            return source.getPedigree(pedID, userID);
         } catch (DatabaseException ex) {
             ex.printStackTrace();
         }

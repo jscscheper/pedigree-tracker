@@ -21,7 +21,7 @@ public interface DatabaseInterface {
 
     void updatePedigree(int pedigreeID, String title, String last_modified, String notes, String jsonData) throws DatabaseException;
 
-    PedigreeConstructor getPedigree(int pedigreeID) throws DatabaseException;
+    PedigreeConstructor getPedigree(int pedigreeID, int userID) throws DatabaseException;
 
     List<PedigreeConstructor> getAllPedigrees(int userID) throws DatabaseException;
 

@@ -2124,12 +2124,13 @@
     }
 
     ptree.save = function() {
-		var pedigree = localStorage.getItem("pedigreeData");
+		var pedigree = sessionStorage.getItem("PEDIGREE_pedigree_data_" +
+		sessionStorage.getItem("PEDIGREE_pedigree_data_COUNT") - 1);
+		console.log(pedigree);
 		$.ajax({
 			method: "POST",
 			url: "/pedigree",
-			data: {"data":pedigree},
-			success: console.log("")
+			data: {"data":pedigree}
 		});
 	};
 
@@ -2141,6 +2142,7 @@
 			dataType: 'json',
 			data: pedigree_data,
 			success: function(data) {
+				console.log("HERE");
 				localStorage.setItem("pedigreeData", data);
 			}
 		});
@@ -2152,6 +2154,7 @@
 		// Place to be!
 		localStorage.setItem("pedigreeData", JSON.stringify(pedcache.current(opts)));
 		ptree.save();
+		console.log("here...");
 		ptree.get();
 
 		var new_pedigree = localStorage.getItem("pedigreeData");

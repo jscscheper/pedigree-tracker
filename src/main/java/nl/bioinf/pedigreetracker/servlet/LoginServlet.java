@@ -59,7 +59,8 @@ public class LoginServlet extends HttpServlet {
         if (session.getAttribute("user") == null) {
             User userAuthenticated = authenticate(user, password);
             if (userAuthenticated != null) {
-                session.setAttribute("user", new User(userAuthenticated.getUserName(),
+                session.setAttribute("user", new User(userAuthenticated.getUserID(),
+                                                            userAuthenticated.getUserName(),
                                                             userAuthenticated.getEmail(),
                                                             userAuthenticated.getRole()));
                 nextPage = "profile";

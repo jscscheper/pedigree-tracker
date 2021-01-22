@@ -1,5 +1,7 @@
 package nl.bioinf.pedigreetracker.webfilter;
 
+import nl.bioinf.pedigreetracker.models.User;
+
 import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
@@ -20,14 +22,16 @@ public class AuthenticationFilter implements Filter {
             HttpServletRequest req = ((HttpServletRequest) request);
             System.out.println("[AuthenticationFilter] Intercepted URL: " + req.getRequestURL().toString());
             final HttpSession session = req.getSession();
-            if (session.getAttribute("user") == null) {
+            User user = (User) session.getAttribute("user");
+            if (user == null) {
                 System.out.println("[AuthenticationFilter] STATUS: This is no authenticated user, you'll be redirected to '/login'");
                 // This is not working too great at this moment! Adjustment is needed.
                 session.setAttribute("message", "You need to login to view this page!");
                 ((HttpServletResponse) response).sendRedirect("/login");
             } else {
-                System.out.println("[AuthenticationFilter] STATUS: User " + session.getAttribute("user")
-                        + " successfully accepted!");
+
+                System.out.println("[AuthenticationFilter] STATUS: User " + user.getUserName()
+                        + " is successfully accepted!");
                 try {
                     chain.doFilter(request, response);
                 } catch(Exception ex) {

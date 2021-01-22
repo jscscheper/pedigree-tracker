@@ -71,7 +71,7 @@ public final class MySQLImplementer implements DatabaseInterface {
         statement = connection.prepareStatement(insertPedigree);
         this.preparedStatements.put(INSERT_PEDIGREE, statement);
 
-        String fetchQueryPedigree = "SELECT * FROM Pedigrees WHERE pedigree_id = ?";
+        String fetchQueryPedigree = "SELECT * FROM Pedigrees WHERE pedigree_id = ? AND user_id = ?";
         statement = connection.prepareStatement(fetchQueryPedigree);
         this.preparedStatements.put(GET_PEDIGREE, statement);
 
@@ -98,10 +98,10 @@ public final class MySQLImplementer implements DatabaseInterface {
             ResultSet result = statement.executeQuery();
             while (result.next()) {
                 String userMail = result.getString("user_email");
-                String userIdStr = result.getString("user_id");
+                int userId = result.getInt("user_id");
                 String userRoleStr = result.getString("user_role");
                 Role role = Role.valueOf(userRoleStr);
-                User user = new User(userName, userMail, password, role);
+                User user = new User(userId, userName, userMail, password, role);
                 return user;
             }
             result.close();
@@ -160,10 +160,11 @@ public final class MySQLImplementer implements DatabaseInterface {
     }
 
     @Override
-    public PedigreeConstructor getPedigree(int pedigreeID) throws DatabaseException {
+    public PedigreeConstructor getPedigree(int pedigreeID, int user_id) throws DatabaseException {
         try {
             PreparedStatement statement = this.preparedStatements.get(GET_PEDIGREE);
             statement.setInt(1, pedigreeID);
+            statement.setInt(2, user_id);
             ResultSet result = statement.executeQuery();
             if (result.next()) {
                 String title = result.getString("title");
@@ -171,7 +172,8 @@ public final class MySQLImplementer implements DatabaseInterface {
                 String lastModified = result.getString("last_modified");
                 String notes = result.getString("notes");
                 String jsonData = result.getString("pedigree_data");
-                PedigreeConstructor ped = new PedigreeConstructor(pedigreeID, title, createdData, lastModified, notes, jsonData);
+                PedigreeConstructor ped =
+                        new PedigreeConstructor(pedigreeID, title, createdData, lastModified, notes, jsonData);
                 return ped;
             }
             result.close();

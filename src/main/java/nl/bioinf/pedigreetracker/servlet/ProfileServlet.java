@@ -5,6 +5,7 @@ import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import nl.bioinf.pedigreetracker.database.DatabaseInterface;
 import nl.bioinf.pedigreetracker.models.PedigreeConstructor;
+import nl.bioinf.pedigreetracker.models.User;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -15,6 +16,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
@@ -44,14 +46,15 @@ public class ProfileServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        Locale locale = request.getLocale();
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                locale);
+                request.getLocale());
         try {
-            List<PedigreeConstructor> allPedigrees = source.getAllPedigrees(2);
+            List<PedigreeConstructor> allPedigrees = source.getAllPedigrees(user.getUserID());
             ctx.setVariable("allUserPedigrees", allPedigrees);
         } catch (DatabaseException ex) {
             ex.printStackTrace();

@@ -1,6 +1,7 @@
 package nl.bioinf.pedigreetracker.models;
 
 public class User {
+    private int userID;
     private String userName;
     private String email;
     private String password;
@@ -9,17 +10,23 @@ public class User {
     public User() {
     }
 
-    public User(String userName, String email, Role role) {
+    public User(int userID, String userName, String email, Role role) {
+        this.userID = userID;
         this.userName = userName;
         this.email = email;
         this.role = role;
     }
 
-    public User(String userName, String email, String password, Role role) {
+    public User(int userID, String userName, String email, String password, Role role) {
+        this.userID = userID;
         this.userName = userName;
         this.email = email;
         this.password = password;
         this.role = role;
+    }
+
+    public void setUserID(int userID) {
+        this.userID = userID;
     }
 
     public void setPassword(String Password) {
@@ -40,6 +47,10 @@ public class User {
 
     public String getPassword() {
         return password;
+    }
+
+    public int getUserID() {
+        return userID;
     }
 
     public Role getRole() {
