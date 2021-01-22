@@ -64,11 +64,8 @@ public class PedigreeServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession();
-        String data_ = request.getParameter("PEDIGREE_pedigree_data_0");
-        String data = (String) session.getAttribute("PEDIGREE_pedigree_data_0");
+        String data = request.getParameter("data");
         System.out.println("data: " + data);
-        System.out.println("data_: " + data_);
         // Add to (tmp?) database
         // Calculate distances
         //PedigreeGenerator buildTree = new PedigreeGenerator();

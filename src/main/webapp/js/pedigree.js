@@ -2123,44 +2123,39 @@
 		.text(ftext);
     }
 
-    ptree.save = function() {
-		var pedigree = sessionStorage.getItem("PEDIGREE_pedigree_data_" +
-		sessionStorage.getItem("PEDIGREE_pedigree_data_COUNT") - 1);
-		console.log(pedigree);
-		$.ajax({
-			method: "POST",
-			url: "/pedigree",
-			data: {"data":pedigree}
-		});
-	};
+    //ptree.save = function() {
+	//	var pedigree = pedcache.current(opts);
+	//	console.log(pedigree);
+	//	$.ajax({
+	//		method: "POST",
+	//		url: "/pedigree",
+	//		data: {"data":pedigree}
+	//	});
+	//};
 
-	ptree.get = function() {
-		var pedigree_data = $('#newData');
-		$.ajax({
-			url: "/pedigree",
-			type: 'POST',
-			dataType: 'json',
-			data: pedigree_data,
-			success: function(data) {
-				console.log("HERE");
-				localStorage.setItem("pedigreeData", data);
-			}
-		});
-	};
+	//ptree.get = function() {
+	//	var pedigree_data = $('#newData');
+	//	$.ajax({
+	//		url: "/pedigree",
+	//		type: 'POST',
+	//		dataType: 'json',
+	//		data: pedigree_data,
+	//		success: function(data) {
+	//			console.log("HERE");
+	//			localStorage.setItem("pedigreeData", data);
+	//		}
+	//	});
+	//};
 
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
 		pedcache.add(opts);
 		// Place to be!
-		localStorage.setItem("pedigreeData", JSON.stringify(pedcache.current(opts)));
-		ptree.save();
-		console.log("here...");
-		ptree.get();
 
-		var new_pedigree = localStorage.getItem("pedigreeData");
-		if(new_pedigree !== undefined && new_pedigree !== null) {
-			opts.dataset = JSON.parse(new_pedigree);
-		}
+		//var new_pedigree = localStorage.getItem("pedigreeData");
+		//if(new_pedigree !== undefined && new_pedigree !== null) {
+		//	opts.dataset = JSON.parse(new_pedigree);
+		//}
 
 		try {
 			ptree.build(opts);
@@ -3213,6 +3208,11 @@
 			return;
 		var count = pedcache.get_count(opts);
 		if (has_browser_storage(opts)) {   // local storage
+			$.ajax({
+				method: "POST",
+				url: "/pedigree",
+				data: {"data":JSON.stringify(opts.dataset)}
+			});
 			set_browser_store(opts, get_prefix(opts)+count, JSON.stringify(opts.dataset));
 		} else {   // TODO :: array cache
 			console.warn('Local storage not found/supported for this browser!', opts.store_type);
