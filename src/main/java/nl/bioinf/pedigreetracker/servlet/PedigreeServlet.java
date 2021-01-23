@@ -1,5 +1,6 @@
 package nl.bioinf.pedigreetracker.servlet;
 
+import com.google.gson.Gson;
 import nl.bioinf.pedigreetracker.config.WebConfig;
 import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
@@ -17,6 +18,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.*;
 
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
@@ -42,39 +44,66 @@ public class PedigreeServlet extends HttpServlet {
         System.out.println("[PedigreeServlet] Shutting down servlet service");
     }
 
+    private static class JsonResponse {
+        String title;
+        String notes;
+        String data;
+    }
+
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         HttpSession session = request.getSession();
         String pedigreeID = request.getParameter("id");
         if (pedigreeID != null) {
+            //JsonResponse jsonResponse = new JsonResponse();
+            //response.setContentType("application/json");
             User user = (User) session.getAttribute("user");
+            //final PrintWriter writer = response.getWriter();
             PedigreeConstructor data = getPed(Integer.parseInt(pedigreeID), user.getUserID());
+            String pedigree = data.getJsonData();
+            //jsonResponse.title = data.getTitle();
+            //jsonResponse.notes = data.getNotes();
+            //jsonResponse.data = data.getJsonData();
+            //Gson gson = new Gson();
+            //jsonResponse.data = gson.fromJson(jsonResponse.data);
+            //writer.write(gson.toJson(jsonResponse));
+            //writer.flush();
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
-            response.getWriter().write(data.getJsonData());
+            response.getWriter().write(pedigree);
         }
-        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                locale);
+                request.getLocale());
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String pressedButton = request.getParameter("database-button");
         String data = request.getParameter("data");
-        System.out.println("data: " + data);
-        // Add to (tmp?) database
         // Calculate distances
         //PedigreeGenerator buildTree = new PedigreeGenerator();
         //buildTree.start(data);
+        System.out.println("Data: " + data);
 
         // Get the updated information
-        String newData = "[{\"name\":\"m22\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true},{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true},{\"name\":\"BhJS\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true},{\"name\":\"eZHz\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"WRoc\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"},{\"name\":\"bfTE\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}]";
+        String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true}," +
+                "{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true}," +
+                "{\"name\":\"BhJS\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}," +
+                "{\"name\":\"ch1\",\"display_name\":\"Dennis\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true}," +
+                "{\"name\":\"eZHz\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}," +
+                "{\"name\":\"WRoc\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}," +
+                "{\"name\":\"bfTE\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}]";
 
         // Return new data to pedigree
+        //if (pressedButton != null) {
+        //    addPedigree(newData);
+        //}
+
+        System.out.println("New Data: " + newData);
 
         //addPedigree("my_pedigree_1", "2021-01-17", "This is my first Pedigree", newData, 1);
         response.setContentType("application/json");

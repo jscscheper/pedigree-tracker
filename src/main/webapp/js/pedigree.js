@@ -2123,39 +2123,37 @@
 		.text(ftext);
     }
 
-    //ptree.save = function() {
-	//	var pedigree = pedcache.current(opts);
-	//	console.log(pedigree);
-	//	$.ajax({
-	//		method: "POST",
-	//		url: "/pedigree",
-	//		data: {"data":pedigree}
-	//	});
-	//};
+    ptree.save = function(data) {
+		$.ajax({
+			method: "POST",
+			url: "/pedigree",
+			data: {"data": JSON.stringify(data)},
+		});
+	}
 
-	//ptree.get = function() {
-	//	var pedigree_data = $('#newData');
-	//	$.ajax({
-	//		url: "/pedigree",
-	//		type: 'POST',
-	//		dataType: 'json',
-	//		data: pedigree_data,
-	//		success: function(data) {
-	//			console.log("HERE");
-	//			localStorage.setItem("pedigreeData", data);
-	//		}
-	//	});
-	//};
+	ptree.get = function() {
+		var pedigree_data = $('#newData');
+		$.ajax({
+			method: "POST",
+			url: "/pedigree",
+			data: pedigree_data,
+			success: function(data) {
+				sessionStorage.setItem('tmpDataset', JSON.stringify(data));
+			}
+		});
+	};
 
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
-		pedcache.add(opts);
-		// Place to be!
+		ptree.save(pedcache.current(opts));
+		ptree.get();
 
-		//var new_pedigree = localStorage.getItem("pedigreeData");
-		//if(new_pedigree !== undefined && new_pedigree !== null) {
-		//	opts.dataset = JSON.parse(new_pedigree);
-		//}
+		var newDataset = sessionStorage.getItem('tmpDataset');
+		if(newDataset !== undefined && newDataset !== null) {
+			opts.dataset = JSON.parse(newDataset);
+		}
+
+		pedcache.add(opts);
 
 		try {
 			ptree.build(opts);
@@ -3208,11 +3206,6 @@
 			return;
 		var count = pedcache.get_count(opts);
 		if (has_browser_storage(opts)) {   // local storage
-			$.ajax({
-				method: "POST",
-				url: "/pedigree",
-				data: {"data":JSON.stringify(opts.dataset)}
-			});
 			set_browser_store(opts, get_prefix(opts)+count, JSON.stringify(opts.dataset));
 		} else {   // TODO :: array cache
 			console.warn('Local storage not found/supported for this browser!', opts.store_type);
