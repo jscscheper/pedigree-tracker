@@ -24,26 +24,28 @@
         {'type': 'prostate_cancer', 'colour': '#D5494A'}
     ];
 
-    var loaded_dataset;
+    var loaded_dataset = null;
+    console.log(loaded_dataset);
 
     //function processJson(result) {
         //var title = result.title;
         //var notes = result.notes;
 
-      //  loaded_dataset = JSON.stringify(result.data);
+        //loaded_dataset = JSON.stringify(result.data);
         //console.log("HERE" + JSON.stringify(loaded_dataset));
         //$('#title').html(title);
-        //$('#notes').html (notes);
+        //$('#notes').html(notes);
    // }
 
     $(function getJson() {
-        var pedigree_data = $('#pedigree');
+        var pedigree_data = $('#pedigreeData');
         $.ajax({
             type: 'GET',
             dataType: 'json',
-            url: '/pedigree',
+            url: '/pedigree?id',
             data: pedigree_data,
             success: function(data){
+                console.log(JSON.stringify(data));
                 loaded_dataset = data;
             }
         });

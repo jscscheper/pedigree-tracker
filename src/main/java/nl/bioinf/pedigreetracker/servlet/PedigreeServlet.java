@@ -54,13 +54,21 @@ public class PedigreeServlet extends HttpServlet {
             throws ServletException, IOException {
         HttpSession session = request.getSession();
         String pedigreeID = request.getParameter("id");
+
+        WebContext ctx = new WebContext(
+                request,
+                response,
+                request.getServletContext(),
+                request.getLocale());
+        templateEngine.process("pedigree", ctx, response.getWriter());
+
         if (pedigreeID != null) {
             //JsonResponse jsonResponse = new JsonResponse();
             //response.setContentType("application/json");
             User user = (User) session.getAttribute("user");
             //final PrintWriter writer = response.getWriter();
             PedigreeConstructor data = getPed(Integer.parseInt(pedigreeID), user.getUserID());
-            String pedigree = data.getJsonData();
+            String pedigreeData = data.getJsonData();
             //jsonResponse.title = data.getTitle();
             //jsonResponse.notes = data.getNotes();
             //jsonResponse.data = data.getJsonData();
@@ -70,14 +78,8 @@ public class PedigreeServlet extends HttpServlet {
             //writer.flush();
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
-            response.getWriter().write(pedigree);
+            response.getWriter().write(pedigreeData);
         }
-        WebContext ctx = new WebContext(
-                request,
-                response,
-                request.getServletContext(),
-                request.getLocale());
-        templateEngine.process("pedigree", ctx, response.getWriter());
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -102,8 +104,6 @@ public class PedigreeServlet extends HttpServlet {
         //if (pressedButton != null) {
         //    addPedigree(newData);
         //}
-
-        System.out.println("New Data: " + newData);
 
         //addPedigree("my_pedigree_1", "2021-01-17", "This is my first Pedigree", newData, 1);
         response.setContentType("application/json");
