@@ -1,6 +1,6 @@
 package nl.bioinf.pedigreetracker.models;
 
-public class PedigreeConstructor {
+public class Pedigree {
     private int pedigreeID;
     private String title;
     private String createdDate;
@@ -8,8 +8,8 @@ public class PedigreeConstructor {
     private String notes;
     private String jsonData;
 
-    public PedigreeConstructor(int pedigreeID, String title, String createdDate,
-                               String lastModified, String notes, String jsonData) {
+    public Pedigree(int pedigreeID, String title, String createdDate,
+                    String lastModified, String notes, String jsonData) {
         this.pedigreeID = pedigreeID;
         this.title = title;
         this.createdDate = createdDate;

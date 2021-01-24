@@ -12,7 +12,7 @@
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
     <script type="text/javascript" th:src="@{js/pedigree.js}"></script>
 </head>
-<script type="text/javascript">
+<script type="application/javascript">
     function capitaliseFirstLetter(string) {
         return string.charAt(0).toUpperCase() + string.slice(1);
     }
@@ -24,8 +24,18 @@
         {'type': 'prostate_cancer', 'colour': '#D5494A'}
     ];
 
-    var loaded_dataset = null;
-    console.log(loaded_dataset);
+    //$(function getJSON() {
+    //    var pedigree_data = $('#pedigreeData');
+     //   $.ajax({
+     //       type: 'GET',
+     //       dataType: 'json',
+     //       url: '/pedigree',
+    //        data: {pedigree_data},
+     //       success: function (data) {
+     //           sessionStorage.setItem("loadedDataset", JSON.stringify(data));
+     //       }
+     //   });
+    //});
 
     //function processJson(result) {
         //var title = result.title;
@@ -37,24 +47,11 @@
         //$('#notes').html(notes);
    // }
 
-    $(function getJson() {
-        var pedigree_data = $('#pedigreeData');
-        $.ajax({
-            type: 'GET',
-            dataType: 'json',
-            url: '/pedigree?id',
-            data: pedigree_data,
-            success: function(data){
-                console.log(JSON.stringify(data));
-                loaded_dataset = data;
-            }
-        });
-    });
-
     $( document ).ready(function() {
         var parent_width = $('#pedigree_edit').parent().width();
         var margin = ($(window).width()-parent_width > 10 ? 100 : 30);
         var svg_width = (parent_width > 750 ? (parent_width*8/12 - margin) : parent_width- margin);
+
 
         var opts = {
                 'targetDiv': 'pedigree_edit',
@@ -70,10 +67,13 @@
 
         $('#opts').append(JSON.stringify(opts, null, 4));
         var local_dataset = pedcache.current(opts);
+        //var loaded_dataset = sessionStorage.getItem('loadedDataset');
+
+        //if (loaded_dataset !== undefined && loaded_dataset !== null) {
+            //opts.dataset = JSON.parse(loaded_dataset);
+       // }
         if (local_dataset !== undefined && local_dataset !== null) {
             opts.dataset = local_dataset;
-        } else {
-            opts.dataset = loaded_dataset;
         }
 
         var dis = localStorage.getItem('diseases');
@@ -226,11 +226,10 @@
             });
         });
     });
-    
-    $(function() {
-        $('#pedigree-button').click(function () {
-        });
-    });
+
+    function passcheck() {
+        console.log("Hey!");
+    }
 </script>
 <body>
 
@@ -257,9 +256,9 @@
     <label class="btn btn-default btn-file">
         <input id="png_download" type="button" style="display: none;"/>PNG
     </label>
-    <form method="post" id="pedigree-button">
+    <form method="post" id="pedigree-button" class="btn btn-default btn-file">
         <input type="hidden" name="data"/>
-        <input type="button" value="Post" name="database-button"/>
+        <input type="button" value="Post" name="database-button" onclick="passcheck()"/>
     </form>
     <label class="btn btn-default btn-file">
         <input id="fh_edit_settings" type="button" style="display: none;"/><i class="fa fa-cog" aria-hidden="true"></i>

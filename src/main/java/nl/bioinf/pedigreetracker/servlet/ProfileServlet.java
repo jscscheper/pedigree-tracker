@@ -4,13 +4,12 @@ import nl.bioinf.pedigreetracker.config.WebConfig;
 import nl.bioinf.pedigreetracker.database.DatabaseException;
 import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import nl.bioinf.pedigreetracker.database.DatabaseInterface;
-import nl.bioinf.pedigreetracker.models.PedigreeConstructor;
+import nl.bioinf.pedigreetracker.models.Pedigree;
 import nl.bioinf.pedigreetracker.models.User;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
 import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -54,7 +53,7 @@ public class ProfileServlet extends HttpServlet {
                 request.getServletContext(),
                 request.getLocale());
         try {
-            List<PedigreeConstructor> allPedigrees = source.getAllPedigrees(user.getUserID());
+            List<Pedigree> allPedigrees = source.getAllPedigrees(user.getUserID());
             ctx.setVariable("allUserPedigrees", allPedigrees);
         } catch (DatabaseException ex) {
             ex.printStackTrace();

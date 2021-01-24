@@ -3,16 +3,15 @@ package nl.bioinf.pedigreetracker.models;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class PedigreeGenerator {
+public class CalculateProbabilities {
 
     public void start(String jsonData) {
-        PedigreeGenerator pedigreeGenerator = new PedigreeGenerator();
-        System.out.println(pedigreeGenerator.findDisease(createPedigree(jsonData)));
+        CalculateProbabilities calculateProbabilities = new CalculateProbabilities();
+        System.out.println(calculateProbabilities.findDisease(createPedigree(jsonData)));
     }
 
     public ArrayList<String> createPedigree(String jsonString) {

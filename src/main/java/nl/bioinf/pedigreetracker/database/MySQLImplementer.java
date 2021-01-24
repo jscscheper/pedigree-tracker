@@ -1,6 +1,6 @@
 package nl.bioinf.pedigreetracker.database;
 
-import nl.bioinf.pedigreetracker.models.PedigreeConstructor;
+import nl.bioinf.pedigreetracker.models.Pedigree;
 import nl.bioinf.pedigreetracker.models.Role;
 import nl.bioinf.pedigreetracker.models.User;
 
@@ -160,7 +160,7 @@ public final class MySQLImplementer implements DatabaseInterface {
     }
 
     @Override
-    public PedigreeConstructor getPedigree(int pedigreeID, int user_id) throws DatabaseException {
+    public Pedigree getPedigree(int pedigreeID, int user_id) throws DatabaseException {
         try {
             PreparedStatement statement = this.preparedStatements.get(GET_PEDIGREE);
             statement.setInt(1, pedigreeID);
@@ -172,8 +172,8 @@ public final class MySQLImplementer implements DatabaseInterface {
                 String lastModified = result.getString("last_modified");
                 String notes = result.getString("notes");
                 String jsonData = result.getString("pedigree_data");
-                PedigreeConstructor ped =
-                        new PedigreeConstructor(pedigreeID, title, createdData, lastModified, notes, jsonData);
+                Pedigree ped =
+                        new Pedigree(pedigreeID, title, createdData, lastModified, notes, jsonData);
                 return ped;
             }
             result.close();
@@ -185,8 +185,8 @@ public final class MySQLImplementer implements DatabaseInterface {
     }
 
     @Override
-    public List<PedigreeConstructor> getAllPedigrees(int userID) throws DatabaseException {
-        List<PedigreeConstructor> allPedigrees = new ArrayList<>();
+    public List<Pedigree> getAllPedigrees(int userID) throws DatabaseException {
+        List<Pedigree> allPedigrees = new ArrayList<>();
         try {
             PreparedStatement statement = this.preparedStatements.get(GET_ALL_PEDIGREES);
             statement.setInt(1, userID);
@@ -198,7 +198,7 @@ public final class MySQLImplementer implements DatabaseInterface {
                 String lastModified = result.getString("last_modified");
                 String notes = result.getString("notes");
                 String jsonData = result.getString("pedigree_data");
-                allPedigrees.add(new PedigreeConstructor(pedigreeID, title, createdData, lastModified, notes, jsonData));
+                allPedigrees.add(new Pedigree(pedigreeID, title, createdData, lastModified, notes, jsonData));
             }
             result.close();
             return allPedigrees;
