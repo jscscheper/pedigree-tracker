@@ -17,5 +17,6 @@ public class LogoutServlet extends HttpServlet {
         session.removeAttribute("user");
         session.getMaxInactiveInterval();
         response.sendRedirect("/home");
+        // message
     }
 }

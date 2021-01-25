@@ -22,15 +22,17 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-lg-7">
-                    <h2 class="card-title" th:if="${pedigree.getTitle() != null}" th:text="${pedigree.getTitle()}">_title_</h2>
+                    <h2 class="card-title" th:if="${pedigree.getTitle() != null}"
+                        th:text="${pedigree.getTitle()}">_title_</h2>
                     <p th:if="${pedigree.getNotes() != null}" th:text="${pedigree.getNotes()}">_notes_</p>
                     <p th:text="${pedigree.getCreatedDate()}">_creation-date_</p>
                     <p th:text="${pedigree.getLastModified()}">_last-modified_</p>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/pedigree(id=${pedigree.getPedigreeID()})}" th:text="Modify">
-                        <span class="glyphicon glyphicon-user"></span> _id-link_</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/pedigree(id=${pedigree.getPedigreeID()})}"
+                    th:text="Modify"><span class="glyphicon glyphicon-user"></span> _id-link_</a></li>
                     <form id="delete" th:action="@{/pedigree/delete}" method="POST" th:object="${pedigree}">
                         <input type="hidden" name="id" th:value="*{pedigreeID}"/>
-                        <input type="submit" id="delete-pedigree" class="btn btn-default" value="Delete Pedigree" aria-disabled="false">
+                        <input type="submit" id="delete-pedigree-button"
+                               class="btn btn-default" value="Delete Pedigree" aria-disabled="false">
                     </form>
                 </div>
             </div>

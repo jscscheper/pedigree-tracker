@@ -2129,14 +2129,14 @@
 			url: "/pedigree",
 			data: {"data": JSON.stringify(data)},
 		});
-	}
+	};
 
 	ptree.get = function() {
 		var pedigree_data = $('#newData');
 		$.ajax({
 			method: "POST",
 			url: "/pedigree",
-			data: pedigree_data,
+			data: {"data":pedigree_data},
 			success: function(data) {
 				sessionStorage.setItem('tmpDataset', JSON.stringify(data));
 			}

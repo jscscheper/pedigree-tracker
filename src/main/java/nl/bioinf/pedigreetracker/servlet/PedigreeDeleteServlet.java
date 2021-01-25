@@ -16,8 +16,8 @@ import java.io.IOException;
 public class PedigreeDeleteServlet extends HttpServlet {
     final DatabaseInterface source = DatabaseInitializer.getDataSource();
 
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
+            ServletException, IOException {
         int pedigreeID = Integer.parseInt(request.getParameter("id"));
         try {
             source.deletePedigree(pedigreeID);
@@ -25,5 +25,6 @@ public class PedigreeDeleteServlet extends HttpServlet {
             ex.printStackTrace();
         }
         response.sendRedirect("/profile");
+        // message?
     }
 }

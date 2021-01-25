@@ -1,10 +1,7 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
-import nl.bioinf.pedigreetracker.database.DatabaseException;
-import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
-import nl.bioinf.pedigreetracker.database.DatabaseInterface;
-import nl.bioinf.pedigreetracker.models.User;
+
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -16,13 +13,10 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.*;
 
 @WebServlet(name = "PedigreeServlet", urlPatterns = "/pedigree")
 public class PedigreeServlet extends HttpServlet {
     private TemplateEngine templateEngine;
-    final DatabaseInterface source = DatabaseInitializer.getDataSource();
 
     @Override
     public void init() throws ServletException {
@@ -49,38 +43,28 @@ public class PedigreeServlet extends HttpServlet {
                 response,
                 request.getServletContext(),
                 request.getLocale());
-
         templateEngine.process("pedigree", ctx, response.getWriter());
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // Get current pedigree data
         HttpSession session = request.getSession();
-        User user = (User) session.getAttribute("user");
-        String pressedButton = request.getParameter("database-button");
-        System.out.println("Well!: " + pressedButton);
-        String title = request.getParameter("title");
-        String notes = request.getParameter("notes");
         String data = request.getParameter("data");
+        System.out.println(data);
+        session.setAttribute("data", data);
 
-        // Calculate distances
+        // Calculate probabilities
         //PedigreeGenerator buildTree = new PedigreeGenerator();
         //buildTree.start(data);
 
         // Get the updated information
-        String newData = data;
+        String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true}," +
+                "{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true}," +
+                "{\"name\":\"YRrs\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}," +
+                "{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true}]";
 
-        // Return new data to pedigree
-        if (pressedButton != null) {
-            Date date = new Date();
-            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
-            try {
-                source.insertPedigree(title, formatter.format(date), notes, newData, user.getUserID());
-            } catch (DatabaseException e) {
-                e.printStackTrace();
-            }
-        }
-
+        // Return data to pedigree
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(newData);
