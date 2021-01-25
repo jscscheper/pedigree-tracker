@@ -46,12 +46,11 @@ public class FileUploadServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                locale);
+                request.getLocale());
         templateEngine.process("fileupload", ctx, response.getWriter());
     }
 

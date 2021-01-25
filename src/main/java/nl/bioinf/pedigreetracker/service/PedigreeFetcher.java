@@ -10,7 +10,7 @@ public class PedigreeFetcher {
         List<Pedigree> data = new ArrayList<>();
         for (String[] fields : databaseData) {
             Pedigree pedigreeData = new Pedigree(
-                    fields[0],
+                    Integer.parseInt(fields[0]),
                     fields[1],
                     fields[2],
                     fields[3],

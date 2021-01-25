@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
-@WebServlet(name = "PrpfileServlet", urlPatterns = "/profile")
+@WebServlet(name = "ProfileServlet", urlPatterns = "/profile")
 public class ProfileServlet extends HttpServlet {
     private TemplateEngine templateEngine;
     final DatabaseInterface source = DatabaseInitializer.getDataSource();
@@ -58,17 +58,6 @@ public class ProfileServlet extends HttpServlet {
         } catch (DatabaseException ex) {
             ex.printStackTrace();
         }
-        templateEngine.process("profile", ctx, response.getWriter());
-    }
-
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        Locale locale = request.getLocale();
-        WebContext ctx = new WebContext(
-                request,
-                response,
-                request.getServletContext(),
-                locale);
         templateEngine.process("profile", ctx, response.getWriter());
     }
 }
