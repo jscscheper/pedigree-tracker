@@ -22,7 +22,8 @@ public class PedigreeLoadDataServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws
             ServletException, IOException {
         HttpSession session = request.getSession();
-        int pedigreeID = Integer.parseInt(request.getParameter("id"));
+        int pedigreeID = Integer.parseInt(request.getParameter("PedID"));
+        System.out.println(pedigreeID);
         User user = (User) session.getAttribute("user");
         try {
             Pedigree data = source.getPedigree(pedigreeID, user.getUserID());

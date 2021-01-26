@@ -16,6 +16,11 @@
     function capitaliseFirstLetter(string) {
         return string.charAt(0).toUpperCase() + string.slice(1);
     }
+
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const pedID = urlParams.get('id');
+
     var DEFAULT_DISEASES = [
         {'type': 'breast_cancer', 'colour': '#F68F35'},
         {'type': 'breast_cancer2', 'colour': 'pink'},
@@ -33,18 +38,23 @@
         console.log("This is our title " + title);
         console.log("These are our notes: " + notes);
         loaded_dataset = JSON.stringify(result.jsonData);
+        console.log("data: " + loaded_dataset);
         $('#title').html(title);
         //$('#notes').html(notes);
     }
 
-    $(function getJSON() {
-        var load_url = "/pedigree/load?id=8"
-        $.getJSON({
-            url: load_url,
-            success: function(result) {
-                processJson(result);
-            }
-        });
+    $(function() {
+        console.log("here" + pedID);
+        if (pedID !== null && pedID !== undefined) {
+            var load_url = "/pedigree/load";
+            $.getJSON({
+                url: load_url,
+                data: {PedID:pedID},
+                success: function (result) {
+                    processJson(result);
+                }
+            });
+        }
     });
 
     $( document ).ready(function() {
