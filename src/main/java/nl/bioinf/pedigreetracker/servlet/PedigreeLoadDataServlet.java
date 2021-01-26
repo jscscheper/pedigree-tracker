@@ -10,8 +10,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet(name = "PedigreeDataServlet", urlPatterns = "/pedigree/load")
-public class PedigreeDataServlet extends HttpServlet {
+@WebServlet(name = "PedigreeLoadDataServlet", urlPatterns = "/pedigree/load")
+public class PedigreeLoadDataServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws
             ServletException, IOException {
     }

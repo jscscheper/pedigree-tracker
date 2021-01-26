@@ -249,13 +249,23 @@
     <label class="btn btn-default btn-file">
         <input id="png_download" type="button" style="display: none;"/>PNG
     </label>
-    <form id="addPedigree" method="post" th:action="@{/pedigree/add}" >
-        <label for="inputTitle"> Title</label>
-        <input id="inputTitle" type="text" placeholder="Enter a title" name="title"/>
-        <label for="inputNotes"> Notes</label>
-        <input id="inputNotes" type="text" placeholder="Enter some notes" name="notes"/>
-        <input id="inputData" type="hidden" name="data"/>
+    <form id="addPedigree" method="post" th:action="@{/pedigree/add}">
+        <label for="inputAddTitle"> Title</label>
+        <input id="inputAddTitle" type="text" placeholder="Enter a title" name="title"/>
+        <label for="inputAddNotes"> Notes</label>
+        <input id="inputAddNotes" type="text" placeholder="Enter some notes" name="notes"/>
+        <input id="inputAddData" type="hidden" name="data"/>
         <input type="submit" id="add-pedigree-button"
+               class="btn btn-default" value="Save Pedigree" aria-disabled="false">
+    </form>
+    <!-- Needs to load in data with `th:object` and an if-loop needs to be iterated with `th:if` -->
+    <form id="updatePedigree" method="post" th:action="@{/pedigree/update}">
+        <label for="inputUpdateTitle"> Title</label>
+        <input id="inputUpdateTitle" type="text" placeholder="Enter a title" name="title"/>
+        <label for="inputUpdateNotes"> Notes</label>
+        <input id="inputUpdateNotes" type="text" placeholder="Enter some notes" name="notes"/>
+        <input id="inputUpdateData" type="hidden" name="data"/>
+        <input type="submit" id="update-pedigree-button"
                class="btn btn-default" value="Save Pedigree" aria-disabled="false">
     </form>
     <label class="btn btn-default btn-file">
