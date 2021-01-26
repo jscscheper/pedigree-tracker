@@ -24,34 +24,33 @@
         {'type': 'prostate_cancer', 'colour': '#D5494A'}
     ];
 
-    //$(function getJSON() {
-    //    var pedigree_data = $('#pedigreeData');
-     //   $.ajax({
-     //       type: 'GET',
-     //       dataType: 'json',
-     //       url: '/pedigree',
-    //        data: {pedigree_data},
-     //       success: function (data) {
-     //           sessionStorage.setItem("loadedDataset", JSON.stringify(data));
-     //       }
-     //   });
-    //});
+    var loaded_dataset;
 
-    //function processJson(result) {
-        //var title = result.title;
-        //var notes = result.notes;
+    function processJson(result) {
+        var title = result.title;
+        var notes = result.notes;
 
-        //loaded_dataset = JSON.stringify(result.data);
-        //console.log("HERE" + JSON.stringify(loaded_dataset));
-        //$('#title').html(title);
+        console.log("This is our title " + title);
+        console.log("These are our notes: " + notes);
+        loaded_dataset = JSON.stringify(result.jsonData);
+        $('#title').html(title);
         //$('#notes').html(notes);
-   // }
+    }
+
+    $(function getJSON() {
+        var load_url = "/pedigree/load?id=8"
+        $.getJSON({
+            url: load_url,
+            success: function(result) {
+                processJson(result);
+            }
+        });
+    });
 
     $( document ).ready(function() {
         var parent_width = $('#pedigree_edit').parent().width();
         var margin = ($(window).width()-parent_width > 10 ? 100 : 30);
         var svg_width = (parent_width > 750 ? (parent_width*8/12 - margin) : parent_width- margin);
-
 
         var opts = {
                 'targetDiv': 'pedigree_edit',
@@ -66,14 +65,12 @@
             };
 
         $('#opts').append(JSON.stringify(opts, null, 4));
-        var local_dataset = pedcache.current(opts);
-        //var loaded_dataset = sessionStorage.getItem('loadedDataset');
 
-        //if (loaded_dataset !== undefined && loaded_dataset !== null) {
-            //opts.dataset = JSON.parse(loaded_dataset);
-       // }
+        var local_dataset = pedcache.current(opts);
         if (local_dataset !== undefined && local_dataset !== null) {
             opts.dataset = local_dataset;
+        } else {
+            opts.dataset = loaded_dataset;
         }
 
         var dis = localStorage.getItem('diseases');
@@ -233,6 +230,7 @@
 
 <div class="text-center">
     <h2>Pedigree Builder</h2>
+    <div id="title"></div>
 
     <label class="btn btn-default btn-file">
         <input id="load" type="file" style="display: none;"/>Load
@@ -266,7 +264,7 @@
         <input id="inputUpdateNotes" type="text" placeholder="Enter some notes" name="notes"/>
         <input id="inputUpdateData" type="hidden" name="data"/>
         <input type="submit" id="update-pedigree-button"
-               class="btn btn-default" value="Save Pedigree" aria-disabled="false">
+               class="btn btn-default" value="Update Pedigree" aria-disabled="false">
     </form>
     <label class="btn btn-default btn-file">
         <input id="fh_edit_settings" type="button" style="display: none;"/><i class="fa fa-cog" aria-hidden="true"></i>
