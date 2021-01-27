@@ -80,7 +80,7 @@ public final class MySQLImplementer implements DatabaseInterface {
         this.preparedStatements.put(GET_ALL_PEDIGREES, statement);
 
         String updatePedigree = "UPDATE Pedigrees SET title = ?, last_modified = ?, notes = ?, pedigree_data = ? " +
-                "WHERE pedigree_id = ?";
+                "WHERE pedigree_id = ? and user_id = ?";
         statement = connection.prepareStatement(updatePedigree);
         this.preparedStatements.put(UPDATE_PEDIGREE, statement);
 
@@ -210,7 +210,8 @@ public final class MySQLImplementer implements DatabaseInterface {
     }
 
     @Override
-    public void updatePedigree(int pedigreeID, String title, String last_modified, String notes, String jsonData) throws DatabaseException {
+    public void updatePedigree(int pedigreeID, String title, String last_modified,
+                               String notes, String jsonData, int user_id) throws DatabaseException {
         try {
             PreparedStatement statement = this.preparedStatements.get(UPDATE_PEDIGREE);
             statement.setString(1, title);
@@ -218,6 +219,7 @@ public final class MySQLImplementer implements DatabaseInterface {
             statement.setString(3, notes);
             statement.setString(4, jsonData);
             statement.setInt(5, pedigreeID);
+            statement.setInt(6, user_id);
             statement.executeUpdate();
         } catch (Exception ex) {
             ex.printStackTrace();

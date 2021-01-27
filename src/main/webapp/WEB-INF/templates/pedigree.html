@@ -258,7 +258,6 @@
         <input id="inputAddTitle" type="text" placeholder="Enter a title" name="title"/>
         <label for="inputAddNotes"> Notes</label>
         <input id="inputAddNotes" type="text" placeholder="Enter some notes" name="notes"/>
-        <input id="inputAddData" type="hidden" name="data"/>
         <input type="submit" id="add-pedigree-button"
                class="btn btn-default" value="Save Pedigree" aria-disabled="false">
     </form>
@@ -268,7 +267,7 @@
         <input id="inputUpdateTitle" type="text" placeholder="Enter a title" name="title"/>
         <label for="inputUpdateNotes"> Notes</label>
         <input id="inputUpdateNotes" type="text" placeholder="Enter some notes" name="notes"/>
-        <input id="inputUpdateData" type="hidden" name="data"/>
+        <input id="idPed" type="hidden" name="id" th:value="${param.id}"/>
         <input type="submit" id="update-pedigree-button"
                class="btn btn-default" value="Update Pedigree" aria-disabled="false">
     </form>

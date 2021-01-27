@@ -19,7 +19,8 @@ public interface DatabaseInterface {
 
     void insertPedigree(String title, String created_date, String notes, String jsonData, int user_id) throws DatabaseException;
 
-    void updatePedigree(int pedigreeID, String title, String last_modified, String notes, String jsonData) throws DatabaseException;
+    void updatePedigree(int pedigreeID, String title, String last_modified, String notes, String jsonData, int user_id)
+            throws DatabaseException;
 
     Pedigree getPedigree(int pedigreeID, int userID) throws DatabaseException;
 

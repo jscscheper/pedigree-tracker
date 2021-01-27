@@ -25,7 +25,7 @@ public class PedigreeAddServlet extends HttpServlet {
         // Get the essentials
         String title = request.getParameter("title");
         String notes = request.getParameter("notes");
-        String jsonData = (String) session.getAttribute("data");
+        String jsonData = (String) session.getAttribute("pedData");
         User user = (User) session.getAttribute("user");
 
         // Set the date

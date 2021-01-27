@@ -2,6 +2,7 @@ package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
 
+import nl.bioinf.pedigreetracker.models.CalculateProbabilities;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -49,19 +50,20 @@ public class PedigreeServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         // Get current pedigree data
-        HttpSession session = request.getSession();
         String data = request.getParameter("data");
-        session.setAttribute("data", data);
 
         // Calculate probabilities
-        //PedigreeGenerator buildTree = new PedigreeGenerator();
-        //buildTree.start(data);
+        CalculateProbabilities calcProb = new CalculateProbabilities();
+        calcProb.start(data);
 
         // Get the updated information
         String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true}," +
                 "{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true}," +
                 "{\"name\":\"YRrs\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}," +
                 "{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true}]";
+
+        HttpSession session = request.getSession();
+        session.setAttribute("pedData", newData);
 
         // Return data to pedigree
         response.setContentType("application/json");
