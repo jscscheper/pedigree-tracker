@@ -29,6 +29,7 @@ public class PedigreeAddServlet extends HttpServlet {
 
         // Get the essentials
         String title = request.getParameter("title");
+        System.out.println(title);
         String notes = request.getParameter("notes");
         String jsonData = (String) session.getAttribute("pedData");
         User user = (User) session.getAttribute("user");
@@ -43,5 +44,6 @@ public class PedigreeAddServlet extends HttpServlet {
             ex.printStackTrace();
         }
         response.sendRedirect("/pedigree");
+        // message?
     }
 }

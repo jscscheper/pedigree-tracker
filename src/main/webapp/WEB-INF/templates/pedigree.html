@@ -26,12 +26,14 @@
             var title = result.title;
             var notes = result.notes;
             sessionStorage.setItem("loadedDataset", result.jsonData);
-            $('#title').html(title);
+            // Fill in previous data in form so it can be adjusted
+            document.forms['updatePedigree'].elements['inputUpdateTitle'].value = title;
+            document.forms['updatePedigree'].elements['inputUpdateNotes'].value = notes;
         }
 
         if (pedID !== null && pedID !== undefined) {
-            $.holdReady(true);
-            sessionStorage.clear(); // solve conflicts
+            $.holdReady(true);      // Hold before document is loaded
+            sessionStorage.clear(); // Avoid conflicts with previous builds
             var load_url = "/pedigree/load";
             $.getJSON({
                 url: load_url,
@@ -241,10 +243,10 @@
         <input id="load" type="file" style="display: none;"/>Load
     </label>
     <label class="btn btn-default btn-file">
-        <input id="save" type="button" style="display: none;"/>Save to textfile
+        <input id="print" type="button" style="display: none;"/>Print
     </label>
     <label class="btn btn-default btn-file">
-        <input id="print" type="button" style="display: none;"/>Print
+        <input id="save" type="button" style="display: none;"/>TXT
     </label>
     <label class="btn btn-default btn-file">
         <input id="svg_download" type="button" style="display: none;"/>SVG

@@ -7,7 +7,6 @@ package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
 
-import nl.bioinf.pedigreetracker.models.CalculateProbabilities;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -56,6 +55,7 @@ public class PedigreeServlet extends HttpServlet {
             throws ServletException, IOException {
         // Get current pedigree data
         String data = request.getParameter("data");
+        System.out.println(data);
 
         // Calculate probabilities
         //CalculateProbabilities calcProb = new CalculateProbabilities();
@@ -66,6 +66,8 @@ public class PedigreeServlet extends HttpServlet {
                 "{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true}," +
                 "{\"name\":\"YRrs\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}," +
                 "{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true}]";
+
+        System.out.println(newData);
 
         HttpSession session = request.getSession();
         session.setAttribute("pedData", newData);

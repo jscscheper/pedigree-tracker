@@ -1316,6 +1316,30 @@
 // Pedigree Tree Builder
 (function(ptree, $, undefined) {
 	ptree.roots = {};
+
+	ptree.save = function(data) {
+		$.ajax({
+			method: "POST",
+			url: "/pedigree",
+			data: {"data": JSON.stringify(data)},
+			success: function(result) {
+				sessionStorage.setItem('tmpDataset', JSON.stringify(result));
+			}
+		});
+	}
+
+	//ptree.get = function() {
+	//	var pedigree_data = $('#newData');
+	//	$.ajax({
+	//		method: "POST",
+	//		url: "/pedigree",
+	//		data: pedigree_data,
+	//		success: function(data) {
+	//			sessionStorage.setItem('tmpDataset', JSON.stringify(data));
+	//		}
+	//	});
+	//};
+
 	ptree.build = function(options) {
         var opts = $.extend({ // defaults
         	targetDiv: 'pedigree_edit',
@@ -1342,7 +1366,16 @@
 			validate: true,
         	DEBUG: false}, options );
 
-        if ( $( "#fullscreen" ).length === 0 ) {
+		ptree.save(opts.dataset);
+		//ptree.get();
+
+		var newDataset = sessionStorage.getItem('tmpDataset');
+		if(newDataset !== undefined && newDataset !== null) {
+			opts.dataset = JSON.parse(newDataset);
+		}
+
+
+		if ( $( "#fullscreen" ).length === 0 ) {
         	// add undo, redo, fullscreen buttons and event listeners once
 			pbuttons.add(opts);
 			io.add(opts);
@@ -2123,36 +2156,8 @@
 		.text(ftext);
     }
 
-    ptree.save = function(data) {
-		$.ajax({
-			method: "POST",
-			url: "/pedigree",
-			data: {"data": JSON.stringify(data)},
-		});
-	};
-
-	ptree.get = function() {
-		var pedigree_data = $('#newData');
-		$.ajax({
-			method: "POST",
-			url: "/pedigree",
-			data: pedigree_data,
-			success: function(data) {
-				sessionStorage.setItem('tmpDataset', JSON.stringify(data));
-			}
-		});
-	};
-
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
-		ptree.save(pedcache.current(opts));
-		ptree.get();
-
-		var newDataset = sessionStorage.getItem('tmpDataset');
-		if(newDataset !== undefined && newDataset !== null) {
-			opts.dataset = JSON.parse(newDataset);
-		}
-
 		pedcache.add(opts);
 
 		try {

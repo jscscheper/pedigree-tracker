@@ -61,6 +61,8 @@ public class FileUploadServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String title = request.getParameter("title");
+
         String message = "";
 
         // Voor meerdere files:
@@ -68,6 +70,7 @@ public class FileUploadServlet extends HttpServlet {
             String fileName = "";
             InputStream stream = part.getInputStream();
             message = stream.toString();
+            System.out.println(stream.toString());
             //try {
                 //source.insertPedigree("test", "", "");
                 message = "Upload successful. Results are under <a th:href=@{/profile}> Profile</a>";
