@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2021 Martijn van der Werff and Dennis Scheper.
+ * Licensed under GPLv3. See LICENSE.
+ */
+
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
@@ -71,12 +76,11 @@ public class FileUploadServlet extends HttpServlet {
             //}
         }
 
-        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                locale);
+                request.getLocale());
         ctx.setVariable("message", message);
         templateEngine.process("fileupload", ctx, response.getWriter());
     }

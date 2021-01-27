@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2021 Martijn van der Werff and Dennis Scheper.
+ * Licensed under GPLv3. See LICENSE.
+ */
+
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
@@ -53,8 +58,8 @@ public class PedigreeServlet extends HttpServlet {
         String data = request.getParameter("data");
 
         // Calculate probabilities
-        CalculateProbabilities calcProb = new CalculateProbabilities();
-        calcProb.start(data);
+        //CalculateProbabilities calcProb = new CalculateProbabilities();
+        //calcProb.start(data);
 
         // Get the updated information
         String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true}," +

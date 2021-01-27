@@ -1,4 +1,9 @@
-package nl.bioinf.pedigreetracker.models;
+/*
+ * Copyright (c) 2021 Martijn van der Werff and Dennis Scheper.
+ * Licensed under GPLv3. See LICENSE.
+ */
+
+package nl.bioinf.pedigreetracker.service;
 
 import org.json.JSONArray;
 import org.json.JSONObject;

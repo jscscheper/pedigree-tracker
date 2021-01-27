@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2021 Martijn van der Werff and Dennis Scheper.
+ * Licensed under GPLv3. See LICENSE.
+ */
+
 package nl.bioinf.pedigreetracker.database;
 
 import nl.bioinf.noback.db_utils.DbCredentials;
@@ -15,7 +20,7 @@ public class DatabaseInitializer {
         if (type.equals("mysql")) {
             createMySQLInstance();
         } else {
-            throw new IllegalArgumentException("Unknown database requested. \n Your input: ");
+            throw new IllegalArgumentException("Unknown database requested.");
         }
     }
 

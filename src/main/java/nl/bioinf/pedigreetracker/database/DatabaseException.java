@@ -1,6 +1,10 @@
+/*
+ * Copyright (c) 2021 Martijn van der Werff and Dennis Scheper.
+ * Licensed under GPLv3. See LICENSE.
+ */
+
 package nl.bioinf.pedigreetracker.database;
 
-// Covers all possible database exceptions
 
 public class DatabaseException extends Exception {
     public DatabaseException() {
