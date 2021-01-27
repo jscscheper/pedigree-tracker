@@ -2136,7 +2136,7 @@
 		$.ajax({
 			method: "POST",
 			url: "/pedigree",
-			data: {"data":pedigree_data},
+			data: pedigree_data,
 			success: function(data) {
 				sessionStorage.setItem('tmpDataset', JSON.stringify(data));
 			}

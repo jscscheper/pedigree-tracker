@@ -51,7 +51,6 @@ public class PedigreeServlet extends HttpServlet {
         // Get current pedigree data
         HttpSession session = request.getSession();
         String data = request.getParameter("data");
-        System.out.println(data);
         session.setAttribute("data", data);
 
         // Calculate probabilities

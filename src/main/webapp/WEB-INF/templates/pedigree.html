@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
     <title>Pedigree Builder</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"
+          rel="stylesheet" type="text/css" media="all" />
     <link rel="stylesheet" th:href="@{css/pedigree.css}">
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3@5.16.0/dist/d3.min.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
-    <script type="text/javascript" th:src="@{js/pedigree.js}"></script>
+    <script type="text/javascript" th:src="@{js/builder.js}"></script>
 </head>
-<script type="application/javascript">
+<script type="text/javascript">
     function capitaliseFirstLetter(string) {
         return string.charAt(0).toUpperCase() + string.slice(1);
     }
@@ -20,6 +21,27 @@
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
     const pedID = urlParams.get('id');
+
+        function processJson(result) {
+            var title = result.title;
+            var notes = result.notes;
+            sessionStorage.setItem("loadedDataset", result.jsonData);
+            $('#title').html(title);
+        }
+
+        if (pedID !== null && pedID !== undefined) {
+            $.holdReady(true);
+            sessionStorage.clear(); // solve conflicts
+            var load_url = "/pedigree/load";
+            $.getJSON({
+                url: load_url,
+                data: {PedID: pedID},
+                success: function (result) {
+                    processJson(result);
+                    $.holdReady(false);
+                }
+            });
+        }
 
     var DEFAULT_DISEASES = [
         {'type': 'breast_cancer', 'colour': '#F68F35'},
@@ -29,38 +51,11 @@
         {'type': 'prostate_cancer', 'colour': '#D5494A'}
     ];
 
-    var loaded_dataset;
-
-    function processJson(result) {
-        var title = result.title;
-        var notes = result.notes;
-
-        console.log("This is our title " + title);
-        console.log("These are our notes: " + notes);
-        loaded_dataset = JSON.stringify(result.jsonData);
-        console.log("data: " + loaded_dataset);
-        $('#title').html(title);
-        //$('#notes').html(notes);
-    }
-
-    $(function() {
-        console.log("here" + pedID);
-        if (pedID !== null && pedID !== undefined) {
-            var load_url = "/pedigree/load";
-            $.getJSON({
-                url: load_url,
-                data: {PedID:pedID},
-                success: function (result) {
-                    processJson(result);
-                }
-            });
-        }
-    });
-
-    $( document ).ready(function() {
+    $(document).ready(function() {
         var parent_width = $('#pedigree_edit').parent().width();
         var margin = ($(window).width()-parent_width > 10 ? 100 : 30);
         var svg_width = (parent_width > 750 ? (parent_width*8/12 - margin) : parent_width- margin);
+        var loaded_dataset = sessionStorage.getItem("loadedDataset");
 
         var opts = {
                 'targetDiv': 'pedigree_edit',
@@ -79,8 +74,8 @@
         var local_dataset = pedcache.current(opts);
         if (local_dataset !== undefined && local_dataset !== null) {
             opts.dataset = local_dataset;
-        } else {
-            opts.dataset = loaded_dataset;
+        } else if (loaded_dataset !== undefined && loaded_dataset !== null) {
+            opts.dataset = JSON.parse(loaded_dataset);
         }
 
         var dis = localStorage.getItem('diseases');
@@ -257,7 +252,8 @@
     <label class="btn btn-default btn-file">
         <input id="png_download" type="button" style="display: none;"/>PNG
     </label>
-    <form id="addPedigree" method="post" th:action="@{/pedigree/add}">
+    <form id="addPedigree" method="post" th:action="@{/pedigree/add}"
+          th:if="${param.id == null}">
         <label for="inputAddTitle"> Title</label>
         <input id="inputAddTitle" type="text" placeholder="Enter a title" name="title"/>
         <label for="inputAddNotes"> Notes</label>
@@ -266,8 +262,8 @@
         <input type="submit" id="add-pedigree-button"
                class="btn btn-default" value="Save Pedigree" aria-disabled="false">
     </form>
-    <!-- Needs to load in data with `th:object` and an if-loop needs to be iterated with `th:if` -->
-    <form id="updatePedigree" method="post" th:action="@{/pedigree/update}">
+    <form id="updatePedigree" method="post" th:action="@{/pedigree/update}"
+          th:if="${param.id != null}">
         <label for="inputUpdateTitle"> Title</label>
         <input id="inputUpdateTitle" type="text" placeholder="Enter a title" name="title"/>
         <label for="inputUpdateNotes"> Notes</label>
