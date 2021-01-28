@@ -1323,6 +1323,7 @@
 			url: "/pedigree",
 			data: {"data": JSON.stringify(data)},
 			success: function(result) {
+				console.log(result);
 				sessionStorage.setItem('tmpDataset', JSON.stringify(result));
 			}
 		});

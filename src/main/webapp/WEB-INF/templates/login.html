@@ -19,6 +19,7 @@
     <input id="inputUsername" type="text" class="form-control" placeholder="Username" name="username" required autofocus>
     <label for="inputPassword" class="sr-only">Password</label>
     <input id="inputPassword" type="password" class="form-control" placeholder="Password" name="password" required>
+    <input id="nextPage" type="hidden" th:value="${param.next}" name="next"/>
     <!--
     <div class="checkbox mb-3">
         <label>

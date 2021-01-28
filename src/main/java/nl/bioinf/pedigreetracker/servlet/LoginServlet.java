@@ -51,15 +51,14 @@ public class LoginServlet extends HttpServlet {
         String user = request.getParameter("username");
         String password = request.getParameter("password");
 
-        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                locale);
+                request.getLocale());
 
         HttpSession session = request.getSession();
-        String nextPage;
+        String next = request.getParameter("next");
 
         if (session.getAttribute("user") == null) {
             User userAuthenticated = authenticate(user, password);
@@ -68,17 +67,16 @@ public class LoginServlet extends HttpServlet {
                                                             userAuthenticated.getUserName(),
                                                             userAuthenticated.getEmail(),
                                                             userAuthenticated.getRole()));
-                nextPage = "profile";
-                response.sendRedirect("/profile");
+                if (next == null || next.equals("")) {
+                    next = "profile";
+                }
+                response.sendRedirect(next);
             } else {
                 ctx.setVariable("message", "Combination of username and password is incorrect.");
                 ctx.setVariable("message_type", "error");
-                nextPage = "login";
             }
-        } else {
-            nextPage = "login";
         }
-        templateEngine.process(nextPage, ctx, response.getWriter());
+        templateEngine.process("login", ctx, response.getWriter());
     }
 
     private User authenticate(String userName, String password) {

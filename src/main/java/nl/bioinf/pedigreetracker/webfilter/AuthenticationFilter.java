@@ -22,19 +22,22 @@ public class AuthenticationFilter implements Filter {
     }
 
     @Override
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
         if (request instanceof HttpServletRequest) {
             HttpServletRequest req = ((HttpServletRequest) request);
             System.out.println("[AuthenticationFilter] Intercepted URL: " + req.getRequestURL().toString());
             final HttpSession session = req.getSession();
             User user = (User) session.getAttribute("user");
             if (user == null) {
-                System.out.println("[AuthenticationFilter] STATUS: This is no authenticated user, you'll be redirected to '/login'");
+                System.out.println("[AuthenticationFilter] STATUS: This is no authenticated user, " +
+                        "you'll be redirected to '/login'");
                 // This is not working too great at this moment! Adjustment is needed.
                 session.setAttribute("message", "You need to login to view this page!");
-                ((HttpServletResponse) response).sendRedirect("/login");
+                String nextUrl = req.getRequestURL().toString();
+                String parameter = nextUrl.substring(nextUrl.lastIndexOf(':') + 6);
+                ((HttpServletResponse) response).sendRedirect("/login?next=" + parameter);
             } else {
-
                 System.out.println("[AuthenticationFilter] STATUS: User " + user.getUserName()
                         + " is successfully accepted!");
                 try {
