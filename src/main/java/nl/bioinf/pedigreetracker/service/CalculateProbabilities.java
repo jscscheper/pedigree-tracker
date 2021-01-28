@@ -3,7 +3,6 @@ package nl.bioinf.pedigreetracker.service;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -12,8 +11,8 @@ public class CalculateProbabilities {
     public void start(String jsonData) {
         CalculateProbabilities pedigreeGenerator = new CalculateProbabilities();
         ArrayList<String> toFindDisease =  pedigreeGenerator.createPedigree(jsonData);
-        ArrayList<String> illPersons = findIllPersons(toFindDisease);
-        pedigreeGenerator.calculateOdds(illPersons, jsonData);
+        ArrayList<String> illPersons = findCalcNodes(toFindDisease);
+        pedigreeGenerator.calculateOdds(illPersons, toFindDisease);
     }
 
     public ArrayList<String> createPedigree(String jsonString) {
@@ -27,14 +26,16 @@ public class CalculateProbabilities {
         }
 
         return array;
+
     }
     /* Only for recessive trait */
-    public ArrayList<String> findIllPersons(ArrayList<String> jsonStrings) {
+    public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
 
         Pattern toplevelPattern = Pattern.compile("top_level");
         Pattern diseasePattern = Pattern.compile("diagnosis_age");
-        int startOdds = 0;
-        ArrayList<String> illPersons = new ArrayList<>();
+
+        ArrayList<String> needCalculation = new ArrayList<>();
+
         for (String s : jsonStrings) {
 
             Matcher matchDisease = diseasePattern.matcher(s);
@@ -42,54 +43,72 @@ public class CalculateProbabilities {
             JSONObject jsonObject = new JSONObject(s);
 
             if (matchDisease.find() && matchToplevel.find()) {
-                startOdds++;
-                illPersons.add(jsonObject.get("name").toString());
-            } else if (matchDisease.find()) {
-                startOdds++;
-                illPersons.add(jsonObject.get("name").toString());
+                jsonObject.put("probability", "100%");
+                System.out.println(jsonObject);
+            } else {
+                needCalculation.add(jsonObject.toString());
             }
         }
-        if (startOdds == 1) {
-            System.out.println("Starting ill amount is: " + startOdds + "\nThis is the ill persons ID: " + Arrays.toString(illPersons.toArray()));
-        } else if (startOdds == 2) {
-            System.out.println("Starting ill amount is 2, two persons ill" + "\nThese are the ill persons: " + Arrays.toString(illPersons.toArray()));
-        } else {
-            System.out.println("Starting ill amount is 0, no person ill");
-        }
-        System.out.println(illPersons);
-        return illPersons;
+
+        System.out.println(needCalculation);
+        return needCalculation;
     }
 
-    public void calculateOdds(ArrayList<String> illPersons, String jsonString) {
+    /* For recessive only */
+    public void calculateOdds(ArrayList<String> nodesToCalculate, ArrayList<String> jsonString) {
 
-        double startOdds = 0;
-        String mother = "";
-        String father = "";
+        Pattern diseasePattern = Pattern.compile("diagnosis_age");
+        Pattern motherPattern = Pattern.compile("mother");
+        Pattern fatherPattern = Pattern.compile("father");
 
-        if (illPersons.size() == 0) {
-            System.out.println("There are no people ill, the start odds are: " + startOdds);
-        }
-        JSONArray jsonArray = new JSONArray(jsonString);
-        for (int i = 0; i < jsonArray.length(); i++) {
+        String diseaseId = "";
+        int alleleRecessiveFather = 0;
+        int alleleRecessiveMother = 0;
 
-            JSONObject jsonObject = jsonArray.getJSONObject(i);
-            if (jsonObject.has("mother")) {
-                mother = jsonObject.getString("mother");
-            }
-            if (jsonObject.has("father")) {
-                father = jsonObject.getString("father");
-            }
-        }
-        for (String person : illPersons) {
-            if (illPersons.size() == 2) {
-                if (person.matches(mother) && person.matches(father)) {
-                    System.out.println("Odds: 100");
+        if (nodesToCalculate.size() == 0) {
+            System.out.println("Nothing to calculate here");
+        } else {
+            for (String s : jsonString) {
+                JSONObject jsonObject = new JSONObject(s);
+                Matcher matchDisease = diseasePattern.matcher(s);
+                if (matchDisease.find()) {
+                    diseaseId = jsonObject.getString("name");
                 }
             }
-            else {
-                if (person.matches(mother) || person.matches(father)) {
-                    System.out.println("Odds: 50");
+
+            String motherId = "";
+            String fatherId = "";
+            Pattern toplevelPattern = Pattern.compile("top_level");
+
+            for (String node : nodesToCalculate) {
+                Matcher matchToplevel = toplevelPattern.matcher(node);
+                if (! matchToplevel.find()) {
+                    JSONObject jsonObject = new JSONObject(node);
+                    Matcher matchMother = motherPattern.matcher(node);
+                    Matcher matchFather = fatherPattern.matcher(node);
+                    if (matchMother.find()) {
+                        motherId = jsonObject.getString("mother");
+                        if (motherId.equals(diseaseId)) {
+                            alleleRecessiveMother = 1;
+                        }
+                    }
+                    if (matchFather.find()) {
+                        fatherId = jsonObject.getString("father");
+                        if (fatherId.equals(diseaseId)) {
+                            alleleRecessiveFather = 1;
+                        }
+                    }
                 }
+            }
+
+            String probOne = "";
+            String probTwo = "";
+
+            if (alleleRecessiveFather == 1 || alleleRecessiveMother == 1) {
+
+                probOne = "50%";
+                probTwo = "100%";
+                System.out.println("Probability 1: " + probOne + "\n" + "Probability 2:" + probTwo);
             }
         }
     }
