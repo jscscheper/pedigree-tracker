@@ -10,7 +10,7 @@
 <!-- Banner -->
 <div th:fragment="banner">
 </div>
-<li class="nav-item"><a class="nav-link" th:href="@{/pedigree}">Pedigree Tracker</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/home}">Pedigree Tracker</a></li>
 <!-- Navbar -->
 <div th:fragment="navbar">
     <nav class="navbar navbar-inverse">
@@ -24,7 +24,8 @@
                 <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
                 <li class="dropdown">
                     <a class="btn btn-secondary dropdown-toggle" role="button"
-                       id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Pedigree</a>
+                       id="dropdownMenuLink" data-toggle="dropdown"
+                       aria-haspopup="true" aria-expanded="false">Pedigree</a>
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <li><a th:href="@{/pedigree}"> Build Pedigree</a></li>
                         <li><a th:href="@{/pedigree/data-upload}"> Upload File</a></li>

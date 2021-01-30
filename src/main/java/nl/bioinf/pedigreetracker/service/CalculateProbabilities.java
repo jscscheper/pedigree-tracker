@@ -10,9 +10,15 @@ import java.util.regex.Pattern;
 public class CalculateProbabilities {
 
     public void start(String jsonData) {
+        JSONArray d = new JSONArray(jsonData);
+        for (int i = 0; i < d.length(); i++) {
+            System.out.println(d.get(i));
+        }
+
         ArrayList<String> jsonArray = jsonStringToArray(jsonData);
-        ArrayList<String> illPersons = findCalcNodes(jsonArray);
-        calculateOdds(illPersons, jsonArray);
+        findDisease(jsonArray);
+        //ArrayList<String> illPersons = findCalcNodes(jsonArray);
+        //calculateOdds(illPersons, jsonArray);
     }
 
     private ArrayList<String> jsonStringToArray(String jsonString) throws JSONException {
@@ -22,8 +28,14 @@ public class CalculateProbabilities {
         for (int i = 0; i < jsonArray.length(); i++) {
             stringArray.add(jsonArray.getJSONObject(i).toString());
         }
-
+        System.out.println(stringArray);
         return stringArray;
+    }
+
+    private String findDisease(ArrayList<String> json) {
+        String test = "age_diagnosis_age";
+        System.out.println("test : " + test.matches("(\\w)+_diagnosis_age"));
+        return "";
     }
 
     /* Only for recessive trait */

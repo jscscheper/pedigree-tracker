@@ -43,7 +43,7 @@ public class PedigreeServlet extends HttpServlet {
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+            throws IOException {
         WebContext ctx = new WebContext(
                 request,
                 response,
