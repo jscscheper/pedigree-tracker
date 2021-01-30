@@ -10,7 +10,7 @@ Either [clone][clone] or [download][download] the source files.
 
 **Step 2: A Framework**
 
-This app runs on Java (version 11) with some external dependencies depicted below. These can be installed by using the [Gradle][gradle] (version 6.7) framework. Gradle is a Java-based building tool that makes it easy to add functionality through plugins. By defining the following dependencies in Gradle, they will be installed automatically. Please follow the installing of Gradle [here][installing]. In many cases, Gradle comes pre-installed in many IDEs. Selecting it as your preffered framework may be sufficient.
+This app runs on Java (version 11) with some external dependencies depicted below. These can be installed by using the [Gradle][gradle] (version 6.7) framework. Gradle is a Java-based building tool that makes it easy to add functionality through plugins. By defining the following dependencies in Gradle, they will be installed automatically. Please follow the installing of Gradle [here][installing]. In many cases, Gradle comes pre-installed in many IDEs. Selecting it as your preferred framework may be sufficient.
 
 **Step 3: Installing Libraries/Dependencies**
 
@@ -18,11 +18,11 @@ The application requires the installation of the following libraries/dependencie
 
 - [Java Servlet API][servlet] (version 3.1.0)
 
-The Java Servlet API contains many interfaces and classes that are used by the servlet or web container. For example, the web configuration management is processed by this dependency. It is essential for creating a webapplication in Java.
+The Java Servlet API contains many interfaces and classes that are used by the servlet or web container. For example, the web configuration management is processed by this dependency. It is essential for creating a web application in Java.
 
 - [Thymeleaf][thymeleaf] (version 3.0.11)
 
-Thymeleaf is a server-sided template engine that is one of the components in charge of producing the user interface.
+Thymeleaf is a server-side template engine that is one of the components in charge of producing the user interface.
 
 - [MySQL connector][mysql] (8.0.21)
 
@@ -46,7 +46,7 @@ A library that is used for converting Java Objects into JSON representation, and
 
 - [JSON][json] (version 20171018)
 
-Just as GSON, JSON is used as a serializer and deserializer for JSON representations. JSON libraries are nonstandardized and some function better in areas that other do not.
+Just as GSON, JSON is used as a serializer and deserializer for JSON representations. JSON libraries are nonstandardized and some function better in areas that others do not.
 
 Gradle makes it quite easy to install new dependencies; this can be achieved by defining them in a `build.gradle` file. It can be done as follows.
 
@@ -68,15 +68,11 @@ dependencies {
 
 **Step 4: A Web Server**
 
-The running of this application is served by [Tomcat][tomcat]. Tomcat implements Java applications to run on local servers and needs to be installed outside of Gradle. After downloading and extracting to a suitable location, test if Tomcat is able to make a connection by making `bin/*.sh` an executable, running `startup.sh` and directing your browser to `http://localhost:8080/`. If all went well, you should see the management page. For integration in an IDE of your choice, please check instructions.
+The running of this application is served by [Tomcat][tomcat]. Tomcat implements Java applications to run on local servers and needs to be installed outside of Gradle. After downloading and extracting to a suitable location, test if Tomcat can make a connection by making `bin/*.sh` an executable, running `startup.sh` and directing your browser to `http://localhost:8080/`. If all went well, you should see the management page. For integration in an IDE of your choice, please check the instructions.
 
 **Step 5: Configure Web Settings**
 
 To ensure local storage of uploaded files, the adjustment of some parameters in the `web.xml` is necessary. This file can be found under `src/main/webapp/WEB-INF`. The parameter value for `upload_dir` and multipart-config location (both are not filled in) need to be pointed at the same directory.
-
-**Step 6: Run Configuration**
-
-As every IDE has a different method of running configuration, please check instructions. The base url must be pointed to `/home` (`http://localhost:8080/home`).
 
 ## License
 The included license covers the code in this repository. See `License`.
@@ -95,3 +91,4 @@ If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl]
 [gson]: https://mvnrepository.com/artifact/com.google.code.gson/gson/2.7
 [json]: https://mvnrepository.com/artifact/org.json/json
 [tomcat]: http://tomcat.apache.org/
+
