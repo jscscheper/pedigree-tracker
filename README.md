@@ -74,6 +74,10 @@ The running of this application is served by [Tomcat][tomcat]. Tomcat implements
 
 To ensure local storage of uploaded files, the adjustment of some parameters in the `web.xml` is necessary. This file can be found under `src/main/webapp/WEB-INF`. The parameter value for `upload_dir` and multipart-config location (both are not filled in) need to be pointed at the same directory.
 
+**Step 6: Run Configuration**
+
+As every IDE has a different method of running configuration, please check instructions. However, The base url must be pointed to `/home` (`http://localhost:8080/home`).
+
 ## License
 The included license covers the code in this repository. See `License`.
 
