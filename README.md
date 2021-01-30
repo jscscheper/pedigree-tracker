@@ -49,7 +49,7 @@ dependencies {
 **Step 4: A Webserver**
 
 
-**Step 5: Configure Settings**
+**Step 5: Configure Web Settings**
 
 ## Usage
 
