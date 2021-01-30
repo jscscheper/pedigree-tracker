@@ -16,17 +16,37 @@ This app runs on Java (version 11) with some external dependencies depicted belo
 
 The application requires the installation of the following libraries/dependencies:
 
-- Java Servlet API (version 3.1.0)
+- [Java Servlet API][servlet] (version 3.1.0)
 
-- Thymeleaf (version 3.0.11)
+The Java Servlet API contains many interfaces and classes that are used by the servlet or web container. For example, the web configuration management is processed by this dependency. It is essential for creating a webapplication in Java.
 
-- MySQL connector (8.0.21)
+- [Thymeleaf][thymeleaf] (version 3.0.11)
 
-- DButils (version 1.0.2)
+Thymeleaf is a server-sided template engine that is one of the components in charge of producing the user interface.
 
-- GSON (version 2.8.6)
+- [MySQL connector][mysql] (8.0.21)
 
-- JSON (version 20171018)
+This dependency is a driver for connecting to a MySQL database server.
+
+- [DButils][dbutils] (version 1.0.2)
+
+Establishes the connection between the database server and the application without the need to store passwords in the code. It reads credentials through a `.my.cnf` file that is located in your home directory. An example of such a file is stated below.
+
+```console
+[client]
+user=<db username>
+password=<db password>
+host=localhost
+database=<default database>
+```
+
+- [GSON][gson] (version 2.8.6)
+
+A library that is used for converting Java Objects into JSON representation, and vice-versa.
+
+- [JSON][json] (version 20171018)
+
+Just as GSON, JSON is used as a serializer and deserializer for JSON representations. JSON libraries are nonstandardized and some function better in areas that other do not.
 
 Gradle makes it quite easy to install new dependencies; this can be achieved by defining them in a `build.gradle` file. It can be done as follows.
 
@@ -39,19 +59,24 @@ dependencies {
   // MySQL
   implementation 'mysql:mysql-connector-java:8.0.21'
   // DButils (local)
-  compile files('<path-to-your-cnf-file>')
+  compile files('<path-to-your-cnf-file/DButils-1.0.2.jar>')
   // JSON
   implementation 'com.google.code.gson:gson:2.8.6'
   implementation 'org.json:json:20171018'
 }
 ```
 
-**Step 4: A Webserver**
+**Step 4: A Web Server**
 
+The running of this application is served by [Tomcat][tomcat]. Tomcat implements Java applications to run on local servers and needs to be installed outside of Gradle. After downloading and extracting to a suitable location, test if Tomcat is able to make a connection by making `bin/*.sh` an executable, running `startup.sh` and directing your browser to `http://localhost:8080/`. If all went well, you should see the management page. For integration in an IDE of your choice, please check instructions.
 
 **Step 5: Configure Web Settings**
 
-## Usage
+To ensure local storage of uploaded files, the adjustment of some parameters in the `web.xml` is necessary. This file can be found under `src/main/webapp/WEB-INF`. The parameter value for `upload_dir` and multipart-config location (both are not filled in) need to be pointed at the same directory.
+
+**Step 6: Run Configuration**
+
+As every IDE has a different method of running configuration, please check instructions. The base url must be pointed to `/home` (`http://localhost:8080/home`).
 
 ## License
 The included license covers the code in this repository. See `License`.
@@ -63,5 +88,10 @@ If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl]
 [download]: https://bitbucket.org/djscheper/thema10/src/master/
 [gradle]: https://gradle.org/
 [installing]: https://gradle.org/install/
-[intellij]: https://www.jetbrains.com/idea/
-[example]: https://bitbucket.org/djscheper/javawrapper/raw/68768c44a0bfce3b8c5030cc9b7f265144344a5c/build/libs/data/test_arff_withlog.arff
+[servlet]: https://mvnrepository.com/artifact/javax.servlet/javax.servlet-api
+[thymeleaf]: https://mvnrepository.com/artifact/org.thymeleaf/thymeleaf
+[mysql]: https://mvnrepository.com/artifact/mysql/mysql-connector-java/5.1.13
+[dbutils]: https://michielnoback.github.io/bincourses/course_contents/webbased1/DButils-1.0.2.jar
+[gson]: https://mvnrepository.com/artifact/com.google.code.gson/gson/2.7
+[json]: https://mvnrepository.com/artifact/org.json/json
+[tomcat]: http://tomcat.apache.org/
