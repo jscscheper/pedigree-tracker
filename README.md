@@ -76,7 +76,7 @@ To ensure local storage of uploaded files, the adjustment of some parameters in 
 
 **Step 6: Run Configuration**
 
-As every IDE has a different method of running configuration, please check instructions. However, The base url must be pointed to `/home` (`http://localhost:8080/home`).
+As every IDE has a different method of running configuration, please check instructions. However, the base url must be pointed to `/home` (`http://localhost:8080/home`).
 
 ## License
 The included license covers the code in this repository. See `License`.
