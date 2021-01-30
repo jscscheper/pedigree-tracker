@@ -8,7 +8,6 @@ package nl.bioinf.pedigreetracker.servlet;
 import nl.bioinf.pedigreetracker.config.WebConfig;
 
 import nl.bioinf.pedigreetracker.service.CalculateProbabilities;
-import nl.bioinf.pedigreetracker.service.calc;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
@@ -59,9 +58,8 @@ public class PedigreeServlet extends HttpServlet {
         String data = request.getParameter("data");
 
         // Calculate probabilities
-        //CalculateProbabilities calcProb = new CalculateProbabilities();
-        //calcProb.start(data);
-        calc calcp = new calc();
+        CalculateProbabilities prob = new CalculateProbabilities();
+        prob.start(data);
 
         // Get the updated information
         String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true}," +

@@ -52,12 +52,11 @@ public class RegisterServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                locale);
+                request.getLocale());
 
         // Define some variables.
 
@@ -72,12 +71,11 @@ public class RegisterServlet extends HttpServlet {
         String email = request.getParameter("email");
         String passwordConfirm = request.getParameter("passwordConfirm");
 
-        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                locale);
+                request.getLocale());
 
         HttpSession session = request.getSession();
         String nextPage;

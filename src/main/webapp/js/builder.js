@@ -1344,9 +1344,9 @@
 	ptree.build = function(options) {
         var opts = $.extend({ // defaults
         	targetDiv: 'pedigree_edit',
-        	dataset: [ {"name": "m21", "age":"1", "display_name": "father", "sex": "M", "top_level": true, "probability": "0%"},
+        	dataset: [ {"name": "m21", "display_name": "father", "sex": "M", "top_level": true, "probability": "0%"},
         		       {"name": "f21", "display_name": "mother", "sex": "F", "top_level": true, "probability": "0%"},
-        			   {"name": "ch1", "display_name": "me", "sex": "F", "mother": "f21", "father": "m21", "proband": true, "probability": "0%"}],
+        			   {"name": "ch1", "display_name": "me", "sex": "F", "mother": "f21", "father": "m21", "probability": "0%"}],
         	width: 600,
         	height: 400,
         	symbol_size: 35,

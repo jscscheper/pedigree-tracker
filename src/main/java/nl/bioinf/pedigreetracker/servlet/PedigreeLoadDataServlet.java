@@ -10,7 +10,6 @@ import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
 import nl.bioinf.pedigreetracker.database.DatabaseInterface;
 import nl.bioinf.pedigreetracker.models.Pedigree;
 import nl.bioinf.pedigreetracker.models.User;
-import nl.bioinf.pedigreetracker.service.PedigreeFetcher;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

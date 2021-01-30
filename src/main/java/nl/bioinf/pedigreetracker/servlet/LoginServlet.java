@@ -98,12 +98,11 @@ public class LoginServlet extends HttpServlet {
             message = session.getAttribute("message").toString();
         }
 
-        Locale locale = request.getLocale();
         WebContext ctx = new WebContext(
                 request,
                 response,
                 request.getServletContext(),
-                locale);
+                request.getLocale());
 
         ctx.setVariable("message", message);
         ctx.setVariable("message_type", "info");

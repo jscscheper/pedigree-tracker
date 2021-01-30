@@ -1,6 +1,7 @@
 package nl.bioinf.pedigreetracker.service;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
@@ -9,25 +10,22 @@ import java.util.regex.Pattern;
 public class CalculateProbabilities {
 
     public void start(String jsonData) {
-        CalculateProbabilities pedigreeGenerator = new CalculateProbabilities();
-        ArrayList<String> toFindDisease =  pedigreeGenerator.createPedigree(jsonData);
-        ArrayList<String> illPersons = findCalcNodes(toFindDisease);
-        pedigreeGenerator.calculateOdds(illPersons, toFindDisease);
+        ArrayList<String> jsonArray = jsonStringToArray(jsonData);
+        ArrayList<String> illPersons = findCalcNodes(jsonArray);
+        calculateOdds(illPersons, jsonArray);
     }
 
-    public ArrayList<String> createPedigree(String jsonString) {
-        ArrayList<String> array = new ArrayList<>();
+    private ArrayList<String> jsonStringToArray(String jsonString) throws JSONException {
+        ArrayList<String> stringArray = new ArrayList<>();
         JSONArray jsonArray = new JSONArray(jsonString);
 
-        for(int i=0; i<jsonArray.length(); i++) {
-            JSONObject jsonObject = jsonArray.getJSONObject(i);
-            String jsonObjectAsString = jsonObject.toString();
-            array.add(jsonObjectAsString);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            stringArray.add(jsonArray.getJSONObject(i).toString());
         }
 
-        return array;
-
+        return stringArray;
     }
+
     /* Only for recessive trait */
     public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
 
@@ -44,13 +42,10 @@ public class CalculateProbabilities {
 
             if (matchDisease.find() && matchToplevel.find()) {
                 jsonObject.put("probability", "100%");
-                System.out.println(jsonObject);
             } else {
                 needCalculation.add(jsonObject.toString());
             }
         }
-
-        System.out.println(needCalculation);
         return needCalculation;
     }
 
