@@ -1,5 +1,9 @@
 # Pedigree Tracker Web Application
-[intro]
+
+This tool is developed by Dennis Scheper and Martijn van der Werff.
+
+---
+This tool can be used to build pedigrees. Some nodes depict, depending on which disease a user chose from a predefined list, a probability reflecting on the chance that an individual might contract a given disease. Probability calculations are based on the detection of a diseased individual and will be calculated for the entire offspring, if not infected already. The pedigree tool is an adjusted version of pedigreejs, an interactive graphical pedigree builder written in JavaScript.
 
 ## Deploying
 To deploy the app, please follow the steps stated below.
@@ -18,7 +22,7 @@ The application requires the installation of the following libraries/dependencie
 
 - [Java Servlet API][servlet] (version 3.1.0)
 
-The Java Servlet API contains many interfaces and classes that are used by the servlet or web container. For example, the web configuration management is processed by this dependency. It is essential for creating a web application in Java.
+The Java Servlet API contains many interfaces and classes that are used by servlets or web container. For example, the web configuration management is processed by this dependency. It is essential for creating a web application in Java.
 
 - [Thymeleaf][thymeleaf] (version 3.0.11)
 
@@ -68,15 +72,19 @@ dependencies {
 
 **Step 4: A Web Server**
 
-The running of this application is served by [Tomcat][tomcat]. Tomcat implements Java applications to run on local servers and needs to be installed outside of Gradle. After downloading and extracting to a suitable location, test if Tomcat can make a connection by making `bin/*.sh` an executable, running `startup.sh` and directing your browser to `http://localhost:8080/`. If all went well, you should see the management page. For integration in an IDE of your choice, please check the instructions.
+The running of this application is served by [Tomcat][tomcat] (version 9.0.41). Tomcat implements Java applications to run on local servers and needs to be installed outside of Gradle. After downloading and extracting to a suitable location, test if Tomcat can make a connection by making `bin/*.sh` an executable, running `startup.sh` and directing your browser to `http://localhost:8080/`. If all went well, you should see the management page. For integration in an IDE of your choice, please check instructions.
 
 **Step 5: Configure Web Settings**
 
-To ensure local storage of uploaded files, the adjustment of some parameters in the `web.xml` is necessary. This file can be found under `src/main/webapp/WEB-INF`. The parameter value for `upload_dir` and multipart-config location (both are not filled in) need to be pointed at the same directory.
+To ensure local storage of uploaded files, the adjustment of some parameters in the `web.xml` is necessary. This file can be found under `./src/main/webapp/WEB-INF`. The parameter value for `upload_dir` and multipart-config location (both are not filled in) need to be pointed to the same directory, or the latter to a temporary directory.
 
 **Step 6: Run Configuration**
 
-As every IDE has a different method of running configuration, please check instructions. However, the base url must be pointed to `/home` (`http://localhost:8080/home`).
+As every IDE has a different method of running configuration, please check instructions. However, the base url must be pointed to `/home` (`http://localhost:8080/home` (depending on your port number))
+
+## Usage
+
+If every step was followed successfully, you still need to register for an account to get access to the building environment, which is located at `http://localhost:8080/pedigree`.             
 
 ## License
 The included license covers the code in this repository. See `License`.
@@ -95,4 +103,3 @@ If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl]
 [gson]: https://mvnrepository.com/artifact/com.google.code.gson/gson/2.7
 [json]: https://mvnrepository.com/artifact/org.json/json
 [tomcat]: http://tomcat.apache.org/
-
