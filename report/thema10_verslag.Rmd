@@ -1,0 +1,62 @@
+---
+title: "Report Pedigree Tracker"
+author: "Dennis Scheper and Martijn van der Werff - 373689 & 345772"
+date: "`r Sys.Date()`"
+output: 
+  pdf_document:
+  sansfont: Arial
+---
+\fontfamily{arial}
+\fontsize{12}{15}
+\selectfont
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Abstract
+A pedigree chart depicts the appearance and frequency of phenotypes regarding a particular gene spanning over multiple generations. Numerous online tools exist to draw accurate and complex pedigrees and have single-handedly ruled out conventional methods, such as drawing clinical pedigrees by hand, which are prone to human error and made pedigree-building a time-consuming process. [...] However, virtually none support functionality giving insight into the probability of an individual contracting a given disease. [...] We developed a web application based on the lightweight framework pedigreejs, an interactive graphical pedigree editor written in JavaScript, which offers customizable configurations and is easy to integrate into web applications. \cite{pedigreejs} The application offers a building mechanism based on standard pedigree nomenclature and calculates probabilities for offspring contracting disease when it detects an infected person. A user can pick several diseases from a range that are noted autosomal dominant or recessive, which impacts how probabilities are calculated. Users can save their results in the form of multiple image extensions, a JSON representation in text format, or store pedigrees directly to a database and retrieve and modify them through a simple login. We anticipate our integration of probability calculation can be extended further to cover other forms of genetic inheritance such sex and mitochondrial linkage. [...]
+
+# Abbreviations
+|Full Name                                    |Abbreviation|
+|---------------------------------------------|------------|
+|JavaScript Object Notation                   |JSON        |
+|Model-View-Controller                        |MVC         |
+|Application Programming Interface            |API         |
+
+\newpage
+# Materials and Methods
+The application is primarily written in Java (version 11.0) and used external dependencies to handle specific operations. Tomcat (version 9.0.41) was used as a server, which receives requests and forwards these to specific points of the web application. \cite{tomcat} These specific entry points are handled by servlets, which are Java classes that process HTTP requests from the server and initiates a response. The Java Servlet API (Application Programming Interface) (version 9.0.41) package provides classes and interfaces for writing such servlets, and provides methods, such as doGet and doPost, for handling HTTP services.\cite{servlets} Thymeleaf (version 3.0.11) is a template engine and renders the frontend dynamically so it can process responses from the servlet-side of the application. \cite{thymeleaf} Database-interactions are facilitated with the MySQL connector (version 8.0.21) package, which is the driver connecting a local MySQL server with the application. \cite{mysql} It primarily use is to insert, retrieve, update and delete pedigrees and the management of user accounts. Hosting a MySQL server requires user login data; hard-coding is not a secure way of handling such sensitive data. Therefore, DButils (version 1.0.1) was used and is a Java-based package that reads credentials from a `.my.cnf` file. \{dbutils} The application communicates primarily via JSON (JavaScript Object Notation) format between the client and server. We used two packages - GSON (version 2.8.6) and JSON (version 20171018) - to serialize and deserialize JSON formats to process data. \cite{gson} \cite{json} JSON-processing libraries are nonstandardized and have better functionality in specific areas. 
+
+We now observe figure 1 where the relationship of all elements in the web application is depicted. Here, we see four distinct components or layers (model, view, controller and the data layer), also called a Model-View-Controller (MVC) application. In terms of the Pedigree Tracker application, we have the Java serlvet API as the controller, which receives input and requests and determines how to process these. The view is what the user is observing, which is served by Thymeleaf. The model represents all database-interactions between the data layer, which is the MySQL server, and the calculations of probabilities regarding pedigree data.
+
+```{r, echo = FALSE, out.width = '50%', out.height = '100%', fig.align = 'center', fig.cap='Model-View-Controller (MVC) layers of the application'}
+knitr::include_graphics('MVC.png')
+```
+
+Drawing and editing of pedigrees are facilitated by pedigreejs (version 1.0.1), an interactive graphical pedigree editor written in JavaScript, and is easily incorporable into web applications. \cite{pedigreejs} It offers three different ways to store pedigree data: 1) in an array, 2) through local storage, and 3) through sessions storage, which makes the transfer of data between the client and server a straightforward operation. However, some adjustments were necessary to transfer data whenever an action is performed by a user within the pedigree environment. Probabilities are calculated at the server-side and need to be up-to-date before new adjustments are made by the user.
+
+[probabilities]
+
+\newpage
+# References
+\begin{thebibliography}{9}
+\bibitem{pedigreejs}
+Carver, T; Cunningham, A.P.; Babb de Villiers, C; et all.: \textit{Pedigreejs: a web-based graphical pedigree editor}, Bioinformatics, Volume 34, Issue 6, 15 March 2018, Pages 1069–1071, \url{https://doi.org/10.1093/bioinformatics/btx705}, 31 October 2017.
+\bibitem{tomcat}
+Apache Software Foundation: \textit{Apache Tomcat}, \url{http://tomcat.apache.org/}, version 9.0.41; December 8, 2020.
+\bibitem{servlets}
+Eclipse Foundation: \textit{Jakarta Servlet - Java Servlet API}, \url{https://www.javatpoint.com/servlet-api}, version 3.1.0; September 7, 2020.
+\bibitem{thymeleaf}
+Fernández, D.: \textit{Thymeleaf}, \url{https://www.thymeleaf.org/}, version 3.0.11; October 29, 2018.
+\bibitem{mysql}
+Oracle Corporation: \textit{MySQL connector}, \url{https://www.mysql.com/}, version 8.0.21; January 18, 2021.
+\bibitem{dbutils}
+Noback, M.: \textit{DButils}, \url{https://bitbucket.org/michiel_noback/dbutils/src/master/}, version 1.0.1; November 14, 2017. 
+\bibitem{gson}
+Google: \textit{Gson}, \url{https://github.com/google/gson}, version 2.8.6; October 4, 2019.
+\bibitem{json}
+Crockford, D: \textit{JSON}, \url{https://www.oracle.com/technical-resources/articles/java/json.html}, version 20171018; October 18, 2017.
+\bibitem{repo}
+van der Werff, M; Scheper, D: \textit{Pedigree Tracker}, \url{https://bitbucket.org/djscheper/thema10/src/master/}, version 1.0.1; January 31, 2021.
+\end{thebibliography}
