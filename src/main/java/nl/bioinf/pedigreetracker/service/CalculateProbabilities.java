@@ -2,20 +2,20 @@ package nl.bioinf.pedigreetracker.service;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import java.util.ArrayList;
-import java.util.Iterator;
+import java.io.IOException;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class CalculateProbabilities {
 
     public void start(String jsonData) {
         CalculateProbabilities pedigreeGenerator = new CalculateProbabilities();
-        pedigreeGenerator.createPedigree(jsonData);
         ArrayList<String> formatForDiseaseFinder =  pedigreeGenerator.createPedigree(jsonData);
-        ArrayList<JSONObject> diseaseNodes = pedigreeGenerator.findCalcNodes(formatForDiseaseFinder);
-        System.out.println(diseaseNodes);
-        pedigreeGenerator.checkIfDiseaseRecessive(diseaseNodes);
+        ArrayList<String> diseaseNodes = pedigreeGenerator.findCalcNodes(formatForDiseaseFinder);
+        List<Map<String, String>> diseasesChecked = checkDiseaseType(diseaseNodes);
+        probChilds(diseasesChecked, formatForDiseaseFinder);
     }
 
     public ArrayList<String> createPedigree(String jsonString) {
@@ -31,21 +31,20 @@ public class CalculateProbabilities {
 
     }
     /* Only for recessive trait */
-    public ArrayList<JSONObject> findCalcNodes(ArrayList<String> jsonStrings) {
+    public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
 
         Pattern diseasePattern = Pattern.compile("diagnosis_age");
-        ArrayList<JSONObject> nodesWithDisease = new ArrayList<>();
+        ArrayList<String> nodesWithDisease = new ArrayList<>();
         for (String s : jsonStrings) {
             Matcher matchDisease = diseasePattern.matcher(s);
-            JSONObject jsonObject = new JSONObject(s);
             if (matchDisease.find()) {
-                nodesWithDisease.add(jsonObject);
+                nodesWithDisease.add(s);
             }
         }
         return nodesWithDisease;
     }
 
-    public ArrayList<JSONObject> checkIfDiseaseRecessive(ArrayList<JSONObject> diseaseNodes) {
+    public List<Map<String, String>> checkDiseaseType(ArrayList<String> diseaseNodes) {
 
         String[] acceptedDiseasesListRec = {
                 "Cystic fibrosis", "Sickle-cell disease", "Tay-Sachs disease", "Oculocutaneous Albinism",
@@ -53,86 +52,104 @@ public class CalculateProbabilities {
                 "Glycogen storage disease", "Gaucher disease", "Canavan disease",
                 "Neutropenia", "Ellis-van Creveld syndrome", "Niemann-Pick disease", "Robert's syndrome"};
 
-        ArrayList<JSONObject> existingDiseaseNodes = new ArrayList<>();
-        for (JSONObject object : diseaseNodes) {
-                Iterator<String> keys = object.keys();
-                while(keys.hasNext()) {
-                    String key = keys.next().toLowerCase();
-                    for (String s : acceptedDiseasesListRec) {
-                        if (key.contains(s.toLowerCase())) {
-                            existingDiseaseNodes.add(object);
-                        }
-                    }
-                }
-        }
-        System.out.println(existingDiseaseNodes);
-        return existingDiseaseNodes;
-
-    }
-
-    public ArrayList<JSONObject> checkIfDiseaseDominant(ArrayList<JSONObject> diseaseNodes) {
-
-        ArrayList<JSONObject> acceptedDiseaseNodes = new ArrayList<>();
-        return acceptedDiseaseNodes;
-    }
-
-    /* For recessive only */
-    /*
-    public void calculateOdds(ArrayList<String> nodesToCalculate, ArrayList<String> jsonString) {
-
-        Pattern diseasePattern = Pattern.compile("diagnosis_age");
-        Pattern motherPattern = Pattern.compile("mother");
-        Pattern fatherPattern = Pattern.compile("father");
-
-        String diseaseId = "";
-        int alleleRecessiveFather = 0;
-        int alleleRecessiveMother = 0;
-
-        if (nodesToCalculate.size() == 0) {
-            System.out.println("Nothing to calculate here");
-        } else {
-            for (String s : jsonString) {
-                JSONObject jsonObject = new JSONObject(s);
-                Matcher matchDisease = diseasePattern.matcher(s);
-                if (matchDisease.find()) {
-                    diseaseId = jsonObject.getString("name");
-                }
-            }
-
-            String motherId = "";
-            String fatherId = "";
-            Pattern toplevelPattern = Pattern.compile("top_level");
-
-            for (String node : nodesToCalculate) {
-                Matcher matchToplevel = toplevelPattern.matcher(node);
-                if (! matchToplevel.find()) {
-                    JSONObject jsonObject = new JSONObject(node);
-                    Matcher matchMother = motherPattern.matcher(node);
-                    Matcher matchFather = fatherPattern.matcher(node);
-                    if (matchMother.find()) {
-                        motherId = jsonObject.getString("mother");
-                        if (motherId.equals(diseaseId)) {
-                            alleleRecessiveMother = 1;
-                        }
-                    }
-                    if (matchFather.find()) {
-                        fatherId = jsonObject.getString("father");
-                        if (fatherId.equals(diseaseId)) {
-                            alleleRecessiveFather = 1;
-                        }
-                    }
-                }
-            }
-
-            String probOne = "";
-            String probTwo = "";
-
-            if (alleleRecessiveFather == 1 || alleleRecessiveMother == 1) {
-                probOne = "50%";
-                probTwo = "100%";
-                System.out.println("Probability 1: " + probOne + "\n" + "Probability 2:" + probTwo);
+        String[] acceptedDiseasesListDominant = {"Huntington's disease", "Neurofibromatosis type 1",
+                "Neurofibromatosis type 2", "Marfan syndrome", "Hereditary nonpolyposis colorectal cancer",
+                "Hereditary multiple exostoses", "Exostoses", "Tuberous sclerosis", "Von Willebrand disease",
+                "Acute intermittent porphyria"};
+        List<Map<String, String>> listOfMaps =
+                new ArrayList<>();
+        for (String jsonString : diseaseNodes) {
+            try {
+                ObjectMapper mapper = new ObjectMapper();
+                // convert JSON string to Map
+                Map<String, String> map = mapper.readValue(jsonString, Map.class);
+                listOfMaps.add(map);
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
+        Iterator<Map<String, String>> iterator =
+                listOfMaps.iterator();
+        while (iterator.hasNext()) {
+            int dominantDisease = 0;
+            int recessiveDisease = 0;
+            Map<String, String> node = iterator.next();
+            for (String key : node.keySet()) {
+                key = key.replaceAll("_", " ");
+                for (String s : acceptedDiseasesListDominant) {
+                    if (key.contains(s)) {
+                        dominantDisease++;
+                    }
+                }
+                for (String s : acceptedDiseasesListRec) {
+                    if (key.contains(s)) {
+                        recessiveDisease++;
+                    }
+                }
+            }
+            node.put("Dominant", String.valueOf(dominantDisease));
+            node.put("Recessive", String.valueOf(recessiveDisease));
+        }
+        System.out.println(listOfMaps);
+
+        for (Map<String, String> map : listOfMaps) {
+            int amountDominantDiseases = 0;
+            int amountRecessiveDiseases = 0;
+            double probDom = 0;
+            double probRec = 0;
+            double totalProb = 0;
+            amountDominantDiseases = Integer.parseInt(map.get("Dominant"));
+            amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
+            for (int i = 0; i < amountDominantDiseases; i++) {
+                probDom += 1;
+                }
+            for (int i = 0; i < amountRecessiveDiseases; i++) {
+                probRec += 0.5;
+            }
+            totalProb += (probDom * probRec);
+            map.put("probability", String.valueOf(totalProb));
+            map.remove("Dominant");
+            map.remove("Recessive");
+        }
+        System.out.println(listOfMaps);
+        return listOfMaps;
     }
-    */
+
+    public void  probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
+        List<Map<String, String>> nodesToMap =
+                new ArrayList<>();
+        for (String jsonString : nodes) {
+            try {
+                ObjectMapper mapper = new ObjectMapper();
+                // convert JSON string to Map
+                Map<String, String> map = mapper.readValue(jsonString, Map.class);
+                nodesToMap.add(map);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        Iterator<Map<String, String>> iteratorParents = probParents.iterator();
+        HashMap<String, String> parentNamesProbs = new HashMap<>();
+        while (iteratorParents.hasNext()) {
+            Map<String, String> parent = iteratorParents.next();
+            parentNamesProbs.put(parent.get("name"), parent.get("probability"));
+        }
+        System.out.println(parentNamesProbs);
+
+        Iterator<Map<String, String>> iteratorNodes =
+                nodesToMap.iterator();
+        double probs = 0;
+        for (String key : parentNamesProbs.keySet()) {
+            probs += Double.parseDouble(parentNamesProbs.get(key));
+        }
+        System.out.println(probs);
+        while (iteratorNodes.hasNext()) {
+            Map<String, String> node = iteratorNodes.next();
+            if (parentNamesProbs.containsKey(node.get("father")) || parentNamesProbs.containsKey(node.get("mother"))) {
+                node.put("probability", String.valueOf(probs));
+            }
+        }
+        System.out.println(nodesToMap);
+    }
 }
