@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2021 Martijn van der Werff and Dennis Scheper.
+ * Licensed under GPLv3. See LICENSE.
+ */
+
+
 package nl.bioinf.pedigreetracker.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -51,11 +57,11 @@ public class CalculateProbabilities {
 
         String[] acceptedDiseasesListRec = {
                 "Cystic fibrosis", "Sickle-cell disease", "Tay-Sachs disease", "Oculocutaneous Albinism",
-                "Alkaptonuria", "Bartter", "Galactosaemia", "Wilson's disease", "Phenylketonuria",
-                "Glycogen storage disease", "Gaucher disease", "Canavan disease",
-                "Neutropenia", "Ellis-van Creveld syndrome", "Niemann-Pick disease", "Robert's syndrome"};
+                "Alkaptonuria", "Bartter", "Galactosaemia", "Phenylketonuria", "Glycogen storage disease",
+                "Gaucher disease", "Canavan disease", "Neutropenia", "Ellis-van Creveld syndrome",
+                "Niemann-Pick disease"};
 
-        String[] acceptedDiseasesListDominant = {"Huntington's disease", "Neurofibromatosis type 1",
+        String[] acceptedDiseasesListDominant = {"Huntington disease", "Neurofibromatosis type 1",
                 "Neurofibromatosis type 2", "Marfan syndrome", "Hereditary nonpolyposis colorectal cancer",
                 "Hereditary multiple exostoses", "Exostoses", "Tuberous sclerosis", "Von Willebrand disease",
                 "Acute intermittent porphyria"};
@@ -169,15 +175,12 @@ public class CalculateProbabilities {
 
                 json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(map);
 
-                System.out.println(json);   // pretty-print
-
             } catch (JsonProcessingException e) {
                 e.printStackTrace();
             }
         }
         String jsonPedigreeInputString = "";
         jsonPedigreeInputString = jsonPedigreeInput.toString();
-        System.out.println(jsonPedigreeInputString);
 
         return jsonPedigreeInputString;
     }

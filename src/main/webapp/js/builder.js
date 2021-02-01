@@ -1317,29 +1317,6 @@
 (function(ptree, $, undefined) {
 	ptree.roots = {};
 
-	ptree.save = function(data) {
-		$.ajax({
-			method: "POST",
-			url: "/pedigree",
-			data: {"data": JSON.stringify(data)},
-			success: function(result) {
-				console.log(result);
-				sessionStorage.setItem('tmpDataset', JSON.stringify(result));
-			}
-		});
-	}
-
-	//ptree.get = function() {
-	//	var pedigree_data = $('#newData');
-	//	$.ajax({
-	//		method: "POST",
-	//		url: "/pedigree",
-	//		data: pedigree_data,
-	//		success: function(data) {
-	//			sessionStorage.setItem('tmpDataset', JSON.stringify(data));
-	//		}
-	//	});
-	//};
 
 	ptree.build = function(options) {
 		var opts = $.extend({ // defaults
@@ -1353,7 +1330,7 @@
 			zoomIn: 1.0,
 			zoomOut: 1.0,
 			diseases: [	{'type': 'Cystic fibrosis', 'colour': '#F68F35'} ],
-			labels: ['stillbirth', 'age', 'yob', 'alleles'],
+			labels: ['stillbirth', 'age', 'yob', 'alleles', 'probability'],
 			keep_proband_on_reset: false,
 			font_size: '.75em',
 			font_family: 'Helvetica',
@@ -1362,15 +1339,6 @@
 			node_background: '#fdfdfd',
 			validate: true,
 			DEBUG: false}, options );
-
-		ptree.save(opts.dataset);
-		//ptree.get();
-
-		var newDataset = sessionStorage.getItem('tmpDataset');
-		if(newDataset !== undefined && newDataset !== null) {
-			opts.dataset = JSON.parse(newDataset);
-		}
-
 
 		if ( $( "#fullscreen" ).length === 0 ) {
 			// add undo, redo, fullscreen buttons and event listeners once
@@ -2155,6 +2123,16 @@
 
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
+
+		$.ajax({
+			method: "POST",
+			url: "/pedigree",
+			data: {"data": JSON.stringify(opts.dataset)},
+			success: function(result) {
+				opts.dataset = JSON.parse(result);
+			}
+		});
+
 		pedcache.add(opts);
 
 		try {
