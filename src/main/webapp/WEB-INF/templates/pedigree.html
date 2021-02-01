@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
     <title>Pedigree Builder</title>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css" integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
     <link href="https://code.jquery.com/ui/1.12.1/themes/cupertino/jquery-ui.css" rel="stylesheet" type="text/css" media="all" />
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"
           rel="stylesheet" type="text/css" media="all" />
@@ -19,19 +19,22 @@
 <div th:insert="template :: navbar"></div>
 
 <div class="text-center">
-    <h2 th:text="#{pedigree.title}">Pedigree Builder</h2>
+    <br>
+    <br>
+    <br>
+    <h2 th:text="#{pedigree.title}"></h2>
     <div id="title"></div>
-    <label class="btn btn-default btn-file" th:text="#{pedigree.button.print}">
-        <input id="print" type="button" style="display: none;"/>_print_
+    <label class="btn btn-primary">
+        <input id="print" type="button" style="display: none;"/>Print
     </label>
-    <label class="btn btn-default btn-file" th:text="#{pedigree.button.txt}">
-        <input id="save" type="button" style="display: none;"/>_txt_
+    <label class="btn btn-primary">
+        <input id="save" type="button" style="display: none;"/>TXT
     </label>
-    <label class="btn btn-default btn-file" th:text="SVG">
-        <input id="svg_download" type="button" style="display: none;"/>_svg_
+    <label class="btn btn-primary">
+        <input id="svg_download" type="button" style="display: none;"/>SVG
     </label>
-    <label class="btn btn-default btn-file" th:text="PNG">
-        <input id="png_download" type="button" style="display: none;"/>_png_
+    <label class="btn btn-primary">
+        <input id="png_download" type="button" style="display: none;"/>PNG
     </label>
     <div id="popupAdd" th:if="${param.id == null}">
         <form id="addPedigree" method="post" th:action="@{/pedigree/add}">
@@ -40,13 +43,13 @@
             <label for="inputAddNotes" th:text="#{form.notes}"> _notes_</label>
             <input id="inputAddNotes" type="text" th:placeholder="#{notes.placeholder}" name="notes"/>
             <input type="submit" id="add-pedigree-button"
-               class="btn btn-default" th:text="#{form.button.save}" aria-disabled="false">
+               class="btn btn-primary" th:text="#{form.button.save}" aria-disabled="false">
         </form>
-        <button id="closeMenuButton" onclick="div_hide('popupAdd')" class="btn btn-default"
+        <button id="closeMenuButton" onclick="div_hide('popupAdd')" class="btn btn-primary"
                 th:text="#{form.button.close}"></button>
     </div>
     <button id="popupAddButton" th:if="${param.id == null}" onclick="div_show('popupAdd')"
-            class="btn btn-default" th:text="#{form.button.save}">_pedigree_</button>
+            class="btn btn-primary" th:text="#{form.button.save}">_pedigree_</button>
     <div id="popupUpdate" th:if="${param.id != null}">
         <form id="updatePedigree" method="post" th:action="@{/pedigree/update}">
             <label for="inputUpdateTitle" th:text="#{form.title}"> _title_</label>
@@ -55,14 +58,14 @@
             <input id="inputUpdateNotes" type="text" th:placeholder="#{notes.placeholder}" name="notes"/>
             <input id="idPed" type="hidden" name="id" th:value="${param.id}"/>
             <input type="submit" id="update-pedigree-button"
-               class="btn btn-default" th:text="#{form.button.update}" aria-disabled="false">
+               class="btn btn-primary" th:text="#{form.button.update}" aria-disabled="false">
             </form>
-        <button id="closeMenuButton" onclick="div_hide('popupUpdate')" class="btn btn-default"
+        <button id="closeMenuButton" onclick="div_hide('popupUpdate')" class="btn btn-primary"
                 th:text="#{form.button.close}"></button>
     </div>
     <button id="popupUpdateButton" th:if="${param.id != null}" onclick="div_show('popupUpdate')"
-            class="btn btn-default" th:text="#{form.button.update}"></button>
-    <label class="btn btn-default btn-file">
+            class="btn btn-primary " th:text="#{form.button.update}"></button>
+    <label class="btn btn-primary">
         <input id="fh_edit_settings" type="button" style="display: none;"/><i class="fa fa-cog" aria-hidden="true"></i>
     </label>
     <div id="pedigree_data"></div>
@@ -72,6 +75,8 @@
     <div id="reset_dialog" title="Confirmation Disease Reset"></div>
 </div>
 
+<br>
+<br>
 <div th:insert="template :: footer"></div>
 </body>
 <script type="text/javascript">

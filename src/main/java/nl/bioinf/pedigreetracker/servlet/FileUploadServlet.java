@@ -6,24 +6,17 @@
 package nl.bioinf.pedigreetracker.servlet;
 
 import nl.bioinf.pedigreetracker.config.WebConfig;
-import nl.bioinf.pedigreetracker.database.DatabaseException;
-import nl.bioinf.pedigreetracker.database.DatabaseInitializer;
-import nl.bioinf.pedigreetracker.database.DatabaseInterface;
 import nl.bioinf.pedigreetracker.models.User;
 import nl.bioinf.pedigreetracker.service.FileHandler;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.WebContext;
 
 import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
-import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
-import java.util.Locale;
 
 @WebServlet(name = "FileUploadServlet", urlPatterns = "/pedigree/data-upload")
 public class FileUploadServlet extends HttpServlet {
@@ -72,11 +65,10 @@ public class FileUploadServlet extends HttpServlet {
             throw new IllegalStateException("Upload dir does not exist: " + this.uploadDir);
         }
 
-        String fileName;
         for (Part part : request.getParts()) {
             if (part.getName().equals("fileData")) {
                 String extension = "";
-                fileName = part.getSubmittedFileName();
+                String fileName = part.getSubmittedFileName();
                 int i = fileName.lastIndexOf('.');
                 if (i > 0) {
                     extension = fileName.substring(i + 1);
@@ -88,11 +80,10 @@ public class FileUploadServlet extends HttpServlet {
                     handler.SaveToDB(title, notes, wholeLocation, user.getUserID());
                     message = "Upload successful! Go to your profile to load it into the pedigree build environment.";
                 } else {
-                    message = "Unable to upload your file. Did you use some other extension as .txt?";
+                    message = "Unable to upload your file. Please only use text files.";
                 }
             }
         }
-
         WebContext ctx = new WebContext(
                 request,
                 response,

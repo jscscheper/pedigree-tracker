@@ -3,28 +3,43 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css" integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{css/file.css}">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-    <title th:text=""></title>
+    <title>Upload your file</title>
 </head>
-<body class="text-center">
-
+<body>
 <div th:insert="template :: navbar"></div>
 
-<form class="upload-data" method="post" enctype="multipart/form-data" th:action="@{/pedigree/data-upload}">
-    <label><input type="text" id="title_pedigree" name="title" th:text="#{file.title}"/>_title_</label>
-    <br/>
-    <label><input type="text" id="notes_pedigree" name="notes" th:text="#{file.notes}"/>_notes_</label>
-    <br/>
-    <label><input type="file" id="file-input" accept=".txt" name="fileData" /> </label>
-    <br/>
-    <button type="submit" id="file-submit" th:text="#{file.upload}">_upload_</button>
-</form>
-
-<p th:text="${message}" style="color:green;"></p>
+<div class="container text-center">
+    <br>
+    <br>
+    <br>
+    <h1 th:text="#{file.head}"></h1>
+    <hr>
+    <form id="upload-form" class="upload-data" method="post" enctype="multipart/form-data" th:action="@{/pedigree/data-upload}">
+        <div class="form-group">
+            <b><p id="fileTitle" th:text="#{file.title}"></p></b>
+            <label><input type="text" id="title_pedigree" name="title" th:placeholder="#{title.placeholder}"/></label>
+        </div>
+        <div class="form-group">
+            <b><p id="fileNotes" th:text="#{file.notes}"></p></b>
+            <label><input type="textarea" id="notes_pedigree" th:placeholder="#{notes.placeholder}" name="notes"/></label>
+        </div>
+        <hr>
+        <div class="form-group mt-3">
+            <label><input type="file" id="file-input" accept=".txt" name="fileData"/></label>
+        </div>
+        <hr>
+        <button id="file-submit" type="submit" class="btn btn-primary" th:text="#{file.upload}">_submit_</button>
+    </form>
+</div>
+<div class="container text-center">
+    </br>
+    <p th:text="${message}" style="color:darkred;"></p>
+</div>
 
 <div th:insert="template :: footer"></div>
-
 </body>
 </html>

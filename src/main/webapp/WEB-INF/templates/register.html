@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
     <title>Register</title>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css" integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
     <link th:href="@{css/login.css}" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
@@ -17,10 +17,13 @@
     <label for="inputUsername" class="sr-only" th:text="#{register.username}">_username_</label>
     <input id="inputUsername" type="text" class="form-control" th:placeholder="#{username.placeholder}"
            name="username" required autofocus>
+    <br/>
     <label for="inputEmail" class="sr-only" th:text="#{register.email}">_email_</label>
     <input id="inputEmail" type="email" class="form-control" th:placeholder="#{email.placeholder}"name="email" required>
+    <br/>
     <label for="inputPassword" class="sr-only" th:text="#{register.password}">_password_</label>
     <input id="inputPassword" type="password" class="form-control" th:placeholder="#{password.placeholder}" name="password" required>
+    <br/>
     <label for="inputPasswordConfirmation" class="sr-only" th:text="#{register.confirm}">_confirm_</label>
     <input id="inputPasswordConfirmation" type="password" class="form-control"
            th:placeholder="#{confirm.placeholder}" name="passwordConfirm" required>
