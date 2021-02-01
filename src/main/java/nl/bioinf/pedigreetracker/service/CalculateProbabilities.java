@@ -1,9 +1,3 @@
-/*
- * Copyright (c) 2021 Martijn van der Werff and Dennis Scheper.
- * Licensed under GPLv3. See LICENSE.
- */
-
-
 package nl.bioinf.pedigreetracker.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -22,9 +16,9 @@ public class CalculateProbabilities {
         ArrayList<String> formatForDiseaseFinder =  pedigreeGenerator.createPedigree(jsonData);
         ArrayList<String> diseaseNodes = pedigreeGenerator.findCalcNodes(formatForDiseaseFinder);
         List<Map<String, String>> diseasesChecked = checkDiseaseType(diseaseNodes);
-        String probabilitiesAdded = "";
-        probabilitiesAdded = probChilds(diseasesChecked, formatForDiseaseFinder);
-        return probabilitiesAdded;
+        String output = "";
+        output = probChilds(diseasesChecked, formatForDiseaseFinder);
+        return output;
     }
 
     public ArrayList<String> createPedigree(String jsonString) {
@@ -50,6 +44,7 @@ public class CalculateProbabilities {
                 nodesWithDisease.add(s);
             }
         }
+        //System.out.println(nodesWithDisease);
         return nodesWithDisease;
     }
 
@@ -57,11 +52,11 @@ public class CalculateProbabilities {
 
         String[] acceptedDiseasesListRec = {
                 "Cystic fibrosis", "Sickle-cell disease", "Tay-Sachs disease", "Oculocutaneous Albinism",
-                "Alkaptonuria", "Bartter", "Galactosaemia", "Phenylketonuria", "Glycogen storage disease",
-                "Gaucher disease", "Canavan disease", "Neutropenia", "Ellis-van Creveld syndrome",
-                "Niemann-Pick disease"};
+                "Alkaptonuria", "Bartter", "Galactosaemia", "Wilson's disease", "Phenylketonuria",
+                "Glycogen storage disease", "Gaucher disease", "Canavan disease",
+                "Neutropenia", "Ellis-van Creveld syndrome", "Niemann-Pick disease", "Robert's syndrome"};
 
-        String[] acceptedDiseasesListDominant = {"Huntington disease", "Neurofibromatosis type 1",
+        String[] acceptedDiseasesListDominant = {"Huntington's disease", "Neurofibromatosis type 1",
                 "Neurofibromatosis type 2", "Marfan syndrome", "Hereditary nonpolyposis colorectal cancer",
                 "Hereditary multiple exostoses", "Exostoses", "Tuberous sclerosis", "Von Willebrand disease",
                 "Acute intermittent porphyria"};
@@ -111,20 +106,19 @@ public class CalculateProbabilities {
             amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
             for (int i = 0; i < amountDominantDiseases; i++) {
                 probDom += 1;
-                }
+            }
             for (int i = 0; i < amountRecessiveDiseases; i++) {
                 probRec += 0.5;
             }
-            totalProb += (probDom * probRec);
+            totalProb = (probDom * probRec);
             map.put("probability", String.valueOf(totalProb));
             map.remove("Dominant");
             map.remove("Recessive");
         }
-        //System.out.println(listOfMaps);
         return listOfMaps;
     }
 
-    public String probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
+    public String  probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
         List<Map<String, String>> nodesToMap =
                 new ArrayList<>();
         for (String jsonString : nodes) {
@@ -158,11 +152,8 @@ public class CalculateProbabilities {
             if (parentNamesProbs.containsKey(node.get("father")) || parentNamesProbs.containsKey(node.get("mother"))) {
                 node.put("probability", String.valueOf(probs));
             }
-            if (node.containsKey("noparents")) {
-                node.remove("probability");
-            }
         }
-
+        //System.out.println(nodesToMap);
         ObjectMapper mapper = new ObjectMapper();
         ArrayList<String> jsonPedigreeInput = new ArrayList<>();
         for (Map<String, String> map : nodesToMap) {
@@ -175,12 +166,15 @@ public class CalculateProbabilities {
 
                 json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(map);
 
+                System.out.println(json);   // pretty-print
+
             } catch (JsonProcessingException e) {
                 e.printStackTrace();
             }
         }
         String jsonPedigreeInputString = "";
         jsonPedigreeInputString = jsonPedigreeInput.toString();
+        System.out.println(jsonPedigreeInputString);
 
         return jsonPedigreeInputString;
     }
