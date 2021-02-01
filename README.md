@@ -104,6 +104,7 @@ If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl]
 [thymeleaf]: https://mvnrepository.com/artifact/org.thymeleaf/thymeleaf
 [mysql]: https://mvnrepository.com/artifact/mysql/mysql-connector-java/5.1.13
 [mysql-instructions]: https://dev.mysql.com/doc/
+[intellij-instructions]: https://www.jetbrains.com/help/idea/connecting-to-a-database.html
 [dbutils]: https://michielnoback.github.io/bincourses/course_contents/webbased1/DButils-1.0.2.jar
 [gson]: https://mvnrepository.com/artifact/com.google.code.gson/gson/2.7
 [json]: https://mvnrepository.com/artifact/org.json/json
