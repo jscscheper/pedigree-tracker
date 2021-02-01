@@ -3,25 +3,25 @@
 (function(utils, $, undefined) {
 
 	utils.isIE = function() {
-		 var ua = navigator.userAgent;
-		 /* MSIE used to detect old browsers and Trident used to newer ones*/
-		 return ua.indexOf("MSIE ") > -1 || ua.indexOf("Trident/") > -1;
+		var ua = navigator.userAgent;
+		/* MSIE used to detect old browsers and Trident used to newer ones*/
+		return ua.indexOf("MSIE ") > -1 || ua.indexOf("Trident/") > -1;
 	}
 
 	utils.isEdge = function() {
-		 return navigator.userAgent.match(/Edge/g);
+		return navigator.userAgent.match(/Edge/g);
 	}
 
 	/**
 	 *  Get formatted time or data & time
 	 */
 	utils.getFormattedDate = function(time){
-	    var d = new Date();
-	    if(time)
-	    	return ('0' + d.getHours()).slice(-2) + ":" + ('0' + d.getMinutes()).slice(-2) + ":" + ('0' + d.getSeconds()).slice(-2);
-	    else
-	    	return d.getFullYear() + "-" + ('0' + (d.getMonth() + 1)).slice(-2) + "-" + ('0' + d.getDate()).slice(-2) + " " + ('0' + d.getHours()).slice(-2) + ":" + ('0' + d.getMinutes()).slice(-2) + ":" + ('0' + d.getSeconds()).slice(-2);
-	 }
+		var d = new Date();
+		if(time)
+			return ('0' + d.getHours()).slice(-2) + ":" + ('0' + d.getMinutes()).slice(-2) + ":" + ('0' + d.getSeconds()).slice(-2);
+		else
+			return d.getFullYear() + "-" + ('0' + (d.getMonth() + 1)).slice(-2) + "-" + ('0' + d.getDate()).slice(-2) + " " + ('0' + d.getHours()).slice(-2) + ":" + ('0' + d.getMinutes()).slice(-2) + ":" + ('0' + d.getSeconds()).slice(-2);
+	}
 
 	/**
 	 * Show message or confirmation dialog.
@@ -34,27 +34,27 @@
 	utils.messages = function(title, msg, onConfirm, opts, dataset) {
 		if(onConfirm) {
 			$('<div id="msgDialog">'+msg+'</div>').dialog({
-			        modal: true,
-			        title: title,
-			        width: 350,
-			        buttons: {
-			        	"Yes": function () {
-			                $(this).dialog('close');
-			                onConfirm(opts, dataset);
-			            },
-			            "No": function () {
-			                $(this).dialog('close');
-			            }
-			        }
-			    });
+				modal: true,
+				title: title,
+				width: 350,
+				buttons: {
+					"Yes": function () {
+						$(this).dialog('close');
+						onConfirm(opts, dataset);
+					},
+					"No": function () {
+						$(this).dialog('close');
+					}
+				}
+			});
 		} else {
 			$('<div id="msgDialog">'+msg+'</div>').dialog({
-	    		title: title,
-	    		width: 350,
-	    		buttons: [{
-	    			text: "OK",
-	    			click: function() { $( this ).dialog( "close" );}
-	    		}]
+				title: title,
+				width: 350,
+				buttons: [{
+					text: "OK",
+					click: function() { $( this ).dialog( "close" );}
+				}]
 			});
 		}
 	}
@@ -79,7 +79,7 @@
 	}
 
 	utils.capitaliseFirstLetter = function(string) {
-	    return string.charAt(0).toUpperCase() + string.slice(1);
+		return string.charAt(0).toUpperCase() + string.slice(1);
 	}
 }(window.utils = window.utils || {}, jQuery));
 
@@ -89,12 +89,12 @@
 
 	// cancers, genetic & pathology tests
 	io.cancers = {
-			'breast_cancer': 'breast_cancer_diagnosis_age',
-			'breast_cancer2': 'breast_cancer2_diagnosis_age',
-			'ovarian_cancer': 'ovarian_cancer_diagnosis_age',
-			'prostate_cancer': 'prostate_cancer_diagnosis_age',
-			'pancreatic_cancer': 'pancreatic_cancer_diagnosis_age'
-		};
+		'breast_cancer': 'breast_cancer_diagnosis_age',
+		'breast_cancer2': 'breast_cancer2_diagnosis_age',
+		'ovarian_cancer': 'ovarian_cancer_diagnosis_age',
+		'prostate_cancer': 'prostate_cancer_diagnosis_age',
+		'pancreatic_cancer': 'pancreatic_cancer_diagnosis_age'
+	};
 	io.genetic_test = ['brca1', 'brca2', 'palb2', 'atm', 'chek2', 'rad51d',	'rad51c', 'brip1'];
 	io.pathology_tests = ['er', 'pr', 'her2', 'ck14', 'ck56'];
 
@@ -126,12 +126,12 @@
 
 	// return true if the object is empty
 	var isEmpty = function(myObj) {
-	    for(var key in myObj) {
-	        if (myObj.hasOwnProperty(key)) {
-	            return false;
-	        }
-	    }
-	    return true;
+		for(var key in myObj) {
+			if (myObj.hasOwnProperty(key)) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	io.get_surgical_ops = function() {
@@ -158,12 +158,12 @@
 			var meta = io.get_surgical_ops();
 			try {
 				var prs = io.get_prs_values();
-		    	if(prs.breast_cancer_prs && prs.breast_cancer_prs.alpha !== 0 && prs.breast_cancer_prs.zscore !== 0) {
-		    		meta += "\n##PRS_BC=alpha="+prs.breast_cancer_prs.alpha+",zscore="+prs.breast_cancer_prs.zscore;
-		    	}
-		    	if(prs.ovarian_cancer_prs && prs.ovarian_cancer_prs.alpha !== 0 && prs.ovarian_cancer_prs.zscore !== 0) {
-		    		meta += "\n##PRS_OC=alpha="+prs.ovarian_cancer_prs.alpha+",zscore="+prs.ovarian_cancer_prs.zscore;
-		    	}
+				if(prs.breast_cancer_prs && prs.breast_cancer_prs.alpha !== 0 && prs.breast_cancer_prs.zscore !== 0) {
+					meta += "\n##PRS_BC=alpha="+prs.breast_cancer_prs.alpha+",zscore="+prs.breast_cancer_prs.zscore;
+				}
+				if(prs.ovarian_cancer_prs && prs.ovarian_cancer_prs.alpha !== 0 && prs.ovarian_cancer_prs.zscore !== 0) {
+					meta += "\n##PRS_OC=alpha="+prs.ovarian_cancer_prs.alpha+",zscore="+prs.ovarian_cancer_prs.zscore;
+				}
 			} catch(err) { console.warn("PRS", prs); }
 			io.save_canrisk(opts, meta);
 		});
@@ -178,20 +178,20 @@
 
 		$('#png_download').click(function(e) {
 			var deferred = io.svg2png($('svg'), "pedigree", utils.isEdge()||utils.isIE());
-		    $.when.apply($,[deferred]).done(function() {
-		    	var obj = getByName(arguments, "pedigree");
-		        if(utils.isEdge() || utils.isIE()) {
-		        	var html="<img src='"+obj.img+"' alt='canvas image'/>";
-			        var newTab = window.open();
-			        newTab.document.write(html);
-		        } else {
+			$.when.apply($,[deferred]).done(function() {
+				var obj = getByName(arguments, "pedigree");
+				if(utils.isEdge() || utils.isIE()) {
+					var html="<img src='"+obj.img+"' alt='canvas image'/>";
+					var newTab = window.open();
+					newTab.document.write(html);
+				} else {
 					var a      = document.createElement('a');
 					a.href     = obj.img;
 					a.download = 'plot.png';
 					a.target   = '_blank';
 					document.body.appendChild(a); a.click(); document.body.removeChild(a);
-		        }
-		    });
+				}
+			});
 		});
 	};
 
@@ -205,46 +205,46 @@
 	/**
 	 * Given a SVG document element convert to PNG.
 	 */
-    io.svg2png = function(svg, deferred_name, iscanvg) {
-    	var deferred = $.Deferred();
-    	var svgStr;
-	    if (typeof window.XMLSerializer != "undefined") {
-	    	svgStr = (new XMLSerializer()).serializeToString(svg.get(0));
-	    } else if (typeof svg.xml != "undefined") {
-	    	svgStr = svg.get(0).xml;
-	    }
+	io.svg2png = function(svg, deferred_name, iscanvg) {
+		var deferred = $.Deferred();
+		var svgStr;
+		if (typeof window.XMLSerializer != "undefined") {
+			svgStr = (new XMLSerializer()).serializeToString(svg.get(0));
+		} else if (typeof svg.xml != "undefined") {
+			svgStr = svg.get(0).xml;
+		}
 
-	    var imgsrc = 'data:image/svg+xml;base64,'+ btoa(unescape(encodeURIComponent(svgStr))); // convert SVG string to data URL
-    	var canvas = document.createElement("canvas");
-    	var context = canvas.getContext("2d");
-	    canvas.width = svg.width();
-	    canvas.height = svg.height();
-	    var img = document.createElement("img");
-	    img.onload = function() {
-	        if(utils.isIE() || iscanvg) {
-	        	// change font so it isn't tiny
-	        	svgStr = svgStr.replace(/ font-size="\d?.\d*em"/g, '');
-	        	svgStr = svgStr.replace(/<text /g, '<text font-size="13px" ');
-	        	canvg(canvas, svgStr, {
-	    			  scaleWidth: svg.width(),
-	    			  scaleHeight: svg.height(),
-	    			  ignoreDimensions: true
-	        	});
-	        	console.log(deferred_name, "use canvg to create PNG");
-	        } else {
-    			context.clearRect (0, 0, svg.width(), svg.height());
-        		context.drawImage(img, 0, 0, svg.width(), svg.height());
-    		}
-	        deferred.resolve({'name': deferred_name, 'img':canvas.toDataURL("image/png"), 'w':svg.width(), 'h':svg.height()});
-    	};
-    	img.src = imgsrc;
-    	return deferred.promise();
-    }
+		var imgsrc = 'data:image/svg+xml;base64,'+ btoa(unescape(encodeURIComponent(svgStr))); // convert SVG string to data URL
+		var canvas = document.createElement("canvas");
+		var context = canvas.getContext("2d");
+		canvas.width = svg.width();
+		canvas.height = svg.height();
+		var img = document.createElement("img");
+		img.onload = function() {
+			if(utils.isIE() || iscanvg) {
+				// change font so it isn't tiny
+				svgStr = svgStr.replace(/ font-size="\d?.\d*em"/g, '');
+				svgStr = svgStr.replace(/<text /g, '<text font-size="13px" ');
+				canvg(canvas, svgStr, {
+					scaleWidth: svg.width(),
+					scaleHeight: svg.height(),
+					ignoreDimensions: true
+				});
+				console.log(deferred_name, "use canvg to create PNG");
+			} else {
+				context.clearRect (0, 0, svg.width(), svg.height());
+				context.drawImage(img, 0, 0, svg.width(), svg.height());
+			}
+			deferred.resolve({'name': deferred_name, 'img':canvas.toDataURL("image/png"), 'w':svg.width(), 'h':svg.height()});
+		};
+		img.src = imgsrc;
+		return deferred.promise();
+	}
 
 	// return a copy pedigree svg
 	io.copy_svg = function(opts) {
 		var svg_node = io.get_printable_svg(opts);
-		
+
 		// change clipPath id's and update related path
 		var rid = ptree.makeid(4)
 		svg_node.find('clipPath').each(function() {
@@ -266,28 +266,28 @@
 		var tree_dimensions = ptree.get_tree_dimensions(opts);
 		var svg_div = $('#'+opts.targetDiv).find('svg').parent();
 		if(opts.width < tree_dimensions.width || opts.height < tree_dimensions.height ||
-		   tree_dimensions.width > 595 || tree_dimensions.height > 842) {
+			tree_dimensions.width > 595 || tree_dimensions.height > 842) {
 			var wid = tree_dimensions.width;
-		    var hgt = tree_dimensions.height + 100;
-		    var scale = 1.0;
+			var hgt = tree_dimensions.height + 100;
+			var scale = 1.0;
 
-		    if(tree_dimensions.width > 595 || tree_dimensions.height > 842) {   // scale to fit A4
-		    	if(tree_dimensions.width > 595)  wid = 595;
-		    	if(tree_dimensions.height > 842) hgt = 842;
-		    	var xscale = wid/tree_dimensions.width;
-		    	var yscale = hgt/tree_dimensions.height;
-		    	scale = (xscale < yscale ? xscale : yscale);
-		    }
+			if(tree_dimensions.width > 595 || tree_dimensions.height > 842) {   // scale to fit A4
+				if(tree_dimensions.width > 595)  wid = 595;
+				if(tree_dimensions.height > 842) hgt = 842;
+				var xscale = wid/tree_dimensions.width;
+				var yscale = hgt/tree_dimensions.height;
+				scale = (xscale < yscale ? xscale : yscale);
+			}
 			svg_div = $('<div></div>');  				// create a new div
-			
+
 			svg = $('#'+opts.targetDiv).find('svg').clone().appendTo(svg_div);
 			//svg_div.append($('#'+opts.targetDiv).find('svg').parent().html());	// copy svg html to new div
-		    //var svg = svg_div.find( "svg" );
-		    svg.attr('width', wid);		// adjust dimensions
-		    svg.attr('height', hgt);
+			//var svg = svg_div.find( "svg" );
+			svg.attr('width', wid);		// adjust dimensions
+			svg.attr('height', hgt);
 
-		    var ytransform = (-opts.symbol_size*1.5*scale);
-		    svg.find(".diagram").attr("transform", "translate(0, "+ytransform+") scale("+scale+")");
+			var ytransform = (-opts.symbol_size*1.5*scale);
+			svg.find(".diagram").attr("transform", "translate(0, "+ytransform+") scale("+scale+")");
 		}
 		return svg_div;
 	};
@@ -303,54 +303,54 @@
 
 	// open print window for a given element
 	io.print = function(el, id){
-        if(el.constructor !== Array)
-        	el = [el];
+		if(el.constructor !== Array)
+			el = [el];
 
-        var width = $(window).width()*0.9;
-        var height = $(window).height()-10;
-        var cssFiles = [
-        	'/static/css/canrisk.css',
-        	'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css'
-        ];
-        var printWindow = window.open('', 'PrintMap', 'width=' + width + ',height=' + height);
-        var headContent = '';
-        for(var i=0; i<cssFiles.length; i++)
-        	headContent += '<link href="'+cssFiles[i]+'" rel="stylesheet" type="text/css" media="all">';
-        headContent += "<style>body {font-size: " + $("body").css('font-size') + ";}</style>";
+		var width = $(window).width()*0.9;
+		var height = $(window).height()-10;
+		var cssFiles = [
+			'/static/css/canrisk.css',
+			'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css'
+		];
+		var printWindow = window.open('', 'PrintMap', 'width=' + width + ',height=' + height);
+		var headContent = '';
+		for(var i=0; i<cssFiles.length; i++)
+			headContent += '<link href="'+cssFiles[i]+'" rel="stylesheet" type="text/css" media="all">';
+		headContent += "<style>body {font-size: " + $("body").css('font-size') + ";}</style>";
 
-            /*var headContent2 = '';
-            var links = document.getElementsByTagName('link');
-            for(var i=0;i<links.length; i++) {
-            	var html = links[i].outerHTML;
-            	if(html.indexOf('href="http') !== -1)
-            		headContent2 += html;
-            }
-            headContent2 += html;
-            var scripts = document.getElementsByTagName('script');
-            for(var i=0;i<scripts.length; i++) {
-            	var html = scripts[i].outerHTML;
-            	if(html.indexOf('src="http') !== -1)
-            		headContent += html;
-            }*/
-
-        html = "";
-        for(i=0; i<el.length; i++) {
-        	if(i === 0 && id)
-        		html += id;
-        	html += $(el[i]).html();
-        	if(i < el.length-1)
-        		html += '<div class="page-break"> </div>';
+		/*var headContent2 = '';
+        var links = document.getElementsByTagName('link');
+        for(var i=0;i<links.length; i++) {
+            var html = links[i].outerHTML;
+            if(html.indexOf('href="http') !== -1)
+                headContent2 += html;
         }
+        headContent2 += html;
+        var scripts = document.getElementsByTagName('script');
+        for(var i=0;i<scripts.length; i++) {
+            var html = scripts[i].outerHTML;
+            if(html.indexOf('src="http') !== -1)
+                headContent += html;
+        }*/
 
-        printWindow.document.write(headContent);
-        printWindow.document.write(html);
-        printWindow.document.close();
+		html = "";
+		for(i=0; i<el.length; i++) {
+			if(i === 0 && id)
+				html += id;
+			html += $(el[i]).html();
+			if(i < el.length-1)
+				html += '<div class="page-break"> </div>';
+		}
 
-        printWindow.focus();
-        setTimeout(function() {
-        	printWindow.print();
-        	printWindow.close();
-        }, 300);
+		printWindow.document.write(headContent);
+		printWindow.document.write(html);
+		printWindow.document.close();
+
+		printWindow.focus();
+		setTimeout(function() {
+			printWindow.print();
+			printWindow.close();
+		}, 300);
 	};
 
 	// save content to a file
@@ -360,19 +360,19 @@
 		if(!filename) filename = "ped.txt";
 		if(!type) type = "text/plain";
 
-	   var file = new Blob([content], {type: type});
-	   if (window.navigator.msSaveOrOpenBlob) 	// IE10+
-		   window.navigator.msSaveOrOpenBlob(file, filename);
-	   else { 									// other browsers
-		   var a = document.createElement("a");
-		   var url = URL.createObjectURL(file);
-		   a.href = url;
-		   a.download = filename;
-		   document.body.appendChild(a);
-		   a.click();
-		   setTimeout(function() {
-			   document.body.removeChild(a);
-			   window.URL.revokeObjectURL(url);
+		var file = new Blob([content], {type: type});
+		if (window.navigator.msSaveOrOpenBlob) 	// IE10+
+			window.navigator.msSaveOrOpenBlob(file, filename);
+		else { 									// other browsers
+			var a = document.createElement("a");
+			var url = URL.createObjectURL(file);
+			a.href = url;
+			a.download = filename;
+			document.body.appendChild(a);
+			a.click();
+			setTimeout(function() {
+				document.body.removeChild(a);
+				window.URL.revokeObjectURL(url);
 			}, 0);
 		}
 	}
@@ -391,8 +391,8 @@
 			if(!p.hidden && p.sex === 'M' && !pedigree_util.isProband(p)) {
 				if(p[io.cancers['breast_cancer2']]) {
 					var msg = 'Male family member ('+p.display_name+') with contralateral breast cancer found. '+
-					          'Please note that as the risk models do not take this into account the second '+
-					          'breast cancer is ignored.'
+						'Please note that as the risk models do not take this into account the second '+
+						'breast cancer is ignored.'
 					console.error(msg);
 					delete p[io.cancers['breast_cancer2']];
 					utils.messages("Warning", msg);
@@ -402,7 +402,7 @@
 	}
 
 	io.load = function(e, opts) {
-	    var f = e.target.files[0];
+		var f = e.target.files[0];
 		if(f) {
 			var reader = new FileReader();
 			reader.onload = function(e) {
@@ -425,7 +425,7 @@
 							opts.dataset = JSON.parse(e.target.result);
 						} catch(err) {
 							opts.dataset = io.readLinkage(e.target.result);
-					    }
+						}
 					}
 					ptree.validate_pedigree(opts);
 				} catch(err1) {
@@ -454,7 +454,7 @@
 				}
 			};
 			reader.onerror = function(event) {
-			    utils.messages("File Error", "File could not be read! Code " + event.target.error.code);
+				utils.messages("File Error", "File could not be read! Code " + event.target.error.code);
 			};
 			reader.readAsText(f);
 		} else {
@@ -479,11 +479,11 @@
 		var ped = [];
 		var famid;
 		for(var i = 0;i < lines.length;i++){
-		   var attr = $.map(lines[i].trim().split(/\s+/), function(val, i){return val.trim();});
-		   if(attr.length < 5)
-			   throw('unknown format');
-		   var sex = (attr[4] == '1' ? 'M' : (attr[4] == '2' ? 'F' : 'U'));
-		   var indi = {
+			var attr = $.map(lines[i].trim().split(/\s+/), function(val, i){return val.trim();});
+			if(attr.length < 5)
+				throw('unknown format');
+			var sex = (attr[4] == '1' ? 'M' : (attr[4] == '2' ? 'F' : 'U'));
+			var indi = {
 				'famid': attr[0],
 				'display_name': attr[1],
 				'name':	attr[1],
@@ -518,28 +518,28 @@
 		// assumes two line header
 		for(var i = 0;i < lines.length;i++){
 			var ln = lines[i].trim();
-		    if(ln.startsWith("##")) {
-		    	if(ln.startsWith("##CanRisk") && ln.indexOf(";") > -1) {   // contains surgical op data
-		    		var ops = ln.split(";");
-		    		for(var j=1; j<ops.length; j++) {
-		    			var opdata = ops[j].split("=");
-		    			if(opdata.length === 2) {
-		    				hdr.push(ops[j]);
-		    			}
-		    		}
-		    	}
-		    	if(ln.indexOf("CanRisk") === -1 && !ln.startsWith("##FamID")) {
-		    		hdr.push(ln.replace("##", ""));
-		    	}
-		    	continue;
-		    }
+			if(ln.startsWith("##")) {
+				if(ln.startsWith("##CanRisk") && ln.indexOf(";") > -1) {   // contains surgical op data
+					var ops = ln.split(";");
+					for(var j=1; j<ops.length; j++) {
+						var opdata = ops[j].split("=");
+						if(opdata.length === 2) {
+							hdr.push(ops[j]);
+						}
+					}
+				}
+				if(ln.indexOf("CanRisk") === -1 && !ln.startsWith("##FamID")) {
+					hdr.push(ln.replace("##", ""));
+				}
+				continue;
+			}
 
-		    var delim = /\t/;
-		    if(ln.indexOf('\t') < 0) {
-		    	delim = /\s+/;
-		    	console.log("NOT TAB DELIM");
-		    }
-		    var attr = $.map(ln.split(delim), function(val, i){return val.trim();});
+			var delim = /\t/;
+			if(ln.indexOf('\t') < 0) {
+				delim = /\s+/;
+				console.log("NOT TAB DELIM");
+			}
+			var attr = $.map(ln.split(delim), function(val, i){return val.trim();});
 
 			if(attr.length > 1) {
 				var indi = {
@@ -607,7 +607,7 @@
 		var ped = [];
 		// assumes two line header
 		for(var i = 2;i < lines.length;i++){
-		   var attr = $.map(lines[i].trim().split(/\s+/), function(val, i){return val.trim();});
+			var attr = $.map(lines[i].trim().split(/\s+/), function(val, i){return val.trim();});
 			if(attr.length > 1) {
 				var indi = {
 					'famid': attr[0],
@@ -827,12 +827,12 @@
 			var father = ptr.father;
 			mother.children = [];
 			var parent = {
-					name : ptree.makeid(4),
-					hidden : true,
-					parent : null,
-					father : father,
-					mother : mother,
-					children : pedigree_util.getChildren(opts.dataset, mother, father)
+				name : ptree.makeid(4),
+				hidden : true,
+				parent : null,
+				father : father,
+				mother : mother,
+				children : pedigree_util.getChildren(opts.dataset, mother, father)
 			};
 
 			var midx = pedigree_util.getIdxByName(opts.dataset, mother.name);
@@ -956,8 +956,8 @@
 
 		return $.map(dataset, function(p, i){
 			return  p.name !== person.name && !('noparents' in p) && p.mother &&
-			       (p.mother === person.mother && p.father === person.father) &&
-			       (!sex || p.sex == sex) ? p : null;
+			(p.mother === person.mother && p.father === person.father) &&
+			(!sex || p.sex == sex) ? p : null;
 		});
 	};
 
@@ -965,8 +965,8 @@
 	pedigree_util.getAllSiblings = function(dataset, person, sex) {
 		return $.map(dataset, function(p, i){
 			return  p.name !== person.name && !('noparents' in p) && p.mother &&
-			       (p.mother === person.mother && p.father === person.father) &&
-			       (!sex || p.sex == sex) ? p : null;
+			(p.mother === person.mother && p.father === person.father) &&
+			(!sex || p.sex == sex) ? p : null;
 		});
 	};
 
@@ -983,15 +983,15 @@
 	pedigree_util.getAdoptedSiblings = function(dataset, person) {
 		return $.map(dataset, function(p, i){
 			return  p.name !== person.name && 'noparents' in p &&
-			       (p.mother === person.mother && p.father === person.father) ? p : null;
+			(p.mother === person.mother && p.father === person.father) ? p : null;
 		});
 	};
 
 	pedigree_util.getAllChildren = function(dataset, person, sex) {
 		return $.map(dataset, function(p, i){
 			return !('noparents' in p) &&
-			       (p.mother === person.name || p.father === person.name) &&
-			       (!sex || p.sex === sex) ? p : null;
+			(p.mother === person.name || p.father === person.name) &&
+			(!sex || p.sex === sex) ? p : null;
 		});
 	};
 
@@ -1031,7 +1031,7 @@
 		var links = [];
 		for(var i=0; i< partners.length; i++)
 			links.push({'mother': pedigree_util.getNodeByName(flattenNodes, partners[i].mother.name),
-						'father': pedigree_util.getNodeByName(flattenNodes, partners[i].father.name)});
+				'father': pedigree_util.getNodeByName(flattenNodes, partners[i].father.name)});
 		return links;
 	};
 
@@ -1058,14 +1058,14 @@
 		var ancestors2 = pedigree_util.ancestors(opts.dataset, node2);
 		var names1 = $.map(ancestors1, function(ancestor, i){return ancestor.name;});
 		var names2 = $.map(ancestors2, function(ancestor, i){return ancestor.name;});
-  		var consanguity = false;
-  		$.each(names1, function( index, name ) {
-  			if($.inArray(name, names2) !== -1){
-  				consanguity = true;
-  				return false;
-  			}
-  		});
-  		return consanguity;
+		var consanguity = false;
+		$.each(names1, function( index, name ) {
+			if($.inArray(name, names2) !== -1){
+				consanguity = true;
+				return false;
+			}
+		});
+		return consanguity;
 	}
 
 	// return a flattened representation of the tree
@@ -1100,7 +1100,7 @@
 								var child1 = (node.children[0].data.hidden ? node.children[1] : node.children[0]);
 								var child2 = (node.children[0].data.hidden ? node.children[0] : node.children[1]);
 								if( ((child1.x < child2.x && xmid < child2.x) || (child1.x > child2.x && xmid > child2.x)) &&
-								    !pedigree_util.overlap(opts, root.descendants(), xmid, child1.depth, [child1.data.name])){
+									!pedigree_util.overlap(opts, root.descendants(), xmid, child1.depth, [child1.data.name])){
 									child1.x = xmid;
 								}
 							}
@@ -1123,7 +1123,7 @@
 							}
 						}
 					} else if((node.x < father.x && node.x < mother.x) || (node.x > father.x && node.x > mother.x)){
-							node.x = xmid;   // centralise parent nodes if it doesn't lie between mother and father
+						node.x = xmid;   // centralise parent nodes if it doesn't lie between mother and father
 					}
 				}
 			}
@@ -1171,11 +1171,11 @@
 
 	// given the name of a url param get the value
 	pedigree_util.urlParam = function(name){
-	    var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
-	    if (results===null)
-	       return null;
-	    else
-	       return results[1] || 0;
+		var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+		if (results===null)
+			return null;
+		else
+			return results[1] || 0;
 	};
 
 	// get grandparents index
@@ -1183,7 +1183,7 @@
 		var gmidx = midx;
 		var gfidx = fidx;
 		while(  'mother' in dataset[gmidx] && 'mother' in dataset[gfidx] &&
-			  !('noparents' in dataset[gmidx]) && !('noparents' in dataset[gfidx])){
+		!('noparents' in dataset[gmidx]) && !('noparents' in dataset[gfidx])){
 			gmidx = pedigree_util.getIdxByName(dataset, dataset[gmidx].mother);
 			gfidx = pedigree_util.getIdxByName(dataset, dataset[gfidx].mother);
 		}
@@ -1221,8 +1221,8 @@
 					if(node[k] === value)
 						return;
 					try{
-					   if(JSON.stringify(node[k]) === JSON.stringify(value))
-						   return;
+						if(JSON.stringify(node[k]) === JSON.stringify(value))
+							return;
 					} catch(e){}
 				}
 				node[k] = value;
@@ -1240,7 +1240,7 @@
 			if(!found)
 				return;
 		}
-        ptree.syncTwins(newdataset, node);
+		ptree.syncTwins(newdataset, node);
 		opts.dataset = newdataset;
 		ptree.rebuild(opts);
 	}
@@ -1254,10 +1254,10 @@
 			return;
 		}
 		var newchild = ptree.addchild(newdataset, proband, sex, 1)[0];
-	    newchild.age = age;
-	    newchild.yob = yob;
-	    if(breastfeeding !== undefined)
-	    	newchild.breastfeeding = breastfeeding;
+		newchild.age = age;
+		newchild.yob = yob;
+		if(breastfeeding !== undefined)
+			newchild.breastfeeding = breastfeeding;
 		opts.dataset = newdataset;
 		ptree.rebuild(opts);
 		return newchild.name;
@@ -1286,29 +1286,29 @@
 
 	// print options and dataset
 	pedigree_util.print_opts = function(opts){
-    	$("#pedigree_data").remove();
-    	$("body").append("<div id='pedigree_data'></div>" );
-    	var key;
-    	for(var i=0; i<opts.dataset.length; i++) {
-    		var person = "<div class='row'><strong class='col-md-1 text-right'>"+opts.dataset[i].name+"</strong><div class='col-md-11'>";
-    		for(key in opts.dataset[i]) {
-    			if(key === 'name') continue;
-    			if(key === 'parent')
-    				person += "<span>"+key + ":" + opts.dataset[i][key].name+"; </span>";
-    			else if (key === 'children') {
-    				if (opts.dataset[i][key][0] !== undefined)
-    					person += "<span>"+key + ":" + opts.dataset[i][key][0].name+"; </span>";
-    			} else
-    				person += "<span>"+key + ":" + opts.dataset[i][key]+"; </span>";
-    		}
-    		$("#pedigree_data").append(person + "</div></div>");
+		$("#pedigree_data").remove();
+		$("body").append("<div id='pedigree_data'></div>" );
+		var key;
+		for(var i=0; i<opts.dataset.length; i++) {
+			var person = "<div class='row'><strong class='col-md-1 text-right'>"+opts.dataset[i].name+"</strong><div class='col-md-11'>";
+			for(key in opts.dataset[i]) {
+				if(key === 'name') continue;
+				if(key === 'parent')
+					person += "<span>"+key + ":" + opts.dataset[i][key].name+"; </span>";
+				else if (key === 'children') {
+					if (opts.dataset[i][key][0] !== undefined)
+						person += "<span>"+key + ":" + opts.dataset[i][key][0].name+"; </span>";
+				} else
+					person += "<span>"+key + ":" + opts.dataset[i][key]+"; </span>";
+			}
+			$("#pedigree_data").append(person + "</div></div>");
 
-    	}
-    	$("#pedigree_data").append("<br /><br />");
-    	for(key in opts) {
-    		if(key === 'dataset') continue;
-    		$("#pedigree_data").append("<span>"+key + ":" + opts[key]+"; </span>");
-    	}
+		}
+		$("#pedigree_data").append("<br /><br />");
+		for(key in opts) {
+			if(key === 'dataset') continue;
+			$("#pedigree_data").append("<span>"+key + ":" + opts[key]+"; </span>");
+		}
 	};
 }(window.pedigree_util = window.pedigree_util || {}, jQuery));
 
@@ -1342,18 +1342,18 @@
 	//};
 
 	ptree.build = function(options) {
-        var opts = $.extend({ // defaults
-        	targetDiv: 'pedigree_edit',
-        	dataset: [ {"name": "m21", "display_name": "father", "sex": "M", "top_level": true, "probability": "0%"},
-        		       {"name": "f21", "display_name": "mother", "sex": "F", "top_level": true, "probability": "0%"},
-        			   {"name": "ch1", "display_name": "me", "sex": "F", "mother": "f21", "father": "m21", "probability": "0%"}],
-        	width: 600,
-        	height: 400,
-        	symbol_size: 35,
-        	zoomIn: 1.0,
-        	zoomOut: 1.0,
-        	diseases: [	{'type': 'Cystic fibrosis', 'colour': '#F68F35'} ],
-			labels: ['stillbirth', 'age', 'yob', 'alleles', 'probability'],
+		var opts = $.extend({ // defaults
+			targetDiv: 'pedigree_edit',
+			dataset: [ {"name": "m21", "display_name": "father", "sex": "M", "top_level": true},
+				{"name": "f21", "display_name": "mother", "sex": "F", "top_level": true},
+				{"name": "ch1", "display_name": "me", "sex": "F", "mother": "f21", "father": "m21"}],
+			width: 600,
+			height: 400,
+			symbol_size: 35,
+			zoomIn: 1.0,
+			zoomOut: 1.0,
+			diseases: [	{'type': 'Cystic fibrosis', 'colour': '#F68F35'} ],
+			labels: ['stillbirth', 'age', 'yob', 'alleles'],
 			keep_proband_on_reset: false,
 			font_size: '.75em',
 			font_family: 'Helvetica',
@@ -1361,7 +1361,7 @@
 			background: "#EEE",
 			node_background: '#fdfdfd',
 			validate: true,
-        	DEBUG: false}, options );
+			DEBUG: false}, options );
 
 		ptree.save(opts.dataset);
 		//ptree.get();
@@ -1373,28 +1373,28 @@
 
 
 		if ( $( "#fullscreen" ).length === 0 ) {
-        	// add undo, redo, fullscreen buttons and event listeners once
+			// add undo, redo, fullscreen buttons and event listeners once
 			pbuttons.add(opts);
 			io.add(opts);
-        }
+		}
 
-        if(pedcache.nstore(opts) == -1)
-        	pedcache.add(opts);
+		if(pedcache.nstore(opts) == -1)
+			pedcache.add(opts);
 
-        pbuttons.updateButtons(opts);
+		pbuttons.updateButtons(opts);
 
-        // validate pedigree data
-        ptree.validate_pedigree(opts);
-        // group top level nodes by partners
-        opts.dataset = group_top_level(opts.dataset);
+		// validate pedigree data
+		ptree.validate_pedigree(opts);
+		// group top level nodes by partners
+		opts.dataset = group_top_level(opts.dataset);
 
-        if(opts.DEBUG)
-        	pedigree_util.print_opts(opts);
-        var svg_dimensions = get_svg_dimensions(opts);
-        var svg = d3.select("#"+opts.targetDiv)
-					 .append("svg:svg")
-					 .attr("width", svg_dimensions.width)
-					 .attr("height", svg_dimensions.height);
+		if(opts.DEBUG)
+			pedigree_util.print_opts(opts);
+		var svg_dimensions = get_svg_dimensions(opts);
+		var svg = d3.select("#"+opts.targetDiv)
+			.append("svg:svg")
+			.attr("width", svg_dimensions.width)
+			.attr("height", svg_dimensions.height);
 
 		svg.append("rect")
 			.attr("width", "100%")
@@ -1402,8 +1402,8 @@
 			.attr("rx", 6)
 			.attr("ry", 6)
 			.style("stroke", "darkgrey")
-       		.style("fill", opts.background) // or none
-       		.style("stroke-width", 1);
+			.style("fill", opts.background) // or none
+			.style("stroke-width", 1);
 
 		var xytransform = pedcache.getposition(opts);  // cached position
 		var xtransform = xytransform[0];
@@ -1418,8 +1418,8 @@
 			ytransform = (-opts.symbol_size*2.5);
 		}
 		var ped = svg.append("g")
-				 .attr("class", "diagram")
-	             .attr("transform", "translate("+xtransform+"," + ytransform + ") scale("+zoom+")");
+			.attr("class", "diagram")
+			.attr("transform", "translate("+xtransform+"," + ytransform + ") scale("+zoom+")");
 
 		var top_level = $.map(opts.dataset, function(val, i){return 'top_level' in val && val.top_level ? val : null;});
 		var hidden_root = {
@@ -1437,7 +1437,7 @@
 		var tree_dimensions = ptree.get_tree_dimensions(opts);
 		if(opts.DEBUG)
 			console.log('opts.width='+svg_dimensions.width+' width='+tree_dimensions.width+
-					    ' opts.height='+svg_dimensions.height+' height='+tree_dimensions.height);
+				' opts.height='+svg_dimensions.height+' height='+tree_dimensions.height);
 
 		var treemap = d3.tree().separation(function(a, b) {
 			return a.parent === b.parent || a.data.hidden || b.data.hidden ? 1.2 : 2.2;
@@ -1458,12 +1458,12 @@
 		check_ptr_links(opts, ptrLinkNodes);   // check for crossing of partner lines
 
 		var node = ped.selectAll(".node")
-					  .data(nodes.descendants())
-					  .enter()
-					   	.append("g")
-					   	.attr("transform", function(d, i) {
-							return "translate(" + d.x + "," + d.y + ")";
-						});
+			.data(nodes.descendants())
+			.enter()
+			.append("g")
+			.attr("transform", function(d, i) {
+				return "translate(" + d.x + "," + d.y + ")";
+			});
 
 		// provide a border to the node
 		node.append("path")
@@ -1471,10 +1471,10 @@
 			.attr("shape-rendering", "geometricPrecision")
 			.attr("transform", function(d) {return d.data.sex == "U" && !(d.data.miscarriage || d.data.termination) ? "rotate(45)" : "";})
 			.attr("d", d3.symbol().size(function(d) { return (opts.symbol_size * opts.symbol_size) + 2;})
-					.type(function(d) {
-						if(d.data.miscarriage || d.data.termination)
-							return d3.symbolTriangle;
-						return d.data.sex == "F" ? d3.symbolCircle : d3.symbolSquare;}))
+				.type(function(d) {
+					if(d.data.miscarriage || d.data.termination)
+						return d3.symbolTriangle;
+					return d.data.sex == "F" ? d3.symbolCircle : d3.symbolSquare;}))
 			.style("stroke", function (d) {
 				return d.data.age && d.data.yob && !d.data.exclude ? "#303030" : "grey";
 			})
@@ -1491,10 +1491,10 @@
 			.attr("class", "node")
 			.attr("transform", function(d) {return d.data.sex == "U" && !(d.data.miscarriage || d.data.termination) ? "rotate(45)" : "";})
 			.attr("d", d3.symbol().size(function(d) {
-					if (d.data.hidden)
-						return opts.symbol_size * opts.symbol_size / 5;
-					return opts.symbol_size * opts.symbol_size;
-				})
+				if (d.data.hidden)
+					return opts.symbol_size * opts.symbol_size / 5;
+				return opts.symbol_size * opts.symbol_size;
+			})
 				.type(function(d) {
 					if(d.data.miscarriage || d.data.termination)
 						return d3.symbolTriangle;
@@ -1502,37 +1502,37 @@
 
 		// pie plots for disease colours
 		var pienode = node.selectAll("pienode")
-		   .data(function(d) {     		// set the disease data for the pie plot
-			   var ncancers = 0;
-			   var cancers = $.map(opts.diseases, function(val, i){
-				   if(prefixInObj(opts.diseases[i].type, d.data)) {ncancers++; return 1;} else return 0;
-			   });
-			   if(ncancers === 0) cancers = [1];
-			   return [$.map(cancers, function(val, i){
-				   return {'cancer': val, 'ncancers': ncancers, 'id': d.data.name,
-					   	   'sex': d.data.sex, 'proband': d.data.proband, 'hidden': d.data.hidden,
-					   	   'affected': d.data.affected,
-					   	   'exclude': d.data.exclude};})];
-		   })
-		   .enter()
-		    .append("g");
+			.data(function(d) {     		// set the disease data for the pie plot
+				var ncancers = 0;
+				var cancers = $.map(opts.diseases, function(val, i){
+					if(prefixInObj(opts.diseases[i].type, d.data)) {ncancers++; return 1;} else return 0;
+				});
+				if(ncancers === 0) cancers = [1];
+				return [$.map(cancers, function(val, i){
+					return {'cancer': val, 'ncancers': ncancers, 'id': d.data.name,
+						'sex': d.data.sex, 'proband': d.data.proband, 'hidden': d.data.hidden,
+						'affected': d.data.affected,
+						'exclude': d.data.exclude};})];
+			})
+			.enter()
+			.append("g");
 
 		pienode.selectAll("path")
-		    .data(d3.pie().value(function(d) {return d.cancer;}))
-		    .enter().append("path")
-		    	.attr("clip-path", function(d) {return "url(#"+d.data.id+")";}) // clip the rectangle
-			    .attr("class", "pienode")
-			    .attr("d", d3.arc().innerRadius(0).outerRadius(opts.symbol_size))
-			    .style("fill", function(d, i) {
-			    	if(d.data.exclude)
-			    		return 'lightgrey';
-			    	if(d.data.ncancers === 0) {
-			    		if(d.data.affected)
-			    			return 'darkgrey';
-				    	return opts.node_background;
-			    	}
-			    	return opts.diseases[i].colour;
-			    });
+			.data(d3.pie().value(function(d) {return d.cancer;}))
+			.enter().append("path")
+			.attr("clip-path", function(d) {return "url(#"+d.data.id+")";}) // clip the rectangle
+			.attr("class", "pienode")
+			.attr("d", d3.arc().innerRadius(0).outerRadius(opts.symbol_size))
+			.style("fill", function(d, i) {
+				if(d.data.exclude)
+					return 'lightgrey';
+				if(d.data.ncancers === 0) {
+					if(d.data.affected)
+						return 'darkgrey';
+					return opts.node_background;
+				}
+				return opts.diseases[i].colour;
+			});
 
 		// adopted in/out brackets
 		node.append("path")
@@ -1540,16 +1540,16 @@
 			.attr("d", function(d) { {
 				function get_bracket(dx, dy, indent) {
 					return 	"M" + (dx+indent) + "," + dy +
-							"L" + dx + " " + dy +
-							"L" + dx + " " + (dy+(opts.symbol_size *  1.28)) +
-							"L" + dx + " " + (dy+(opts.symbol_size *  1.28)) +
-							"L" + (dx+indent) + "," + (dy+(opts.symbol_size *  1.28))
+						"L" + dx + " " + dy +
+						"L" + dx + " " + (dy+(opts.symbol_size *  1.28)) +
+						"L" + dx + " " + (dy+(opts.symbol_size *  1.28)) +
+						"L" + (dx+indent) + "," + (dy+(opts.symbol_size *  1.28))
 				}
 				var dx = -(opts.symbol_size * 0.66);
 				var dy = -(opts.symbol_size * 0.64);
 				var indent = opts.symbol_size/4;
 				return get_bracket(dx, dy, indent)+get_bracket(-dx, dy, -indent);
-				}})
+			}})
 			.style("stroke", function (d) {
 				return d.data.age && d.data.yob && !d.data.exclude ? "#303030" : "grey";
 			})
@@ -1562,28 +1562,28 @@
 
 		// alive status = 0; dead status = 1
 		var status = node.append('line')
-		.filter(function (d) {return d.data.status == 1;})
-		    .style("stroke", "black")
-		    .attr("x1", function(d, i) {return -0.6*opts.symbol_size;})
-		    .attr("y1", function(d, i) {return 0.6*opts.symbol_size;})
-		    .attr("x2", function(d, i) {return 0.6*opts.symbol_size;})
-		    .attr("y2", function(d, i) {return -0.6*opts.symbol_size;});
+			.filter(function (d) {return d.data.status == 1;})
+			.style("stroke", "black")
+			.attr("x1", function(d, i) {return -0.6*opts.symbol_size;})
+			.attr("y1", function(d, i) {return 0.6*opts.symbol_size;})
+			.attr("x2", function(d, i) {return 0.6*opts.symbol_size;})
+			.attr("y2", function(d, i) {return -0.6*opts.symbol_size;});
 
 		// names of individuals
 		addLabel(opts, node, ".25em", -(0.4 * opts.symbol_size), -(0.1 * opts.symbol_size),
-				function(d) {
-					if(opts.DEBUG)
-						return ('display_name' in d.data ? d.data.display_name : d.data.name) + '  ' + d.data.id;
-					return 'display_name' in d.data ? d.data.display_name : '';});
+			function(d) {
+				if(opts.DEBUG)
+					return ('display_name' in d.data ? d.data.display_name : d.data.name) + '  ' + d.data.id;
+				return 'display_name' in d.data ? d.data.display_name : '';});
 
-/*		var warn = node.filter(function (d) {
-    		return (!d.data.age || !d.data.yob) && !d.data.hidden;
-		}).append("text")
-		.attr('font-family', 'FontAwesome')
-		.attr("x", ".25em")
-		.attr("y", -(0.4 * opts.symbol_size), -(0.2 * opts.symbol_size))
-		.html("\uf071");
-		warn.append("svg:title").text("incomplete");*/
+		/*		var warn = node.filter(function (d) {
+                    return (!d.data.age || !d.data.yob) && !d.data.hidden;
+                }).append("text")
+                .attr('font-family', 'FontAwesome')
+                .attr("x", ".25em")
+                .attr("y", -(0.4 * opts.symbol_size), -(0.2 * opts.symbol_size))
+                .html("\uf071");
+                warn.append("svg:title").text("incomplete");*/
 
 		var font_size = parseInt(getPx(opts)) + 4;
 		// display label defined in opts.labels e.g. alleles/genotype data
@@ -1619,20 +1619,20 @@
 		for(var i=0;i<opts.diseases.length; i++) {
 			var disease = opts.diseases[i].type;
 			addLabel(opts, node, ".25em", -(opts.symbol_size),
-					function(d) {
-						var y_offset = (d.y_offset ? d.y_offset+font_size: font_size*2.2);
-						for(var j=0;j<opts.diseases.length; j++) {
-							if(disease === opts.diseases[j].type)
-								break;
-							if(prefixInObj(opts.diseases[j].type, d.data))
-								y_offset += font_size-1;
-						}
-						return y_offset;
-					},
-					function(d) {
-						var dis = disease.replace('_', ' ').replace('cancer', 'ca.');
-						return disease+'_diagnosis_age' in d.data ? dis +": "+ d.data[disease+'_diagnosis_age'] : '';
-					}, 'indi_details');
+				function(d) {
+					var y_offset = (d.y_offset ? d.y_offset+font_size: font_size*2.2);
+					for(var j=0;j<opts.diseases.length; j++) {
+						if(disease === opts.diseases[j].type)
+							break;
+						if(prefixInObj(opts.diseases[j].type, d.data))
+							y_offset += font_size-1;
+					}
+					return y_offset;
+				},
+				function(d) {
+					var dis = disease.replace('_', ' ').replace('cancer', 'ca.');
+					return disease+'_diagnosis_age' in d.data ? dis +": "+ d.data[disease+'_diagnosis_age'] : '';
+				}, 'indi_details');
 		}
 
 		//
@@ -1641,182 +1641,182 @@
 		// links between partners
 		var clash_depth = {};
 		partners = ped.selectAll(".partner")
-		  	.data(ptrLinkNodes)
-		  	.enter()
-		  		.insert("path", "g")
-		  		.attr("fill", "none")
-		  		.attr("stroke", "#000")
-		  		.attr("shape-rendering", "auto")
-		  		.attr('d', function(d, i) {
-		  			var node1 = pedigree_util.getNodeByName(flattenNodes, d.mother.data.name);
-		  			var node2 = pedigree_util.getNodeByName(flattenNodes, d.father.data.name);
-		  			var consanguity = pedigree_util.consanguity(node1, node2, opts);
-		  			var divorced = (d.mother.data.divorced &&  d.mother.data.divorced === d.father.data.name);
+			.data(ptrLinkNodes)
+			.enter()
+			.insert("path", "g")
+			.attr("fill", "none")
+			.attr("stroke", "#000")
+			.attr("shape-rendering", "auto")
+			.attr('d', function(d, i) {
+				var node1 = pedigree_util.getNodeByName(flattenNodes, d.mother.data.name);
+				var node2 = pedigree_util.getNodeByName(flattenNodes, d.father.data.name);
+				var consanguity = pedigree_util.consanguity(node1, node2, opts);
+				var divorced = (d.mother.data.divorced &&  d.mother.data.divorced === d.father.data.name);
 
-		  			var x1 = (d.mother.x < d.father.x ? d.mother.x : d.father.x);
-	  				var x2 = (d.mother.x < d.father.x ? d.father.x : d.mother.x);
-	  				var dy1 = d.mother.y;
+				var x1 = (d.mother.x < d.father.x ? d.mother.x : d.father.x);
+				var x2 = (d.mother.x < d.father.x ? d.father.x : d.mother.x);
+				var dy1 = d.mother.y;
 
-	  				// identify clashes with other nodes at the same depth
-		  			var clash = ptree.check_ptr_link_clashes(opts, d);
-		  			var path = "";
-		  			if(clash) {
-		  				if(d.mother.depth in clash_depth)
-		  					clash_depth[d.mother.depth] += 4;
-		  				else
-		  					clash_depth[d.mother.depth] = 4;
+				// identify clashes with other nodes at the same depth
+				var clash = ptree.check_ptr_link_clashes(opts, d);
+				var path = "";
+				if(clash) {
+					if(d.mother.depth in clash_depth)
+						clash_depth[d.mother.depth] += 4;
+					else
+						clash_depth[d.mother.depth] = 4;
 
-		  				dy1 -= clash_depth[d.mother.depth];
-		  				var dx = clash_depth[d.mother.depth] + opts.symbol_size/2 + 2;
+					dy1 -= clash_depth[d.mother.depth];
+					var dx = clash_depth[d.mother.depth] + opts.symbol_size/2 + 2;
 
-		  				var parent_nodes = d.mother.data.parent_node;
-		  				var parent_node_name = parent_nodes[0];
-		  				for(var ii=0; ii<parent_nodes.length; ii++) {
-		  					if(parent_nodes[ii].father.name === d.father.data.name &&
-		  					   parent_nodes[ii].mother.name === d.mother.data.name)
-		  						 parent_node_name = parent_nodes[ii].name;
-		  				}
-		  				var parent_node = pedigree_util.getNodeByName(flattenNodes, parent_node_name);
-						parent_node.y = dy1; // adjust hgt of parent node
-		  				clash.sort(function (a,b) {return a - b;});
+					var parent_nodes = d.mother.data.parent_node;
+					var parent_node_name = parent_nodes[0];
+					for(var ii=0; ii<parent_nodes.length; ii++) {
+						if(parent_nodes[ii].father.name === d.father.data.name &&
+							parent_nodes[ii].mother.name === d.mother.data.name)
+							parent_node_name = parent_nodes[ii].name;
+					}
+					var parent_node = pedigree_util.getNodeByName(flattenNodes, parent_node_name);
+					parent_node.y = dy1; // adjust hgt of parent node
+					clash.sort(function (a,b) {return a - b;});
 
-		  				var dy2 = (dy1-opts.symbol_size/2-3);
-		  				// get path looping over node(s)
-		  				draw_path = function(clash, dx, dy1, dy2, parent_node, cshift) {
-			  				extend = function(i, l) {
-			  					if(i+1 < l)   //  && Math.abs(clash[i] - clash[i+1]) < (opts.symbol_size*1.25)
-			  						return extend(++i);
-			  					return i;
-			  				};
-		  					var path = "";
-			  				for(var j=0; j<clash.length; j++) {
-			  					var k = extend(j, clash.length);
-			  					var dx1 = clash[j] - dx - cshift;
-			  					var dx2 = clash[k] + dx + cshift;
-			  					if(parent_node.x > dx1 && parent_node.x < dx2)
-			  						parent_node.y = dy2;
+					var dy2 = (dy1-opts.symbol_size/2-3);
+					// get path looping over node(s)
+					draw_path = function(clash, dx, dy1, dy2, parent_node, cshift) {
+						extend = function(i, l) {
+							if(i+1 < l)   //  && Math.abs(clash[i] - clash[i+1]) < (opts.symbol_size*1.25)
+								return extend(++i);
+							return i;
+						};
+						var path = "";
+						for(var j=0; j<clash.length; j++) {
+							var k = extend(j, clash.length);
+							var dx1 = clash[j] - dx - cshift;
+							var dx2 = clash[k] + dx + cshift;
+							if(parent_node.x > dx1 && parent_node.x < dx2)
+								parent_node.y = dy2;
 
-		  						path += "L" + dx1 + "," +  (dy1 - cshift) +
-			  					        "L" + dx1 + "," +  (dy2 - cshift) +
-			  					        "L" + dx2 + "," +  (dy2 - cshift) +
-			  					        "L" + dx2 + "," +  (dy1 - cshift);
-		  						j = k;
-			  				}
-			  				return path;
-		  				}
-		  				path = draw_path(clash, dx, dy1, dy2, parent_node, 0);
-		  			}
+							path += "L" + dx1 + "," +  (dy1 - cshift) +
+								"L" + dx1 + "," +  (dy2 - cshift) +
+								"L" + dx2 + "," +  (dy2 - cshift) +
+								"L" + dx2 + "," +  (dy1 - cshift);
+							j = k;
+						}
+						return path;
+					}
+					path = draw_path(clash, dx, dy1, dy2, parent_node, 0);
+				}
 
-		  			var divorce_path = "";
-		  			if(divorced && !clash)
-		  				divorce_path = "M" + (x1+((x2-x1)*.66)+6) + "," + (dy1-6) +
-		  				               "L"+  (x1+((x2-x1)*.66)-6) + "," + (dy1+6) +
-		  				               "M" + (x1+((x2-x1)*.66)+10) + "," + (dy1-6) +
-		  				               "L"+  (x1+((x2-x1)*.66)-2)  + "," + (dy1+6);
-		  			if(consanguity) {  // consanguinous, draw double line between partners
-		  				dy1 = (d.mother.x < d.father.x ? d.mother.y : d.father.y);
-		  				dy2 = (d.mother.x < d.father.x ? d.father.y : d.mother.y);
+				var divorce_path = "";
+				if(divorced && !clash)
+					divorce_path = "M" + (x1+((x2-x1)*.66)+6) + "," + (dy1-6) +
+						"L"+  (x1+((x2-x1)*.66)-6) + "," + (dy1+6) +
+						"M" + (x1+((x2-x1)*.66)+10) + "," + (dy1-6) +
+						"L"+  (x1+((x2-x1)*.66)-2)  + "," + (dy1+6);
+				if(consanguity) {  // consanguinous, draw double line between partners
+					dy1 = (d.mother.x < d.father.x ? d.mother.y : d.father.y);
+					dy2 = (d.mother.x < d.father.x ? d.father.y : d.mother.y);
 
-		  				var cshift = 3;
-		  				if(Math.abs(dy1-dy2) > 0.1) {      // DIFFERENT LEVEL
-		  					return	"M" + x1 + "," + dy1 + "L" + x2 + "," + dy2 +
-	  				                "M" + x1 + "," + (dy1 - cshift) + "L" + x2 + "," + (dy2 - cshift);
-		  				} else {                           // SAME LEVEL
-			  				var path2 = (clash ? draw_path(clash, dx, dy1, dy2, parent_node, cshift) : "");
-			  				return	"M" + x1 + "," + dy1 + path + "L" + x2 + "," + dy1 +
-			  				        "M" + x1 + "," + (dy1 - cshift) + path2 + "L" + x2 + "," + (dy1 - cshift) + divorce_path;
-		  				}
-		  			}
-		  			return	"M" + x1 + "," + dy1 + path + "L" + x2 + "," + dy1 + divorce_path;
-		  		});
+					var cshift = 3;
+					if(Math.abs(dy1-dy2) > 0.1) {      // DIFFERENT LEVEL
+						return	"M" + x1 + "," + dy1 + "L" + x2 + "," + dy2 +
+							"M" + x1 + "," + (dy1 - cshift) + "L" + x2 + "," + (dy2 - cshift);
+					} else {                           // SAME LEVEL
+						var path2 = (clash ? draw_path(clash, dx, dy1, dy2, parent_node, cshift) : "");
+						return	"M" + x1 + "," + dy1 + path + "L" + x2 + "," + dy1 +
+							"M" + x1 + "," + (dy1 - cshift) + path2 + "L" + x2 + "," + (dy1 - cshift) + divorce_path;
+					}
+				}
+				return	"M" + x1 + "," + dy1 + path + "L" + x2 + "," + dy1 + divorce_path;
+			});
 
 		// links to children
 		var links = ped.selectAll(".link")
 			.data(root.links(nodes.descendants()))
 			.enter()
-				.filter(function (d) {
-					// filter unless debug is set
-					return (opts.DEBUG ||
-							(d.target.data.noparents === undefined && d.source.parent !== null && !d.target.data.hidden));
-				})
-				.insert("path", "g")
-				.attr("fill", "none")
-				.attr("stroke-width", function(d, i) {
-					if(d.target.data.noparents !== undefined || d.source.parent === null || d.target.data.hidden)
-						return 1;
-					return (opts.DEBUG ? 2 : 1);
-				})
-				.attr("stroke", function(d, i) {
-					if(d.target.data.noparents !== undefined || d.source.parent === null || d.target.data.hidden)
-						return 'pink';
-					return "#000";
-				})
-				.attr("stroke-dasharray", function(d, i) {
-					if(!d.target.data.adopted_in) return null;
-					var dash_len = Math.abs(d.source.y-((d.source.y + d.target.y) / 2));
-					var dash_array = [dash_len, 0, Math.abs(d.source.x-d.target.x), 0];
+			.filter(function (d) {
+				// filter unless debug is set
+				return (opts.DEBUG ||
+					(d.target.data.noparents === undefined && d.source.parent !== null && !d.target.data.hidden));
+			})
+			.insert("path", "g")
+			.attr("fill", "none")
+			.attr("stroke-width", function(d, i) {
+				if(d.target.data.noparents !== undefined || d.source.parent === null || d.target.data.hidden)
+					return 1;
+				return (opts.DEBUG ? 2 : 1);
+			})
+			.attr("stroke", function(d, i) {
+				if(d.target.data.noparents !== undefined || d.source.parent === null || d.target.data.hidden)
+					return 'pink';
+				return "#000";
+			})
+			.attr("stroke-dasharray", function(d, i) {
+				if(!d.target.data.adopted_in) return null;
+				var dash_len = Math.abs(d.source.y-((d.source.y + d.target.y) / 2));
+				var dash_array = [dash_len, 0, Math.abs(d.source.x-d.target.x), 0];
+				var twins = pedigree_util.getTwins(opts.dataset, d.target.data);
+				if(twins.length >= 1) dash_len = dash_len * 3;
+				for(var usedlen = 0; usedlen < dash_len; usedlen += 10)
+					$.merge(dash_array, [5, 5]);
+				return dash_array;
+			})
+			.attr("shape-rendering", function(d, i) {
+				if(d.target.data.mztwin || d.target.data.dztwin)
+					return "geometricPrecision";
+				return "auto";
+			})
+			.attr("d", function(d, i) {
+				if(d.target.data.mztwin || d.target.data.dztwin) {
+					// get twin position
 					var twins = pedigree_util.getTwins(opts.dataset, d.target.data);
-					if(twins.length >= 1) dash_len = dash_len * 3;
-					for(var usedlen = 0; usedlen < dash_len; usedlen += 10)
-						$.merge(dash_array, [5, 5]);
-					return dash_array;
-				})
-				.attr("shape-rendering", function(d, i) {
-					if(d.target.data.mztwin || d.target.data.dztwin)
-						return "geometricPrecision";
-					return "auto";
-				})
-				.attr("d", function(d, i) {
-					if(d.target.data.mztwin || d.target.data.dztwin) {
-						// get twin position
-						var twins = pedigree_util.getTwins(opts.dataset, d.target.data);
-						if(twins.length >= 1) {
-							var twinx = 0;
-							var xmin = d.target.x;
-							var xmax = d.target.x;
-							for(var t=0; t<twins.length; t++) {
-								var thisx = pedigree_util.getNodeByName(flattenNodes, twins[t].name).x;
-								if(xmin > thisx) xmin = thisx;
-								if(xmax < thisx) xmax = thisx;
-								twinx += thisx;
-							}
-
-							var xmid = ((d.target.x + twinx) / (twins.length+1));
-							var ymid = ((d.source.y + d.target.y) / 2);
-
-							var xhbar = "";
-							if(xmin === d.target.x && d.target.data.mztwin) {
-								// horizontal bar for mztwins
-								var xx = (xmid + d.target.x)/2;
-								var yy = (ymid + (d.target.y-opts.symbol_size/2))/2;
-								xhbar = "M" + xx + "," + yy +
-								     	"L" + (xmid + (xmid-xx)) + " " + yy;
-							}
-
-							return "M" + (d.source.x) + "," + (d.source.y ) +
-						           "V" + ymid +
-						           "H" + xmid +
-						           "L" + (d.target.x) + " " + (d.target.y-opts.symbol_size/2) +
-						           xhbar;
+					if(twins.length >= 1) {
+						var twinx = 0;
+						var xmin = d.target.x;
+						var xmax = d.target.x;
+						for(var t=0; t<twins.length; t++) {
+							var thisx = pedigree_util.getNodeByName(flattenNodes, twins[t].name).x;
+							if(xmin > thisx) xmin = thisx;
+							if(xmax < thisx) xmax = thisx;
+							twinx += thisx;
 						}
-					}
 
-					if(d.source.data.mother) {   // check parents depth to see if they are at the same level in the tree
-						var ma = pedigree_util.getNodeByName(flattenNodes, d.source.data.mother.name);
-						var pa = pedigree_util.getNodeByName(flattenNodes, d.source.data.father.name);
+						var xmid = ((d.target.x + twinx) / (twins.length+1));
+						var ymid = ((d.source.y + d.target.y) / 2);
 
-						if(ma.depth !== pa.depth) {
-							return "M" + (d.source.x) + "," + ((ma.y + pa.y) / 2) +
-							       "H" + (d.target.x) +
-						           "V" + (d.target.y);
+						var xhbar = "";
+						if(xmin === d.target.x && d.target.data.mztwin) {
+							// horizontal bar for mztwins
+							var xx = (xmid + d.target.x)/2;
+							var yy = (ymid + (d.target.y-opts.symbol_size/2))/2;
+							xhbar = "M" + xx + "," + yy +
+								"L" + (xmid + (xmid-xx)) + " " + yy;
 						}
-					}
 
-					return "M" + (d.source.x) + "," + (d.source.y ) +
-					       "V" + ((d.source.y + d.target.y) / 2) +
-					       "H" + (d.target.x) +
-					       "V" + (d.target.y);
-				});
+						return "M" + (d.source.x) + "," + (d.source.y ) +
+							"V" + ymid +
+							"H" + xmid +
+							"L" + (d.target.x) + " " + (d.target.y-opts.symbol_size/2) +
+							xhbar;
+					}
+				}
+
+				if(d.source.data.mother) {   // check parents depth to see if they are at the same level in the tree
+					var ma = pedigree_util.getNodeByName(flattenNodes, d.source.data.mother.name);
+					var pa = pedigree_util.getNodeByName(flattenNodes, d.source.data.father.name);
+
+					if(ma.depth !== pa.depth) {
+						return "M" + (d.source.x) + "," + ((ma.y + pa.y) / 2) +
+							"H" + (d.target.x) +
+							"V" + (d.target.y);
+					}
+				}
+
+				return "M" + (d.source.x) + "," + (d.source.y ) +
+					"V" + ((d.source.y + d.target.y) / 2) +
+					"H" + (d.target.x) +
+					"V" + (d.target.y);
+			});
 
 		// draw proband arrow
 		var probandIdx  = pedigree_util.getProbandIndex(opts.dataset);
@@ -1824,29 +1824,29 @@
 			var probandNode = pedigree_util.getNodeByName(flattenNodes, opts.dataset[probandIdx].name);
 
 			ped.append("svg:defs").append("svg:marker")    // arrow head
-			    .attr("id", "triangle")
-			    .attr("refX", 6)
-			    .attr("refY", 6)
-			    .attr("markerWidth", 20)
-			    .attr("markerHeight", 20)
-			    .attr("orient", "auto")
-			    .append("path")
-			    .attr("d", "M 0 0 12 6 0 12 3 6")
-			    .style("fill", "black");
+				.attr("id", "triangle")
+				.attr("refX", 6)
+				.attr("refY", 6)
+				.attr("markerWidth", 20)
+				.attr("markerHeight", 20)
+				.attr("orient", "auto")
+				.append("path")
+				.attr("d", "M 0 0 12 6 0 12 3 6")
+				.style("fill", "black");
 
 			ped.append("line")
-		        .attr("x1", probandNode.x-opts.symbol_size)
-		        .attr("y1", probandNode.y+opts.symbol_size)
-		        .attr("x2", probandNode.x-opts.symbol_size/2)
-		        .attr("y2", probandNode.y+opts.symbol_size/2)
-		        .attr("stroke-width", 1)
-		        .attr("stroke", "black")
-		        .attr("marker-end", "url(#triangle)");
+				.attr("x1", probandNode.x-opts.symbol_size)
+				.attr("y1", probandNode.y+opts.symbol_size)
+				.attr("x2", probandNode.x-opts.symbol_size/2)
+				.attr("y2", probandNode.y+opts.symbol_size/2)
+				.attr("stroke-width", 1)
+				.attr("stroke", "black")
+				.attr("marker-end", "url(#triangle)");
 		}
 		// drag and zoom
 		zoom = d3.zoom()
-		  .scaleExtent([opts.zoomIn, opts.zoomOut])
-		  .on('zoom', zoomFn);
+			.scaleExtent([opts.zoomIn, opts.zoomOut])
+			.on('zoom', zoomFn);
 
 		function zoomFn() {
 			var t = d3.event.transform;
@@ -1871,7 +1871,7 @@
 				if(opts.DEBUG)
 					console.log('CALLING CONFIGURED VALIDATION FUNCTION');
 				return opts.validate.call(this, opts);;
-		    }
+			}
 
 			function create_err(err) {
 				console.error(err);
@@ -1898,16 +1898,16 @@
 						var fidx = pedigree_util.getIdxByName(opts.dataset, father);
 						if(midx === -1)
 							throw create_err('The mother (IndivID: '+mother+') of family member '+
-									         display_name+' is missing from the pedigree.');
+								display_name+' is missing from the pedigree.');
 						if(fidx === -1)
 							throw create_err('The father (IndivID: '+father+') of family member '+
-									         display_name+' is missing from the pedigree.');
+								display_name+' is missing from the pedigree.');
 						if(opts.dataset[midx].sex !== "F")
 							throw create_err("The mother of family member "+display_name+
-									" is not specified as female. All mothers in the pedigree must have sex specified as 'F'.");
+								" is not specified as female. All mothers in the pedigree must have sex specified as 'F'.");
 						if(opts.dataset[fidx].sex !== "M")
 							throw create_err("The father of family member "+display_name+
-									" is not specified as male. All fathers in the pedigree must have sex specified as 'M'.");
+								" is not specified as male. All fathers in the pedigree must have sex specified as 'M'.");
 					}
 				}
 				if(!opts.dataset[p].name)
@@ -1936,10 +1936,10 @@
 		var found = false;
 		if(obj)
 			$.each(obj, function(k, n){
-			    if(k.indexOf(prefix+"_") === 0 || k === prefix) {
-			    	found = true;
-			    	return found;
-			    }
+				if(k.indexOf(prefix+"_") === 0 || k === prefix) {
+					found = true;
+					return found;
+				}
 			});
 		return found;
 	}
@@ -1954,40 +1954,40 @@
 			}
 			target = dataset[0];
 		}
-        var connected = [target.name];
-        var change = true;
-        var ii = 0;
-        while(change && ii < 200) {
-        	ii++;
-        	var nconnect = connected.length;
-            $.each(dataset, function( idx, p ) {
-            	if($.inArray( p.name, connected ) != -1) {
-            		// check if this person or a partner has a parent
-            		var ptrs = get_partners(dataset, p);
-            		var has_parent = (p.name === target.name || !p.noparents);
-            		for(var i=0; i<ptrs.length; i++){
-            			if(!pedigree_util.getNodeByName(dataset, ptrs[i]).noparents)
-            				has_parent = true;
-            		}
+		var connected = [target.name];
+		var change = true;
+		var ii = 0;
+		while(change && ii < 200) {
+			ii++;
+			var nconnect = connected.length;
+			$.each(dataset, function( idx, p ) {
+				if($.inArray( p.name, connected ) != -1) {
+					// check if this person or a partner has a parent
+					var ptrs = get_partners(dataset, p);
+					var has_parent = (p.name === target.name || !p.noparents);
+					for(var i=0; i<ptrs.length; i++){
+						if(!pedigree_util.getNodeByName(dataset, ptrs[i]).noparents)
+							has_parent = true;
+					}
 
-            		if(has_parent){
-	            		if(p.mother && $.inArray( p.mother, connected ) == -1)
-	            			connected.push(p.mother);
-	            		if(p.father && $.inArray( p.father, connected ) == -1)
-	            			connected.push(p.father);
-            		}
-            	} else if( !p.noparents &&
-            			  ((p.mother && $.inArray( p.mother, connected ) != -1) ||
-            			   (p.father && $.inArray( p.father, connected ) != -1))){
-            		connected.push(p.name);
-            	}
-        		// include any children
-            	include_children(connected, p, dataset);
-            });
-            change = (nconnect != connected.length);
-        }
-        var names = $.map(dataset, function(val, i){return val.name;});
-        return $.map(names, function(name, i){return $.inArray(name, connected) == -1 ? name : null;});
+					if(has_parent){
+						if(p.mother && $.inArray( p.mother, connected ) == -1)
+							connected.push(p.mother);
+						if(p.father && $.inArray( p.father, connected ) == -1)
+							connected.push(p.father);
+					}
+				} else if( !p.noparents &&
+					((p.mother && $.inArray( p.mother, connected ) != -1) ||
+						(p.father && $.inArray( p.father, connected ) != -1))){
+					connected.push(p.name);
+				}
+				// include any children
+				include_children(connected, p, dataset);
+			});
+			change = (nconnect != connected.length);
+		}
+		var names = $.map(dataset, function(val, i){return val.name;});
+		return $.map(names, function(name, i){return $.inArray(name, connected) == -1 ? name : null;});
 	};
 
 	function include_children(connected, p, dataset) {
@@ -1995,18 +1995,18 @@
 			return;
 		combineArrays(connected, get_partners(dataset, p));
 		var children = pedigree_util.getAllChildren(dataset, p);
-    	$.each(children, function( child_idx, child ) {
-    		if($.inArray( child.name, connected ) == -1) {
-    			connected.push(child.name);
-    			combineArrays(connected, get_partners(dataset, child));
-    		}
-    	});
+		$.each(children, function( child_idx, child ) {
+			if($.inArray( child.name, connected ) == -1) {
+				connected.push(child.name);
+				combineArrays(connected, get_partners(dataset, child));
+			}
+		});
 	}
 
 	// combine arrays ignoring duplicates
 	function combineArrays(arr1, arr2) {
-	    for(var i=0; i<arr2.length; i++)
-	    	if($.inArray( arr2[i], arr1 ) == -1) arr1.push(arr2[i]);
+		for(var i=0; i<arr2.length; i++)
+			if($.inArray( arr2[i], arr1 ) == -1) arr1.push(arr2[i]);
 	}
 
 	// check for crossing of partner lines
@@ -2038,17 +2038,17 @@
 		var dy = mother.y;
 
 		// identify clashes with other nodes at the same depth
-  		var clash = $.map(flattenNodes, function(bnode, i){
-  			return !bnode.data.hidden &&
-  				    bnode.data.name !== mother.data.name &&  bnode.data.name !== father.data.name &&
-  				    bnode.y == dy && bnode.x > x1 && bnode.x < x2 ? bnode.x : null;
-  		});
-  		return clash.length > 0 ? clash : null;
+		var clash = $.map(flattenNodes, function(bnode, i){
+			return !bnode.data.hidden &&
+			bnode.data.name !== mother.data.name &&  bnode.data.name !== father.data.name &&
+			bnode.y == dy && bnode.x > x1 && bnode.x < x2 ? bnode.x : null;
+		});
+		return clash.length > 0 ? clash : null;
 	};
 
 	function get_svg_dimensions(opts) {
-        return {'width' : (pbuttons.is_fullscreen()? window.innerWidth  : opts.width),
-        	    'height': (pbuttons.is_fullscreen()? window.innerHeight : opts.height)};
+		return {'width' : (pbuttons.is_fullscreen()? window.innerWidth  : opts.width),
+			'height': (pbuttons.is_fullscreen()? window.innerHeight : opts.height)};
 	}
 
 	ptree.get_tree_dimensions = function(opts) {
@@ -2073,9 +2073,9 @@
 
 		var max_depth = Object.keys(generation).length*opts.symbol_size*3.5;
 		var tree_width =  (svg_dimensions.width - opts.symbol_size > maxscore*opts.symbol_size*1.65 ?
-				           svg_dimensions.width - opts.symbol_size : maxscore*opts.symbol_size*1.65);
+			svg_dimensions.width - opts.symbol_size : maxscore*opts.symbol_size*1.65);
 		var tree_height = (svg_dimensions.height - opts.symbol_size > max_depth ?
-		      		       svg_dimensions.height - opts.symbol_size : max_depth);
+			svg_dimensions.height - opts.symbol_size : max_depth);
 		return {'width': tree_width, 'height': tree_height};
 	};
 
@@ -2102,26 +2102,26 @@
 		}
 
 		var top_level = [];
-        var top_level_seen = [];
-        for(i=0;i<dataset.length;i++) {
-        	var node = dataset[i];
-        	if('top_level' in node && $.inArray(node.name, top_level_seen) == -1){
-        		top_level_seen.push(node.name);
-        		top_level.push(node);
-        		var ptrs = get_partners(dataset, node);
-        		for(var j=0; j<ptrs.length; j++){
-        			if($.inArray(ptrs[j], top_level_seen) == -1) {
-	        			top_level_seen.push(ptrs[j]);
-	        			top_level.push(pedigree_util.getNodeByName(dataset, ptrs[j]));
-        			}
-        		}
-        	}
-        }
+		var top_level_seen = [];
+		for(i=0;i<dataset.length;i++) {
+			var node = dataset[i];
+			if('top_level' in node && $.inArray(node.name, top_level_seen) == -1){
+				top_level_seen.push(node.name);
+				top_level.push(node);
+				var ptrs = get_partners(dataset, node);
+				for(var j=0; j<ptrs.length; j++){
+					if($.inArray(ptrs[j], top_level_seen) == -1) {
+						top_level_seen.push(ptrs[j]);
+						top_level.push(pedigree_util.getNodeByName(dataset, ptrs[j]));
+					}
+				}
+			}
+		}
 
-        var newdataset = $.map(dataset, function(val, i){return 'top_level' in val && val.top_level ? null : val;});
-        for (i = top_level.length; i > 0; --i)
-        	newdataset.unshift(top_level[i-1]);
-        return newdataset;
+		var newdataset = $.map(dataset, function(val, i){return 'top_level' in val && val.top_level ? null : val;});
+		for (i = top_level.length; i > 0; --i)
+			newdataset.unshift(top_level[i-1]);
+		return newdataset;
 	}
 
 	// get height in pixels
@@ -2141,17 +2141,17 @@
 	// Add label
 	function addLabel(opts, node, size, fx, fy, ftext, class_label) {
 		node.filter(function (d) {
-    		return d.data.hidden && !opts.DEBUG ? false : true;
+			return d.data.hidden && !opts.DEBUG ? false : true;
 		}).append("text")
-		.attr("class", class_label + ' ped_label' || "ped_label")
-		.attr("x", fx)
-		.attr("y", fy)
-		//.attr("dy", size)
-		.attr("font-family", opts.font_family)
-		.attr("font-size", opts.font_size)
-		.attr("font-weight", opts.font_weight)
-		.text(ftext);
-    }
+			.attr("class", class_label + ' ped_label' || "ped_label")
+			.attr("x", fx)
+			.attr("y", fy)
+			//.attr("dy", size)
+			.attr("font-family", opts.font_family)
+			.attr("font-size", opts.font_size)
+			.attr("font-weight", opts.font_weight)
+			.text(ftext);
+	}
 
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
@@ -2214,8 +2214,8 @@
 		var newchildren = [];
 		for (var i = 0; i < nchild; i++) {
 			var child = {"name": ptree.makeid(4), "sex": sex,
-					     "mother": (node.sex === 'F' ? node.name : ptr_name),
-				         "father": (node.sex === 'F' ? ptr_name : node.name)};
+				"mother": (node.sex === 'F' ? node.name : ptr_name),
+				"father": (node.sex === 'F' ? ptr_name : node.name)};
 			dataset.splice(idx, 0, child);
 
 			if(twin_type)
@@ -2290,7 +2290,7 @@
 			var d2 = dataset[i];
 			if(d2[twin_type] && d1[twin_type] == d2[twin_type] && d2.name !== d1.name) {
 				if(twin_type === "mztwin")
-				  d2.sex = d1.sex;
+					d2.sex = d1.sex;
 				if(d1.yob)
 					d2.yob = d1.yob;
 				if(d1.age && (d1.status == 0 || !d1.status))
@@ -2470,7 +2470,7 @@
 			for(i=0; i<node.parent_node.length; i++){
 				var parent = node.parent_node[i];
 				var ps = [pedigree_util.getNodeByName(dataset, parent.mother.name),
-					      pedigree_util.getNodeByName(dataset, parent.father.name)];
+					pedigree_util.getNodeByName(dataset, parent.father.name)];
 				// delete parents
 				for(j=0; j<ps.length; j++) {
 					if(ps[j].name === node.name || ps[j].noparents !== undefined || ps[j].top_level) {
@@ -2557,11 +2557,11 @@
 	};
 
 	ptree.makeid = function(len) {
-	    var text = "";
-	    var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-	    for( var i=0; i < len; i++ )
-	        text += possible.charAt(Math.floor(Math.random() * possible.length));
-	    return text;
+		var text = "";
+		var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+		for( var i=0; i < len; i++ )
+			text += possible.charAt(Math.floor(Math.random() * possible.length));
+		return text;
 	};
 
 }(window.ptree = window.ptree || {}, jQuery));
@@ -2571,53 +2571,53 @@
 (function(pedigree_form, $, undefined) {
 
 	$("#select_all_gene_tests").on('change', function (e) {
-	    if(this.value === "S") {
-	    	// select all mutation search to be negative
-	    	$("#gene_test").find("select[name$='_gene_test']").val("S").change();
+		if(this.value === "S") {
+			// select all mutation search to be negative
+			$("#gene_test").find("select[name$='_gene_test']").val("S").change();
 			$("#gene_test").find("select[name$='_gene_test_result']").val("N").change();
-	    } else if(this.value === "T") {
-	    	// select all direct gene tests to be negative
-	    	$("#gene_test").find("select[name$='_gene_test']").val("T").change();
+		} else if(this.value === "T") {
+			// select all direct gene tests to be negative
+			$("#gene_test").find("select[name$='_gene_test']").val("T").change();
 			$("#gene_test").find("select[name$='_gene_test_result']").val("N").change();
-	    } else if(this.value === "N") {
-	    	// select all gene tests to be negative
-	    	$("#gene_test").find("select[name$='_gene_test_result']").val("N").change();
-	    } else if(this.value === "reset") {
-	    	$("#gene_test").find("select[name$='_gene_test']").val("-").change();
-	    	$("#gene_test").find("select[name$='_gene_test_result']").val("-").change();
-	    }
+		} else if(this.value === "N") {
+			// select all gene tests to be negative
+			$("#gene_test").find("select[name$='_gene_test_result']").val("N").change();
+		} else if(this.value === "reset") {
+			$("#gene_test").find("select[name$='_gene_test']").val("-").change();
+			$("#gene_test").find("select[name$='_gene_test_result']").val("-").change();
+		}
 	});
 
 	$('#acc_FamHist_div').on('click', '#id_proband, #id_exclude', function(e) {
 		var name = $('#id_name').val();
 		if($(this).attr("id") === 'id_proband' && $(this).is(':checked')) {
 			var msg = "You are about to switch the index family member. Risk factor information (e.g. BMI "+
-			          "etc) will be cleared for the current index. Ensure you have saved the pedigree file "+
-			          "before continuing.";
+				"etc) will be cleared for the current index. Ensure you have saved the pedigree file "+
+				"before continuing.";
 
 			$('<div id="msgDialog">'+msg+'</div>').dialog({
-	    		title: "WARNING - save before continuing",
-	    		width: 350,
-	    		buttons: {
-		        	"Continue": function () {
-		                $(this).dialog('close');
-		                var dataset = pedcache.current(opts);
-		                opts.dataset = ptree.copy_dataset(dataset);
-		                pedigree_util.setProband(opts.dataset, name, true);
-		                ptree.rebuild(opts);
-		                reset_n_sync(opts);
-		                $('#id_proband').prop("disabled", true);
-		            },
-		            "Cancel": function () {
-		                $(this).dialog('close');
-		                $("#id_proband").prop('checked', false);
-		                $('#id_proband').prop("disabled", false);
-		            }
-	    		}
+				title: "WARNING - save before continuing",
+				width: 350,
+				buttons: {
+					"Continue": function () {
+						$(this).dialog('close');
+						var dataset = pedcache.current(opts);
+						opts.dataset = ptree.copy_dataset(dataset);
+						pedigree_util.setProband(opts.dataset, name, true);
+						ptree.rebuild(opts);
+						reset_n_sync(opts);
+						$('#id_proband').prop("disabled", true);
+					},
+					"Cancel": function () {
+						$(this).dialog('close');
+						$("#id_proband").prop('checked', false);
+						$('#id_proband').prop("disabled", false);
+					}
+				}
 			});
 		} else if($(this).attr("id") === 'id_exclude') {
 			var dataset = pedcache.current(opts);
-            opts.dataset = ptree.copy_dataset(dataset);
+			opts.dataset = ptree.copy_dataset(dataset);
 			var idx = pedigree_util.getIdxByName(opts.dataset, name);
 			if($(this).is(':checked'))
 				opts.dataset[idx].exclude = true;
@@ -2672,10 +2672,10 @@
 		} catch(err) {
 			console.warn(err);
 		}
-    })
+	})
 
-    // update status field and age label - 0 = alive, 1 = dead
-    pedigree_form.updateStatus = function(status) {
+	// update status field and age label - 0 = alive, 1 = dead
+	pedigree_form.updateStatus = function(status) {
 		$('#age_yob_lock').removeClass('fa-lock fa-unlock-alt');
 		(status == 1 ? $('#age_yob_lock').addClass('fa-unlock-alt') : $('#age_yob_lock').addClass('fa-lock'));
 		$('#id_age_'+status).removeClass("hidden");
@@ -2715,11 +2715,11 @@
 			$('#id_exclude').prop('checked', false);
 		}
 
-/*		if('ashkenazi' in node) {
-			$('#id_ashkenazi').prop('checked', (node.proband == 1 ? true: false));
-		} else {
-			$('#id_ashkenazi').prop('checked', false);
-		}*/
+		/*		if('ashkenazi' in node) {
+                    $('#id_ashkenazi').prop('checked', (node.proband == 1 ? true: false));
+                } else {
+                    $('#id_ashkenazi').prop('checked', false);
+                }*/
 
 		// year of birth
 		if('yob' in node) {
@@ -2739,7 +2739,7 @@
 		// disable pathology for male relatives (as not used by model)
 		// and if no breast cancer age of diagnosis
 		$("select[id$='_bc_pathology']").prop("disabled",
-				(node.sex === 'M' || (node.sex === 'F' && !('breast_cancer_diagnosis_age' in node)) ? true : false));
+			(node.sex === 'M' || (node.sex === 'F' && !('breast_cancer_diagnosis_age' in node)) ? true : false));
 
 		// approximate diagnosis age
 		$('#id_approx').prop('checked', (node.approx_diagnosis_age ? true: false));
@@ -2794,7 +2794,7 @@
 		ptree.rebuild(opts);
 	}
 
-    pedigree_form.save = function(opts) {
+	pedigree_form.save = function(opts) {
 		var dataset = pedcache.current(opts);
 		var name = $('#id_name').val();
 		var newdataset = ptree.copy_dataset(dataset);
@@ -2859,7 +2859,7 @@
 			} else {
 				delete person[name];
 			}
-        });
+		});
 
 		// cancer checkboxes
 		$('#person_details input[type="checkbox"][name$="cancer"],input[type="checkbox"][name$="cancer2"]').each(function() {
@@ -2897,9 +2897,9 @@
 		ptree.syncTwins(newdataset, person);
 		opts.dataset = newdataset;
 		ptree.rebuild(opts);
-    };
+	};
 
-    pedigree_form.update_diagnosis_age_widget = function() {
+	pedigree_form.update_diagnosis_age_widget = function() {
 		if($("#id_approx").is(':checked')) {
 			$("[id$='_diagnosis_age_0']").each(function( index ) {
 				if($(this).val() !== '') {
@@ -2921,10 +2921,10 @@
 			$("[id$='_diagnosis_age_0']").show();
 			$("[id$='_diagnosis_age_1']").hide();
 		}
-    };
+	};
 
-    // males should not have ovarian cancer and females should not have prostate cancer
-    function update_cancer_by_sex(node) {
+	// males should not have ovarian cancer and females should not have prostate cancer
+	function update_cancer_by_sex(node) {
 		$('#cancer .row').show();
 		if(node.sex === 'M') {
 			delete node.ovarian_cancer_diagnosis_age;
@@ -2935,13 +2935,13 @@
 			$("[id^='id_prostate_cancer_diagnosis_age']").closest('.row').hide();
 			$("[id^='id_breast_cancer2_diagnosis_age']").prop('disabled', false);
 		}
-    }
+	}
 
-    // round to 5, 15, 25, 35 ....
-    function round5(x1) {
-    	var x2 = (Math.round((x1-1) / 10) * 10);
-    	return (x1 < x2 ? x2 - 5 : x2 + 5);
-    }
+	// round to 5, 15, 25, 35 ....
+	function round5(x1) {
+		var x2 = (Math.round((x1-1) / 10) * 10);
+		return (x1 < x2 ? x2 - 5 : x2 + 5);
+	}
 
 }(window.pedigree_form = window.pedigree_form || {}, jQuery));
 
@@ -2951,20 +2951,20 @@
 
 	pbuttons.add = function(options) {
 		var opts = $.extend({
-            // defaults
+			// defaults
 			btn_target: 'pedigree_history'
-        }, options );
+		}, options );
 
 		var btns = [{"fa": "fa-undo", "title": "undo"},
-					{"fa": "fa-repeat", "title": "redo"},
-					{"fa": "fa-refresh", "title": "reset"},
-					{"fa": "fa-arrows-alt", "title": "fullscreen"}];
+			{"fa": "fa-repeat", "title": "redo"},
+			{"fa": "fa-refresh", "title": "reset"},
+			{"fa": "fa-arrows-alt", "title": "fullscreen"}];
 		var lis = "";
 		for(var i=0; i<btns.length; i++) {
 			lis += '<li">';
 			lis += '&nbsp;<i class="fa fa-lg ' + btns[i].fa + '" ' +
-			               (btns[i].fa == "fa-arrows-alt" ? 'id="fullscreen" ' : '') +
-			               ' aria-hidden="true" title="'+ btns[i].title +'"></i>';
+				(btns[i].fa == "fa-arrows-alt" ? 'id="fullscreen" ' : '') +
+				' aria-hidden="true" title="'+ btns[i].title +'"></i>';
 			lis += '</li>';
 		}
 		$( "#"+opts.btn_target ).append(lis);
@@ -2977,26 +2977,26 @@
 
 	function click(opts) {
 		// fullscreen
-	    $(document).on('webkitfullscreenchange mozfullscreenchange fullscreenchange MSFullscreenChange', function(e)  {
+		$(document).on('webkitfullscreenchange mozfullscreenchange fullscreenchange MSFullscreenChange', function(e)  {
 			var local_dataset = pedcache.current(opts);
-	    	if (local_dataset !== undefined && local_dataset !== null) {
-	    		opts.dataset = local_dataset;
-	    	}
+			if (local_dataset !== undefined && local_dataset !== null) {
+				opts.dataset = local_dataset;
+			}
 			ptree.rebuild(opts);
-	    });
+		});
 
 		$('#fullscreen').on('click', function(e) {
 			if (!document.mozFullScreen && !document.webkitFullScreen) {
 				var target = $("#"+opts.targetDiv)[0];
 				if(target.mozRequestFullScreen)
 					target.mozRequestFullScreen();
-			    else
-			    	target.webkitRequestFullScreen(Element.ALLOW_KEYBOARD_INPUT);
+				else
+					target.webkitRequestFullScreen(Element.ALLOW_KEYBOARD_INPUT);
 			} else {
 				if(document.mozCancelFullScreen)
-			        document.mozCancelFullScreen();
-			    else
-			    	document.webkitCancelFullScreen();
+					document.mozCancelFullScreen();
+				else
+					document.webkitCancelFullScreen();
 			}
 		});
 
@@ -3023,13 +3023,13 @@
 					modal: true,
 					buttons: {
 						Continue: function() {
-					    	pbuttons.reset(opts, opts.keep_proband_on_reset);
-					    	$(this).dialog( "close" );
+							pbuttons.reset(opts, opts.keep_proband_on_reset);
+							$(this).dialog( "close" );
 						},
 						Cancel: function() {
 							$(this).dialog( "close" );
 							return;
-					    }
+						}
 					}
 				});
 			}
@@ -3061,24 +3061,24 @@
 
 		var selected = $("input[name='default_fam']:checked");
 		if(selected.length > 0 && selected.val() == 'extended2') {    // secondary relatives
-        	opts.dataset = [
-        		{"name":"wZA","sex":"M","top_level":true,"status":"0","display_name":"paternal grandfather"},
-        		{"name":"MAk","sex":"F","top_level":true,"status":"0","display_name":"paternal grandmother"},
-        		{"name":"zwB","sex":"M","top_level":true,"status":"0","display_name":"maternal grandfather"},
-        		{"name":"dOH","sex":"F","top_level":true,"status":"0","display_name":"maternal grandmother"},
-        		{"name":"MKg","sex":"F","mother":"MAk","father":"wZA","status":"0","display_name":"paternal aunt"},
-        		{"name":"xsm","sex":"M","mother":"MAk","father":"wZA","status":"0","display_name":"paternal uncle"},
-        		{"name":"m21","sex":"M","mother":"MAk","father":"wZA","status":"0","display_name":"father"},
-        		{"name":"f21","sex":"F","mother":"dOH","father":"zwB","status":"0","display_name":"mother"},
-        		{"name":"aOH","sex":"F","mother":"f21","father":"m21","status":"0","display_name":"sister"},
-        		{"name":"Vha","sex":"M","mother":"f21","father":"m21","status":"0","display_name":"brother"},
-        		{"name":"Spj","sex":"M","mother":"f21","father":"m21","noparents":true,"status":"0","display_name":"partner"},
-        		proband,
-        		//{"name":"ch1","sex":"F","mother":"f21","father":"m21","proband":true,"status":"0","display_name":"me"},
-        		{"name":"zhk","sex":"F","mother":"ch1","father":"Spj","status":"0","display_name":"daughter"},
-        		{"name":"Knx","display_name":"son","sex":"M","mother":"ch1","father":"Spj","status":"0"},
-        		{"name":"uuc","display_name":"maternal aunt","sex":"F","mother":"dOH","father":"zwB","status":"0"},
-        		{"name":"xIw","display_name":"maternal uncle","sex":"M","mother":"dOH","father":"zwB","status":"0"}];
+			opts.dataset = [
+				{"name":"wZA","sex":"M","top_level":true,"status":"0","display_name":"paternal grandfather"},
+				{"name":"MAk","sex":"F","top_level":true,"status":"0","display_name":"paternal grandmother"},
+				{"name":"zwB","sex":"M","top_level":true,"status":"0","display_name":"maternal grandfather"},
+				{"name":"dOH","sex":"F","top_level":true,"status":"0","display_name":"maternal grandmother"},
+				{"name":"MKg","sex":"F","mother":"MAk","father":"wZA","status":"0","display_name":"paternal aunt"},
+				{"name":"xsm","sex":"M","mother":"MAk","father":"wZA","status":"0","display_name":"paternal uncle"},
+				{"name":"m21","sex":"M","mother":"MAk","father":"wZA","status":"0","display_name":"father"},
+				{"name":"f21","sex":"F","mother":"dOH","father":"zwB","status":"0","display_name":"mother"},
+				{"name":"aOH","sex":"F","mother":"f21","father":"m21","status":"0","display_name":"sister"},
+				{"name":"Vha","sex":"M","mother":"f21","father":"m21","status":"0","display_name":"brother"},
+				{"name":"Spj","sex":"M","mother":"f21","father":"m21","noparents":true,"status":"0","display_name":"partner"},
+				proband,
+				//{"name":"ch1","sex":"F","mother":"f21","father":"m21","proband":true,"status":"0","display_name":"me"},
+				{"name":"zhk","sex":"F","mother":"ch1","father":"Spj","status":"0","display_name":"daughter"},
+				{"name":"Knx","display_name":"son","sex":"M","mother":"ch1","father":"Spj","status":"0"},
+				{"name":"uuc","display_name":"maternal aunt","sex":"F","mother":"dOH","father":"zwB","status":"0"},
+				{"name":"xIw","display_name":"maternal uncle","sex":"M","mother":"dOH","father":"zwB","status":"0"}];
 		} else if(selected.length > 0 && selected.val() == 'extended1') {    // primary relatives
 			opts.dataset = [
 				{"name":"m21","sex":"M","mother":null,"father":null,"status":"0","display_name":"father","noparents":true},
@@ -3093,9 +3093,9 @@
 		} else {
 			opts.dataset = [
 				{"name": "m21", "display_name": "father", "sex": "M", "top_level": true},
-    		    {"name": "f21", "display_name": "mother", "sex": "F", "top_level": true},
-    		    proband];
-    			//{"name": "ch1", "display_name": "me", "sex": "F", "mother": "f21", "father": "m21", "proband": true}];
+				{"name": "f21", "display_name": "mother", "sex": "F", "top_level": true},
+				proband];
+			//{"name": "ch1", "display_name": "me", "sex": "F", "mother": "f21", "father": "m21", "proband": true}];
 		}
 		ptree.rebuild(opts);
 	}
@@ -3125,20 +3125,20 @@
 
 	// test if browser storage is supported
 	function has_browser_storage(opts) {
-	    try {
-	    	if(opts.store_type === 'array')
-	    		return false;
+		try {
+			if(opts.store_type === 'array')
+				return false;
 
-	    	if(opts.store_type !== 'local' && opts.store_type !== 'session' && opts.store_type !== undefined)
-	    		return false;
+			if(opts.store_type !== 'local' && opts.store_type !== 'session' && opts.store_type !== undefined)
+				return false;
 
-	    	var mod = 'test';
-	        localStorage.setItem(mod, mod);
-	        localStorage.removeItem(mod);
-	        return true;
-	    } catch(e) {
-	        return false;
-	    }
+			var mod = 'test';
+			localStorage.setItem(mod, mod);
+			localStorage.removeItem(mod);
+			return true;
+		} catch(e) {
+			return false;
+		}
 	}
 
 	function get_prefix(opts) {
@@ -3314,10 +3314,10 @@
 	pedcache.getposition = function(opts) {
 		if(!has_browser_storage(opts) ||
 			(localStorage.getItem(get_prefix(opts)+'_X') === null &&
-			 sessionStorage.getItem(get_prefix(opts)+'_X') === null))
+				sessionStorage.getItem(get_prefix(opts)+'_X') === null))
 			return [null, null];
 		var pos = [parseInt(get_browser_store(opts, get_prefix(opts)+'_X')),
-			   	   parseInt(get_browser_store(opts, get_prefix(opts)+'_Y'))];
+			parseInt(get_browser_store(opts, get_prefix(opts)+'_Y'))];
 		if(get_browser_store(get_prefix(opts)+'_ZOOM') !== null)
 			pos.push(parseFloat(get_browser_store(opts, get_prefix(opts)+'_ZOOM')));
 		return pos;
@@ -3330,41 +3330,41 @@
 (function(widgets, $, undefined) {
 
 	function getTranslation(transform) {
-    	  // Create a dummy g for calculation purposes only. This will never
-    	  // be appended to the DOM and will be discarded once this function
-    	  // returns.
-    	  var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+		// Create a dummy g for calculation purposes only. This will never
+		// be appended to the DOM and will be discarded once this function
+		// returns.
+		var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
 
-    	  // Set the transform attribute to the provided string value.
-    	  g.setAttributeNS(null, "transform", transform);
+		// Set the transform attribute to the provided string value.
+		g.setAttributeNS(null, "transform", transform);
 
-    	  // consolidate the SVGTransformList containing all transformations
-    	  // to a single SVGTransform of type SVG_TRANSFORM_MATRIX and get
-    	  // its SVGMatrix.
-    	  var matrix = g.transform.baseVal.consolidate().matrix;
+		// consolidate the SVGTransformList containing all transformations
+		// to a single SVGTransform of type SVG_TRANSFORM_MATRIX and get
+		// its SVGMatrix.
+		var matrix = g.transform.baseVal.consolidate().matrix;
 
-    	  // As per definition values e and f are the ones for the translation.
-    	  return [matrix.e, matrix.f];
-    	}
+		// As per definition values e and f are the ones for the translation.
+		return [matrix.e, matrix.f];
+	}
 
 	var dragging;
 	var last_mouseover;
 	//
 	// Add widgets to nodes and bind events
-    widgets.addWidgets = function(opts, node) {
+	widgets.addWidgets = function(opts, node) {
 
-    	// popup gender selection box
-    	var font_size = parseInt($("body").css('font-size'));
-    	var popup_selection = d3.select('.diagram');
-    	popup_selection.append("rect").attr("class", "popup_selection")
-    							.attr("rx", 6)
-    							.attr("ry", 6)
-    							.attr("transform", "translate(-1000,-100)")
-    							.style("opacity", 0)
-    							.attr("width",  font_size*7.9)
-    							.attr("height", font_size*2)
-    							.style("stroke", "darkgrey")
-    							.attr("fill", "white");
+		// popup gender selection box
+		var font_size = parseInt($("body").css('font-size'));
+		var popup_selection = d3.select('.diagram');
+		popup_selection.append("rect").attr("class", "popup_selection")
+			.attr("rx", 6)
+			.attr("ry", 6)
+			.attr("transform", "translate(-1000,-100)")
+			.style("opacity", 0)
+			.attr("width",  font_size*7.9)
+			.attr("height", font_size*2)
+			.style("stroke", "darkgrey")
+			.attr("fill", "white");
 
 		var square = popup_selection.append("text")  // male
 			.attr('font-family', 'FontAwesome')
@@ -3408,59 +3408,59 @@
 		var dztwin_title = dztwin.append("svg:title").text("add dizygotic/fraternal twins");
 
 		var mztwin = popup_selection.append("text")  // monozygotic twins
-		.attr('font-family', 'FontAwesome')
-		.style("opacity", 0)
-		.attr("transform", "translate(-1000,-100)")
-		.attr("class", "popup_selection fa-2x fa-caret-up persontype mztwin")
-		.attr("x", font_size*6.2)
-		.attr("y", font_size*1.5)
-		.text("\uf0d8");
+			.attr('font-family', 'FontAwesome')
+			.style("opacity", 0)
+			.attr("transform", "translate(-1000,-100)")
+			.attr("class", "popup_selection fa-2x fa-caret-up persontype mztwin")
+			.attr("x", font_size*6.2)
+			.attr("y", font_size*1.5)
+			.text("\uf0d8");
 		var mztwin_title = mztwin.append("svg:title").text("add monozygotic/identical twins");
 
 		var add_person = {};
 		// click the person type selection
 		d3.selectAll(".persontype")
-		  .on("click", function () {
-			var newdataset = ptree.copy_dataset(pedcache.current(opts));
-			var mztwin = d3.select(this).classed("mztwin");
-			var dztwin = d3.select(this).classed("dztwin");
-			var twin_type;
-			var sex;
-			if(mztwin || dztwin) {
-				sex = add_person.node.datum().data.sex;
-				twin_type = (mztwin ? "mztwin" : "dztwin");
-			} else {
-				sex = d3.select(this).classed("fa-square") ? 'M' : (d3.select(this).classed("fa-circle") ? 'F' : 'U');
-			}
+			.on("click", function () {
+				var newdataset = ptree.copy_dataset(pedcache.current(opts));
+				var mztwin = d3.select(this).classed("mztwin");
+				var dztwin = d3.select(this).classed("dztwin");
+				var twin_type;
+				var sex;
+				if(mztwin || dztwin) {
+					sex = add_person.node.datum().data.sex;
+					twin_type = (mztwin ? "mztwin" : "dztwin");
+				} else {
+					sex = d3.select(this).classed("fa-square") ? 'M' : (d3.select(this).classed("fa-circle") ? 'F' : 'U');
+				}
 
-			if(add_person.type === 'addsibling')
-				ptree.addsibling(newdataset, add_person.node.datum().data, sex, false, twin_type);
-			else if(add_person.type === 'addchild')
-				ptree.addchild(newdataset, add_person.node.datum().data, (twin_type ? 'U' : sex), (twin_type ? 2 : 1), twin_type);
-			else
-				return;
-			opts.dataset = newdataset;
-			ptree.rebuild(opts);
-			d3.selectAll('.popup_selection').style("opacity", 0);
-			add_person = {};
-		  })
-		  .on("mouseover", function() {
-			  if(add_person.node)
-				  add_person.node.select('rect').style("opacity", 0.2);
-			  d3.selectAll('.popup_selection').style("opacity", 1);
-			  // add tooltips to font awesome widgets
-			  if(add_person.type === 'addsibling'){
-				 if(d3.select(this).classed("fa-square"))
-					  square_title.text("add brother");
-				  else
-					  circle_title.text("add sister");
-			  } else if(add_person.type === 'addchild'){
-				  if(d3.select(this).classed("fa-square"))
-					  square_title.text("add son");
-				  else
-					  circle_title.text("add daughter");
-			  }
-		  });
+				if(add_person.type === 'addsibling')
+					ptree.addsibling(newdataset, add_person.node.datum().data, sex, false, twin_type);
+				else if(add_person.type === 'addchild')
+					ptree.addchild(newdataset, add_person.node.datum().data, (twin_type ? 'U' : sex), (twin_type ? 2 : 1), twin_type);
+				else
+					return;
+				opts.dataset = newdataset;
+				ptree.rebuild(opts);
+				d3.selectAll('.popup_selection').style("opacity", 0);
+				add_person = {};
+			})
+			.on("mouseover", function() {
+				if(add_person.node)
+					add_person.node.select('rect').style("opacity", 0.2);
+				d3.selectAll('.popup_selection').style("opacity", 1);
+				// add tooltips to font awesome widgets
+				if(add_person.type === 'addsibling'){
+					if(d3.select(this).classed("fa-square"))
+						square_title.text("add brother");
+					else
+						circle_title.text("add sister");
+				} else if(add_person.type === 'addchild'){
+					if(d3.select(this).classed("fa-square"))
+						square_title.text("add son");
+					else
+						circle_title.text("add daughter");
+				}
+			});
 
 		// handle mouse out of popup selection
 		d3.selectAll(".popup_selection").on("mouseout", function () {
@@ -3477,7 +3477,7 @@
 		// rectangle used to highlight on mouse over
 		node.append("rect")
 			.filter(function (d) {
-			    return d.data.hidden && !opts.DEBUG ? false : true;
+				return d.data.hidden && !opts.DEBUG ? false : true;
 			})
 			.attr("class", 'indi_rect')
 			.attr("rx", 6)
@@ -3519,11 +3519,11 @@
 		for(var key in widgets) {
 			var widget = node.append("text")
 				.filter(function (d) {
-			    	return  (d.data.hidden && !opts.DEBUG ? false : true) &&
-			    	       !((d.data.mother === undefined || d.data.noparents) && key === 'addsibling') &&
-			    	       !(d.data.parent_node !== undefined && d.data.parent_node.length > 1 && key === 'addpartner') &&
-			    	       !(d.data.parent_node === undefined && key === 'addchild') &&
-			    	       !((d.data.noparents === undefined && d.data.top_level === undefined) && key === 'addparents');
+					return  (d.data.hidden && !opts.DEBUG ? false : true) &&
+						!((d.data.mother === undefined || d.data.noparents) && key === 'addsibling') &&
+						!(d.data.parent_node !== undefined && d.data.parent_node.length > 1 && key === 'addpartner') &&
+						!(d.data.parent_node === undefined && key === 'addchild') &&
+						!((d.data.noparents === undefined && d.data.top_level === undefined) && key === 'addparents');
 				})
 				.attr("class", key)
 				.style("opacity", 0)
@@ -3546,126 +3546,126 @@
 
 		// add sibling or child
 		d3.selectAll(".addsibling, .addchild")
-		  .on("mouseover", function () {
-			  var type = d3.select(this).attr('class');
-			  d3.selectAll('.popup_selection').style("opacity", 1);
-			  add_person = {'node': d3.select(this.parentNode), 'type': type};
+			.on("mouseover", function () {
+				var type = d3.select(this).attr('class');
+				d3.selectAll('.popup_selection').style("opacity", 1);
+				add_person = {'node': d3.select(this.parentNode), 'type': type};
 
-			  //var translate = getTranslation(d3.select('.diagram').attr("transform"));
-			  var x = parseInt(d3.select(this).attr("xx")) + parseInt(d3.select(this).attr("x"));
-			  var y = parseInt(d3.select(this).attr("yy")) + parseInt(d3.select(this).attr("y"));
-			  d3.selectAll('.popup_selection').attr("transform", "translate("+x+","+(y+2)+")");
-			  d3.selectAll('.popup_selection_rotate45')
-			  	.attr("transform", "translate("+(x+3*font_size)+","+(y+(font_size*1.2))+") rotate(45)");
-		  });
+				//var translate = getTranslation(d3.select('.diagram').attr("transform"));
+				var x = parseInt(d3.select(this).attr("xx")) + parseInt(d3.select(this).attr("x"));
+				var y = parseInt(d3.select(this).attr("yy")) + parseInt(d3.select(this).attr("y"));
+				d3.selectAll('.popup_selection').attr("transform", "translate("+x+","+(y+2)+")");
+				d3.selectAll('.popup_selection_rotate45')
+					.attr("transform", "translate("+(x+3*font_size)+","+(y+(font_size*1.2))+") rotate(45)");
+			});
 
 		// handle widget clicks
 		d3.selectAll(".addchild, .addpartner, .addparents, .delete, .settings")
-		  .on("click", function () {
-			d3.event.stopPropagation();
-			var opt = d3.select(this).attr('class');
-			var d = d3.select(this.parentNode).datum();
-			if(opts.DEBUG) {
-				console.log(opt);
-			}
-
-			var newdataset;
-			if(opt === 'settings') {
-				if(typeof opts.edit === 'function') {
-					opts.edit(opts, d);
-				} else {
-					openEditDialog(opts, d);
+			.on("click", function () {
+				d3.event.stopPropagation();
+				var opt = d3.select(this).attr('class');
+				var d = d3.select(this.parentNode).datum();
+				if(opts.DEBUG) {
+					console.log(opt);
 				}
-			} else if(opt === 'delete') {
-				newdataset = ptree.copy_dataset(pedcache.current(opts));
-				function onDone(opts, dataset) {
-					// assign new dataset and rebuild pedigree
-					opts.dataset = dataset;
+
+				var newdataset;
+				if(opt === 'settings') {
+					if(typeof opts.edit === 'function') {
+						opts.edit(opts, d);
+					} else {
+						openEditDialog(opts, d);
+					}
+				} else if(opt === 'delete') {
+					newdataset = ptree.copy_dataset(pedcache.current(opts));
+					function onDone(opts, dataset) {
+						// assign new dataset and rebuild pedigree
+						opts.dataset = dataset;
+						ptree.rebuild(opts);
+					}
+					ptree.delete_node_dataset(newdataset, d.data, opts, onDone);
+				} else if(opt === 'addparents') {
+					newdataset = ptree.copy_dataset(pedcache.current(opts));
+					opts.dataset = newdataset;
+					ptree.addparents(opts, newdataset, d.data.name);
+					ptree.rebuild(opts);
+				} else if(opt === 'addpartner') {
+					newdataset = ptree.copy_dataset(pedcache.current(opts));
+					ptree.addpartner(opts, newdataset, d.data.name);
+					opts.dataset = newdataset;
 					ptree.rebuild(opts);
 				}
-				ptree.delete_node_dataset(newdataset, d.data, opts, onDone);
-			} else if(opt === 'addparents') {
-				newdataset = ptree.copy_dataset(pedcache.current(opts));
-				opts.dataset = newdataset;
-				ptree.addparents(opts, newdataset, d.data.name);
-				ptree.rebuild(opts);
-			} else if(opt === 'addpartner') {
-				newdataset = ptree.copy_dataset(pedcache.current(opts));
-				ptree.addpartner(opts, newdataset, d.data.name);
-				opts.dataset = newdataset;
-				ptree.rebuild(opts);
-			}
-			// trigger fhChange event
-			$(document).trigger('fhChange', [opts]);
-		});
+				// trigger fhChange event
+				$(document).trigger('fhChange', [opts]);
+			});
 
 		// other mouse events
 		var highlight = [];
 
 		node.filter(function (d) { return !d.data.hidden; })
-		.on("click", function (d) {
-			if (d3.event.ctrlKey) {
-				if(highlight.indexOf(d) == -1)
-					highlight.push(d);
-				else
-					highlight.splice(highlight.indexOf(d), 1);
-			} else
-				highlight = [d];
+			.on("click", function (d) {
+				if (d3.event.ctrlKey) {
+					if(highlight.indexOf(d) == -1)
+						highlight.push(d);
+					else
+						highlight.splice(highlight.indexOf(d), 1);
+				} else
+					highlight = [d];
 
-			if('nodeclick' in opts) {
-				opts.nodeclick(d.data);
-				d3.selectAll(".indi_rect").style("opacity", 0);
-				d3.selectAll('.indi_rect').filter(function(d) {return highlight.indexOf(d) != -1;}).style("opacity", 0.5);
-			}
-     	})
-		.on("mouseover", function(d){
-			d3.event.stopPropagation();
-			last_mouseover = d;
-			if(dragging) {
-				if(dragging.data.name !== last_mouseover.data.name &&
-				   dragging.data.sex !== last_mouseover.data.sex) {
-					d3.select(this).select('rect').style("opacity", 0.2);
+				if('nodeclick' in opts) {
+					opts.nodeclick(d.data);
+					d3.selectAll(".indi_rect").style("opacity", 0);
+					d3.selectAll('.indi_rect').filter(function(d) {return highlight.indexOf(d) != -1;}).style("opacity", 0.5);
 				}
-				return;
-			}
-			d3.select(this).select('rect').style("opacity", 0.2);
-			d3.select(this).selectAll('.addchild, .addsibling, .addpartner, .addparents, .delete, .settings').style("opacity", 1);
-			d3.select(this).selectAll('.indi_details').style("opacity", 0);
-			setLineDragPosition(opts.symbol_size-10, 0, opts.symbol_size-2, 0, d.x+","+(d.y+2));
-		})
-		.on("mouseout", function(d){
-			if(dragging)
-				return;
+			})
+			.on("mouseover", function(d){
+				d3.event.stopPropagation();
+				last_mouseover = d;
+				if(dragging) {
+					if(dragging.data.name !== last_mouseover.data.name &&
+						dragging.data.sex !== last_mouseover.data.sex) {
+						d3.select(this).select('rect').style("opacity", 0.2);
+					}
+					return;
+				}
+				d3.select(this).select('rect').style("opacity", 0.2);
+				d3.select(this).selectAll('.addchild, .addsibling, .addpartner, .addparents, .delete, .settings').style("opacity", 1);
+				d3.select(this).selectAll('.indi_details').style("opacity", 0);
+				setLineDragPosition(opts.symbol_size-10, 0, opts.symbol_size-2, 0, d.x+","+(d.y+2));
+			})
+			.on("mouseout", function(d){
+				if(dragging)
+					return;
 
-			d3.select(this).selectAll('.addchild, .addsibling, .addpartner, .addparents, .delete, .settings').style("opacity", 0);
-			if(highlight.indexOf(d) == -1)
-				d3.select(this).select('rect').style("opacity", 0);
-			d3.select(this).selectAll('.indi_details').style("opacity", 1);
-			// hide popup if it looks like the mouse is moving north
-	        if(d3.mouse(this)[1] < 0.8*opts.symbol_size)
-	        	d3.selectAll('.popup_selection').style("opacity", 0);
-	        if(!dragging) {
-	        	// hide popup if it looks like the mouse is moving north, south or west
-	        	if(Math.abs(d3.mouse(this)[1]) > 0.25*opts.symbol_size ||
-	        	   Math.abs(d3.mouse(this)[1]) < -0.25*opts.symbol_size ||
-	        	   d3.mouse(this)[0] < 0.2*opts.symbol_size){
-	        		setLineDragPosition(0, 0, 0, 0);
-	        	}
-	        }
-		});
+				d3.select(this).selectAll('.addchild, .addsibling, .addpartner, .addparents, .delete, .settings').style("opacity", 0);
+				if(highlight.indexOf(d) == -1)
+					d3.select(this).select('rect').style("opacity", 0);
+				d3.select(this).selectAll('.indi_details').style("opacity", 1);
+				// hide popup if it looks like the mouse is moving north
+				if(d3.mouse(this)[1] < 0.8*opts.symbol_size)
+					d3.selectAll('.popup_selection').style("opacity", 0);
+				if(!dragging) {
+					// hide popup if it looks like the mouse is moving north, south or west
+					if(Math.abs(d3.mouse(this)[1]) > 0.25*opts.symbol_size ||
+						Math.abs(d3.mouse(this)[1]) < -0.25*opts.symbol_size ||
+						d3.mouse(this)[0] < 0.2*opts.symbol_size){
+						setLineDragPosition(0, 0, 0, 0);
+					}
+				}
+			});
 	};
 
 	// drag line between nodes to create partners
 	function drag_handle(opts) {
 		var line_drag_selection = d3.select('.diagram');
 		var dline = line_drag_selection.append("line").attr("class", 'line_drag_selection')
-	        .attr("stroke-width", 6)
-	        .style("stroke-dasharray", ("2, 1"))
-	        .attr("stroke","black")
-	        .call(d3.drag()
-	                .on("start", dragstart)
-	                .on("drag", drag)
-	                .on("end", dragstop));
+			.attr("stroke-width", 6)
+			.style("stroke-dasharray", ("2, 1"))
+			.attr("stroke","black")
+			.call(d3.drag()
+				.on("start", dragstart)
+				.on("drag", drag)
+				.on("end", dragstop));
 		dline.append("svg:title").text("drag to create consanguineous partners");
 
 		setLineDragPosition(0, 0, 0, 0);
@@ -3679,12 +3679,12 @@
 
 		function dragstop(d) {
 			if(last_mouseover &&
-			   dragging.data.name !== last_mouseover.data.name &&
-			   dragging.data.sex  !== last_mouseover.data.sex) {
+				dragging.data.name !== last_mouseover.data.name &&
+				dragging.data.sex  !== last_mouseover.data.sex) {
 				// make partners
 				var child = {"name": ptree.makeid(4), "sex": 'U',
-					     "mother": (dragging.data.sex === 'F' ? dragging.data.name : last_mouseover.data.name),
-				         "father": (dragging.data.sex === 'F' ? last_mouseover.data.name : dragging.data.name)};
+					"mother": (dragging.data.sex === 'F' ? dragging.data.name : last_mouseover.data.name),
+					"father": (dragging.data.sex === 'F' ? last_mouseover.data.name : dragging.data.name)};
 				newdataset = ptree.copy_dataset(opts.dataset);
 				opts.dataset = newdataset;
 
@@ -3703,9 +3703,9 @@
 			d3.event.sourceEvent.stopPropagation();
 			var dx = d3.event.dx;
 			var dy = d3.event.dy;
-            var xnew = parseFloat(d3.select(this).attr('x2'))+ dx;
-            var ynew = parseFloat(d3.select(this).attr('y2'))+ dy;
-            setLineDragPosition(opts.symbol_size-10, 0, xnew, ynew);
+			var xnew = parseFloat(d3.select(this).attr('x2'))+ dx;
+			var ynew = parseFloat(d3.select(this).attr('y2'))+ dy;
+			setLineDragPosition(opts.symbol_size-10, 0, xnew, ynew);
 		}
 	}
 
@@ -3713,48 +3713,48 @@
 		if(translate)
 			d3.selectAll('.line_drag_selection').attr("transform", "translate("+translate+")");
 		d3.selectAll('.line_drag_selection')
-	    	.attr("x1", x1)
-	    	.attr("y1", y1)
-	    	.attr("x2", x2)
-	        .attr("y2", y2);
+			.attr("x1", x1)
+			.attr("y1", y1)
+			.attr("x2", x2)
+			.attr("y2", y2);
 	}
 
 	function capitaliseFirstLetter(string) {
-	    return string.charAt(0).toUpperCase() + string.slice(1);
+		return string.charAt(0).toUpperCase() + string.slice(1);
 	}
 
-    // if opt.edit is set true (rather than given a function) this is called to edit node attributes
-    function openEditDialog(opts, d) {
+	// if opt.edit is set true (rather than given a function) this is called to edit node attributes
+	function openEditDialog(opts, d) {
 		$('#node_properties').dialog({
-		    autoOpen: false,
-		    title: d.data.display_name,
-		    width: ($(window).width() > 400 ? 450 : $(window).width()- 30)
+			autoOpen: false,
+			title: d.data.display_name,
+			width: ($(window).width() > 400 ? 450 : $(window).width()- 30)
 		});
 
 		var table = "<table id='person_details' class='table'>";
 
 		table += "<tr><td style='text-align:right'>Unique ID</td><td><input class='form-control' type='text' id='id_name' name='name' value="+
-		(d.data.name ? d.data.name : "")+"></td></tr>";
+			(d.data.name ? d.data.name : "")+"></td></tr>";
 		table += "<tr><td style='text-align:right'>Name</td><td><input class='form-control' type='text' id='id_display_name' name='display_name' value="+
-				(d.data.display_name ? d.data.display_name : "")+"></td></tr>";
+			(d.data.display_name ? d.data.display_name : "")+"></td></tr>";
 
 		table += "<tr><td style='text-align:right'>Age</td><td><input class='form-control' type='number' id='id_age' min='0' max='120' name='age' style='width:7em' value="+
-				(d.data.age ? d.data.age : "")+"></td></tr>";
+			(d.data.age ? d.data.age : "")+"></td></tr>";
 
 		table += "<tr><td style='text-align:right'>Year Of Birth</td><td><input class='form-control' type='number' id='id_yob' min='1900' max='2050' name='yob' style='width:7em' value="+
 			(d.data.yob ? d.data.yob : "")+"></td></tr>";
 
 		table += '<tr><td colspan="2" id="id_sex">' +
-				 '<label class="radio-inline"><input type="radio" name="sex" value="M" '+(d.data.sex === 'M' ? "checked" : "")+'>Male</label>' +
-				 '<label class="radio-inline"><input type="radio" name="sex" value="F" '+(d.data.sex === 'F' ? "checked" : "")+'>Female</label>' +
-				 '<label class="radio-inline"><input type="radio" name="sex" value="U">Unknown</label>' +
-				 '</td></tr>';
+			'<label class="radio-inline"><input type="radio" name="sex" value="M" '+(d.data.sex === 'M' ? "checked" : "")+'>Male</label>' +
+			'<label class="radio-inline"><input type="radio" name="sex" value="F" '+(d.data.sex === 'F' ? "checked" : "")+'>Female</label>' +
+			'<label class="radio-inline"><input type="radio" name="sex" value="U">Unknown</label>' +
+			'</td></tr>';
 
 		// alive status = 0; dead status = 1
 		table += '<tr><td colspan="2" id="id_status">' +
-				 '<label class="checkbox-inline"><input type="radio" name="status" value="0" '+(d.data.status === 0 ? "checked" : "")+'>&thinsp;Alive</label>' +
-				 '<label class="checkbox-inline"><input type="radio" name="status" value="1" '+(d.data.status === 1 ? "checked" : "")+'>&thinsp;Deceased</label>' +
-				 '</td></tr>';
+			'<label class="checkbox-inline"><input type="radio" name="status" value="0" '+(d.data.status === 0 ? "checked" : "")+'>&thinsp;Alive</label>' +
+			'<label class="checkbox-inline"><input type="radio" name="status" value="1" '+(d.data.status === 1 ? "checked" : "")+'>&thinsp;Deceased</label>' +
+			'</td></tr>';
 		$("#id_status input[value='"+d.data.status+"']").prop('checked', true);
 
 		// switches
@@ -3766,16 +3766,16 @@
 			if(iswitch === 2)
 				table += '</td></tr><tr><td colspan="2">';
 			table +=
-			 '<label class="checkbox-inline"><input type="checkbox" id="id_'+attr +
-			    '" name="'+attr+'" value="0" '+(d.data[attr] ? "checked" : "")+'>&thinsp;' +
-			    capitaliseFirstLetter(attr.replace('_', ' '))+'</label>'
+				'<label class="checkbox-inline"><input type="checkbox" id="id_'+attr +
+				'" name="'+attr+'" value="0" '+(d.data[attr] ? "checked" : "")+'>&thinsp;' +
+				capitaliseFirstLetter(attr.replace('_', ' '))+'</label>'
 		}
 		table += '</td></tr>';
 
 		//
 		var exclude = ["children", "name", "parent_node", "top_level", "id", "noparents",
-			           "level", "age", "sex", "status", "display_name", "mother", "father",
-			           "yob", "mztwin", "dztwin"];
+			"level", "age", "sex", "status", "display_name", "mother", "father",
+			"yob", "mztwin", "dztwin", "diagnosis_age"];
 		$.merge(exclude, switches);
 		table += '<tr><td colspan="2"><strong>Age of Diagnosis:</strong></td></tr>';
 		$.each(opts.diseases, function(k, v) {
@@ -3785,11 +3785,11 @@
 			var diagnosis_age = d.data[v.type + "_diagnosis_age"];
 
 			table += "<tr><td style='text-align:right'>"+capitaliseFirstLetter(v.type.replace("_", " "))+
-						disease_colour+"&nbsp;</td><td>" +
-						"<input class='form-control' id='id_" +
-						v.type + "_diagnosis_age_0' max='110' min='0' name='" +
-						v.type + "_diagnosis_age_0' style='width:5em' type='number' value='" +
-						(diagnosis_age !== undefined ? diagnosis_age : "") +"'></td></tr>";
+				disease_colour+"&nbsp;</td><td>" +
+				"<input class='form-control' id='id_" +
+				v.type + "_diagnosis_age_0' max='110' min='0' name='" +
+				v.type + "_diagnosis_age_0' style='width:5em' type='number' value='" +
+				(diagnosis_age !== undefined ? diagnosis_age : "") +"'></td></tr>";
 		});
 
 		table += '<tr><td colspan="2" style="line-height:1px;"></td></tr>';
@@ -3798,13 +3798,13 @@
 				var kk = capitaliseFirstLetter(k);
 				if(v === true || v === false) {
 					table += "<tr><td style='text-align:right'>"+kk+"&nbsp;</td><td><input type='checkbox' id='id_" + k + "' name='" +
-							k+"' value="+v+" "+(v ? "checked" : "")+"></td></tr>";
+						k+"' value="+v+" "+(v ? "checked" : "")+"></td></tr>";
 				} else if(k.length > 0){
 					table += "<tr><td style='text-align:right'>"+kk+"&nbsp;</td><td><input type='text' id='id_" +
-							k+"' name='"+k+"' value="+v+"></td></tr>";
+						k+"' name='"+k+"' value="+v+"></td></tr>";
 				}
 			}
-	    });
+		});
 		table += "</table>";
 
 		$('#node_properties').html(table);
@@ -3812,11 +3812,11 @@
 
 		//$('#id_name').closest('tr').toggle();
 		$('#node_properties input[type=radio], #node_properties input[type=checkbox], #node_properties input[type=text], #node_properties input[type=number]').change(function() {
-	    	pedigree_form.save(opts);
-	    });
+			pedigree_form.save(opts);
+		});
 		pedigree_form.update(opts);
 		return;
-    }
+	}
 
 }(window.widgets = window.widgets || {}, jQuery));
 
