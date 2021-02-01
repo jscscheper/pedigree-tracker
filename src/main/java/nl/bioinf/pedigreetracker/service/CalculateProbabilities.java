@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2021 Martijn van der Werff and Dennis Scheper.
+ * Licensed under GPLv3. See LICENSE.
+ */
+
 package nl.bioinf.pedigreetracker.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,15 +15,13 @@ import java.util.regex.Pattern;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class CalculateProbabilities {
-
     public String start(String jsonData) {
         CalculateProbabilities pedigreeGenerator = new CalculateProbabilities();
         ArrayList<String> formatForDiseaseFinder =  pedigreeGenerator.createPedigree(jsonData);
         ArrayList<String> diseaseNodes = pedigreeGenerator.findCalcNodes(formatForDiseaseFinder);
         List<Map<String, String>> diseasesChecked = checkDiseaseType(diseaseNodes);
-        String output = "";
-        output = probChilds(diseasesChecked, formatForDiseaseFinder);
-        return output;
+
+        return probChilds(diseasesChecked, formatForDiseaseFinder);
     }
 
     public ArrayList<String> createPedigree(String jsonString) {
@@ -26,12 +29,10 @@ public class CalculateProbabilities {
         JSONArray jsonArray = new JSONArray(jsonString);
 
         for(int i=0; i<jsonArray.length(); i++) {
-            JSONObject jsonObject = jsonArray.getJSONObject(i);
-            String jsonObjectAsString = jsonObject.toString();
-            array.add(jsonObjectAsString);
+            String jsonObject = jsonArray.getJSONObject(i).toString();
+            array.add(jsonObject);
         }
         return array;
-
     }
     /* Only for recessive trait */
     public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
@@ -60,8 +61,9 @@ public class CalculateProbabilities {
                 "Neurofibromatosis type 2", "Marfan syndrome", "Hereditary nonpolyposis colorectal cancer",
                 "Hereditary multiple exostoses", "Exostoses", "Tuberous sclerosis", "Von Willebrand disease",
                 "Acute intermittent porphyria"};
-        List<Map<String, String>> listOfMaps =
-                new ArrayList<>();
+
+        List<Map<String, String>> listOfMaps = new ArrayList<>();
+
         for (String jsonString : diseaseNodes) {
             try {
                 ObjectMapper mapper = new ObjectMapper();
@@ -97,23 +99,11 @@ public class CalculateProbabilities {
         //System.out.println(listOfMaps);
 
         for (Map<String, String> map : listOfMaps) {
-            int amountDominantDiseases = 0;
-            int amountRecessiveDiseases = 0;
-            double probDom = 0;
-            double probRec = 0;
-            double totalProb = 0;
-            amountDominantDiseases = Integer.parseInt(map.get("Dominant"));
-            amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
-            for (int i = 0; i < amountDominantDiseases; i++) {
-                probDom += 1;
-            }
-            for (int i = 0; i < amountRecessiveDiseases; i++) {
-                probRec += 0.5;
-            }
-            totalProb = (probDom * probRec);
-            map.put("probability", String.valueOf(totalProb));
-            map.remove("Dominant");
-            map.remove("Recessive");
+            int amountDominantDiseases = Integer.parseInt(map.get("Dominant"));
+            int amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
+
+            String totalProb = String.valueOf((amountRecessiveDiseases /3) + (amountDominantDiseases * 13/16));
+            map.put("probability", totalProb);
         }
         return listOfMaps;
     }
@@ -152,6 +142,9 @@ public class CalculateProbabilities {
             if (parentNamesProbs.containsKey(node.get("father")) || parentNamesProbs.containsKey(node.get("mother"))) {
                 node.put("probability", String.valueOf(probs));
             }
+            if (node.containsKey("noparents")) {
+                node.remove("probability");
+            }
         }
         //System.out.println(nodesToMap);
         ObjectMapper mapper = new ObjectMapper();
@@ -172,10 +165,7 @@ public class CalculateProbabilities {
                 e.printStackTrace();
             }
         }
-        String jsonPedigreeInputString = "";
-        jsonPedigreeInputString = jsonPedigreeInput.toString();
-        System.out.println(jsonPedigreeInputString);
 
-        return jsonPedigreeInputString;
+        return jsonPedigreeInput.toString();
     }
 }

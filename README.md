@@ -34,15 +34,7 @@ This dependency is a driver for connecting to a MySQL database server.
 
 - [DButils][dbutils] (version 1.0.2)
 
-Establishes the connection between the database server and the application without the need to store passwords in the code. It reads credentials through a `.my.cnf` file that is located in your home directory. An example of such a file is stated below.
-
-```console
-[client]
-user=<db username>
-password=<db password>
-host=localhost
-database=<default database>
-```
+Establishes the connection between the database server and the application without the need to store passwords in the code. It reads credentials through a `.my.cnf` file that is located in your home directory.
 
 - [GSON][gson] (version 2.8.6)
 
@@ -76,15 +68,27 @@ The running of this application is served by [Tomcat][tomcat] (version 9.0.41). 
 
 **Step 5: Configure Web Settings**
 
-To ensure local storage of uploaded files, the adjustment of some parameters in the `web.xml` is necessary. This file can be found under `./src/main/webapp/WEB-INF`. The parameter value for `upload_dir` and multipart-config location (both are not filled in) need to be pointed to the same directory, or the latter to a temporary directory.
+To ensure local storage of uploaded files, the adjustment of some parameters in the `web.xml` is necessary. This file can be found under `./src/main/webapp/WEB-INF`. The parameter value for `upload_dir` and multipart-config location (both are not filled in) need to be pointed to the same directory, or the latter to a temporary directory of choice.
 
-**Step 6: Run Configuration**
+**Step 6: Creating A Database**
 
-As every IDE has a different method of running configuration, please check instructions. However, the base url must be pointed to `/home` (`http://localhost:8080/home` (depending on your port number))
+To create a functional database, a (local) MySQL server is a necessity. Instructions on setup can be followed [here][mysql-instructions]. Most modern-day Java-based IDEs offer some sort of database integration. For example, one of the most used IDEs, IntelliJ, came up with a tutorial you can follow [here][intellij-instructions]. Next, it is essential to create the tables for database storage; under `./src/main/java/nl/bioinf/pedigreetracker/database` is a file called `createDatabase.sql`. Execute this file to create all involved tables. After that, make sure a `.my.cnf` file is in the root of your home directory - with all necessary information - to ensure a smooth connection is made. An example of such a file can be seen underneath. 
+
+```console
+[client]
+user=<db username>
+password=<db password>
+host=localhost
+database=<default database>
+```
+
+**Step 7: Run Configuration**
+
+As every IDE has a different method of running configuration, please check instructions. However, the base url must be pointed to `/home` (`http://localhost:8080/home` (depending on your port number)).
 
 ## Usage
 
-If every step was followed successfully, you still need to register for an account to get access to the building environment, which is located at `http://localhost:8080/pedigree`.             
+If every step was followed successfully, you still need to register for an account to get access to the building environment (under `http://localhost:8080/register`), which is located at `http://localhost:8080/pedigree`.             
 
 ## License
 The included license covers the code in this repository. See `License`.
@@ -99,6 +103,7 @@ If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl]
 [servlet]: https://mvnrepository.com/artifact/javax.servlet/javax.servlet-api
 [thymeleaf]: https://mvnrepository.com/artifact/org.thymeleaf/thymeleaf
 [mysql]: https://mvnrepository.com/artifact/mysql/mysql-connector-java/5.1.13
+[mysql-instructions]: https://dev.mysql.com/doc/
 [dbutils]: https://michielnoback.github.io/bincourses/course_contents/webbased1/DButils-1.0.2.jar
 [gson]: https://mvnrepository.com/artifact/com.google.code.gson/gson/2.7
 [json]: https://mvnrepository.com/artifact/org.json/json

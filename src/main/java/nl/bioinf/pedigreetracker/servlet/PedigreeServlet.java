@@ -56,12 +56,10 @@ public class PedigreeServlet extends HttpServlet {
             throws ServletException, IOException {
         // Get current pedigree data
         String data = request.getParameter("data");
-        System.out.println("data: " + data);
 
         // Calculate probabilities
         CalculateProbabilities prob = new CalculateProbabilities();
         String transformedData = prob.start(data);
-        System.out.println("transformed data: " + transformedData);
 
         // Tmp
         HttpSession session = request.getSession();

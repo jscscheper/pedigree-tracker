@@ -1330,7 +1330,7 @@
 			zoomIn: 1.0,
 			zoomOut: 1.0,
 			diseases: [	{'type': 'Cystic fibrosis', 'colour': '#F68F35'} ],
-			labels: ['stillbirth', 'age', 'yob', 'alleles', 'probability'],
+			labels: ['stillbirth', 'age', 'yob', 'alleles'],
 			keep_proband_on_reset: false,
 			font_size: '.75em',
 			font_family: 'Helvetica',
@@ -2123,13 +2123,13 @@
 
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
-
+		// Send data to servlet and fetch it back with probability calculation
 		$.ajax({
 			method: "POST",
 			url: "/pedigree",
 			data: {"data": JSON.stringify(opts.dataset)},
 			success: function(result) {
-				opts.dataset = JSON.parse(result);
+				opts.dataset = result;
 			}
 		});
 
