@@ -1,5 +1,6 @@
 package nl.bioinf.pedigreetracker.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.IOException;
@@ -10,12 +11,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class CalculateProbabilities {
 
-    public void start(String jsonData) {
+    public String start(String jsonData) {
         CalculateProbabilities pedigreeGenerator = new CalculateProbabilities();
         ArrayList<String> formatForDiseaseFinder =  pedigreeGenerator.createPedigree(jsonData);
         ArrayList<String> diseaseNodes = pedigreeGenerator.findCalcNodes(formatForDiseaseFinder);
         List<Map<String, String>> diseasesChecked = checkDiseaseType(diseaseNodes);
-        probChilds(diseasesChecked, formatForDiseaseFinder);
+        String probabilitiesAdded = "";
+        probabilitiesAdded = probChilds(diseasesChecked, formatForDiseaseFinder);
+        return probabilitiesAdded;
     }
 
     public ArrayList<String> createPedigree(String jsonString) {
@@ -90,7 +93,7 @@ public class CalculateProbabilities {
             node.put("Dominant", String.valueOf(dominantDisease));
             node.put("Recessive", String.valueOf(recessiveDisease));
         }
-        System.out.println(listOfMaps);
+        //System.out.println(listOfMaps);
 
         for (Map<String, String> map : listOfMaps) {
             int amountDominantDiseases = 0;
@@ -111,11 +114,11 @@ public class CalculateProbabilities {
             map.remove("Dominant");
             map.remove("Recessive");
         }
-        System.out.println(listOfMaps);
+        //System.out.println(listOfMaps);
         return listOfMaps;
     }
 
-    public void  probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
+    public String probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
         List<Map<String, String>> nodesToMap =
                 new ArrayList<>();
         for (String jsonString : nodes) {
@@ -135,7 +138,7 @@ public class CalculateProbabilities {
             Map<String, String> parent = iteratorParents.next();
             parentNamesProbs.put(parent.get("name"), parent.get("probability"));
         }
-        System.out.println(parentNamesProbs);
+        //System.out.println(parentNamesProbs);
 
         Iterator<Map<String, String>> iteratorNodes =
                 nodesToMap.iterator();
@@ -143,13 +146,39 @@ public class CalculateProbabilities {
         for (String key : parentNamesProbs.keySet()) {
             probs += Double.parseDouble(parentNamesProbs.get(key));
         }
-        System.out.println(probs);
+        //System.out.println(probs);
         while (iteratorNodes.hasNext()) {
             Map<String, String> node = iteratorNodes.next();
             if (parentNamesProbs.containsKey(node.get("father")) || parentNamesProbs.containsKey(node.get("mother"))) {
                 node.put("probability", String.valueOf(probs));
             }
+            if (node.containsKey("noparents")) {
+                node.remove("probability");
+            }
         }
-        System.out.println(nodesToMap);
+
+        ObjectMapper mapper = new ObjectMapper();
+        ArrayList<String> jsonPedigreeInput = new ArrayList<>();
+        for (Map<String, String> map : nodesToMap) {
+            try {
+
+                // convert map to JSON string
+                String json = mapper.writeValueAsString(map);
+
+                jsonPedigreeInput.add(json);
+
+                json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(map);
+
+                System.out.println(json);   // pretty-print
+
+            } catch (JsonProcessingException e) {
+                e.printStackTrace();
+            }
+        }
+        String jsonPedigreeInputString = "";
+        jsonPedigreeInputString = jsonPedigreeInput.toString();
+        System.out.println(jsonPedigreeInputString);
+
+        return jsonPedigreeInputString;
     }
 }
