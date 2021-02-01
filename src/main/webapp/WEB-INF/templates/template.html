@@ -7,35 +7,39 @@
 </head>
 <body>
 
-<!-- Banner -->
-<div th:fragment="banner">
-</div>
-<li class="nav-item"><a class="nav-link" th:href="@{/home}">Pedigree Tracker</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/home}" th:text="#{pedigree.title}">_pedigree_title_</a></li>
 <!-- Navbar -->
 <div th:fragment="navbar">
     <nav class="navbar navbar-inverse">
         <div class="container-fluid">
             <div class="navbar-header">
-                <a class="navbar-brand" th:href="@{/home}">Pedigree Tracker</a>
+                <a class="navbar-brand" th:href="@{/home}" th:text="#{pedigree.title}">_pedigree_title_</a>
             </div>
             <ul class="nav navbar-nav">
-                <li class="nav-item"><a class="nav-link" th:href="@{/home}">Home</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/home}" th:text="#{home.navcap}">
+                    _home_navcap_</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/home#about}" th:text="#{about.navcap}">
+                    _about_navcap_</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/home#contact}" th:text="#{contact.navcap}">
+                    _contact_navcap_</a></li>
                 <li class="dropdown">
                     <a class="btn btn-secondary dropdown-toggle" role="button"
                        id="dropdownMenuLink" data-toggle="dropdown"
-                       aria-haspopup="true" aria-expanded="false">Pedigree</a>
+                       aria-haspopup="true" aria-expanded="false" th:text="#{dropdown.main}">
+                        _pedigree_dropdowncap_</a>
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <li><a th:href="@{/pedigree}"> Build Pedigree</a></li>
-                        <li><a th:href="@{/pedigree/data-upload}"> Upload File</a></li>
+                        <li><a th:href="@{/pedigree}" th:text="#{dropdown.pedigree}"> _build_pedigreecap_</a></li>
+                        <li><a th:href="@{/pedigree/data-upload}" th:text="#{dropdown.upload}">
+                        _upload_filecap_</a></li>
                     </ul>
                 </li>
             </ul>
             <div th:if="${session.user} == null">
                 <ul class="nav navbar-nav navbar-right" id="navGuest">
-                    <li class="nav-item"><a class="nav-link" th:href="@{/register}"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/login}"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/register}" th:text="#{register.navcap}">
+                        <span class="glyphicon glyphicon-user"></span> _signup_cap_</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/login}" th:text="#{login.navcap}">
+                        <span class="glyphicon glyphicon-log-in"></span> _login_cap_</a></li>
                 </ul>
             </div>
             <div th:if="${session.user} != null">
@@ -43,7 +47,8 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/profile}" th:text="${session.user.userName}">
                         <span class="glyphicon glyphicon-user"></span> _user_</a></li>
                     <li><form th:action="@{/logout}" method="post">
-                        <button type="submit" class="btn btn-link navbar-btn navbar-link"> Log off</button></form></li>
+                        <button type="submit" class="btn btn-link navbar-btn navbar-link" th:text="#{logout.navcap}">
+                            _logout_cap_</button></form></li>
                     </ul>
                 </div>
                 </div>

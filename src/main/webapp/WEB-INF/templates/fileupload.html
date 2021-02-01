@@ -6,13 +6,12 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-    <title>Upload files!</title>
+    <title th:text=""></title>
 </head>
 <body class="text-center">
 
 <div th:insert="template :: navbar"></div>
 
-<div class="">
 <form class="upload-data" method="post" enctype="multipart/form-data" th:action="@{/pedigree/data-upload}">
     <label><input type="text" id="title_pedigree" name="title" /> Title Pedigree</label>
     <br/>
@@ -22,7 +21,6 @@
     <br/>
     <button type="submit" id="file-submit">Upload!</button>
 </form>
-</div>
 
 <p th:text="${message}" style="color:green;"></p>
 
