@@ -1,7 +1,7 @@
 DROP TABLE IF EXISTS Users;
 CREATE TABLE Users (
     user_id INT NOT NULL auto_increment,
-    user_name varchar(100),
+    user_name varchar(100) NOT NU,
     user_password varchar(100),
     user_email varchar(225),
     user_role varchar(100),
@@ -20,6 +20,3 @@ CREATE TABLE Pedigrees (
     user_id INT,
     FOREIGN KEY (user_id) REFERENCES Users(user_id)
 );
-
-INSERT INTO Pedigrees (title, created_date, notes, pedigree_data, user_id)
-                VALUES ('first', '2021-01-17', 'tet', 'k00', 1);

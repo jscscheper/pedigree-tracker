@@ -20,13 +20,6 @@
     <label for="inputPassword" class="sr-only">Password</label>
     <input id="inputPassword" type="password" class="form-control" placeholder="Password" name="password" required>
     <input id="nextPage" type="hidden" th:value="${param.next}" name="next"/>
-    <!--
-    <div class="checkbox mb-3">
-        <label>
-            <input type="checkbox" value="remember-me"> Remember me
-        </label>
-    </div>
-    -->
     <p th:text="${message}" style="color:red;"></p>
     <p><a th:href="@{/register}"> New? Register here!</a></p>
     <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>

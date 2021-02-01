@@ -1,0 +1,24 @@
+.disabled{color:grey}.addparents,.addpartner,.delete,.popup_selection,.settings{cursor:pointer}.addchild,.addsibling{cursor:default}svg{overflow:hidden}
+
+#popupAdd {
+    width:100%;
+    height:100%;
+    opacity:.95;
+    top:0;
+    left:0;
+    display:none;
+    position:fixed;
+    background-color:#313131;
+    overflow:auto
+}
+#popupUpdate {
+    width:100%;
+    height:100%;
+    opacity:.95;
+    top:0;
+    left:0;
+    display:none;
+    position:fixed;
+    background-color:#313131;
+    overflow:auto
+}
