@@ -11,18 +11,17 @@
 </head>
 
 <body class="text-center">
-
 <form class="form-signin" action="login" method="POST">
-    <h1 class="h3 mb-3 font-weight-normal">Login</h1>
+    <h1 class="h3 mb-3 font-weight-normal" th:text="#{login.title}">_login_</h1>
     <h2>_Space for an image_</h2>
-    <label for="inputUsername" class="sr-only">Username</label>
-    <input id="inputUsername" type="text" class="form-control" placeholder="Username" name="username" required autofocus>
-    <label for="inputPassword" class="sr-only">Password</label>
-    <input id="inputPassword" type="password" class="form-control" placeholder="Password" name="password" required>
+    <label for="inputUsername" class="sr-only" th:text="#{login.username}">_username_</label>
+    <input id="inputUsername" type="text" class="form-control" th:placeholder="#{username.placeholder}" name="username" required autofocus>
+    <label for="inputPassword" class="sr-only" th:text="#{login.password}">_password_</label>
+    <input id="inputPassword" type="password" class="form-control" th:placeholder="#{password.placeholder}" name="password" required>
     <input id="nextPage" type="hidden" th:value="${param.next}" name="next"/>
     <p th:text="${message}" style="color:red;"></p>
-    <p><a th:href="@{/register}"> New? Register here!</a></p>
-    <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
+    <p><a th:href="@{/register}" th:text="#{login.register}"> _register_</a></p>
+    <button class="btn btn-lg btn-primary btn-block" type="submit" th:text="#{login.signin}">_sign-in_</button>
 </form>
 </body>
 </html>

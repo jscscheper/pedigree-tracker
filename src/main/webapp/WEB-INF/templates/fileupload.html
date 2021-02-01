@@ -13,13 +13,13 @@
 <div th:insert="template :: navbar"></div>
 
 <form class="upload-data" method="post" enctype="multipart/form-data" th:action="@{/pedigree/data-upload}">
-    <label><input type="text" id="title_pedigree" name="title" /> Title Pedigree</label>
+    <label><input type="text" id="title_pedigree" name="title" th:text="#{file.title}"/>_title_</label>
     <br/>
-    <label><input type="text" id="notes_pedigree" name="notes"/>  Notes Pedigree</label>
+    <label><input type="text" id="notes_pedigree" name="notes" th:text="#{file.notes}"/>_notes_</label>
     <br/>
     <label><input type="file" id="file-input" accept=".txt" name="fileData" /> </label>
     <br/>
-    <button type="submit" id="file-submit">Upload!</button>
+    <button type="submit" id="file-submit" th:text="#{file.upload}">_upload_</button>
 </form>
 
 <p th:text="${message}" style="color:green;"></p>

@@ -13,26 +13,19 @@
 <body>
 <div th:insert="template :: navbar"></div>
 
-<ul th:object="${session.user}">
-    <h2 th:text="'Welcome ' + *{userName}">_username_</h2>
-    <h3 th:text="'Your account email: ' + *{email}">_email_</h3>
-    <h3 th:text="'Your Role: ' + *{role}">_role_</h3>
-</ul>
-
 <div id="container" th:each="pedigree:${allUserPedigrees}">
 <div class="card text-center">
-    <div class="card-header">
-        Pedigree
+    <div class="card-header" th:text="#{profile.title}">
     </div>
     <div class="card-body">
         <h5 class="card-title" th:if="${pedigree.getTitle() != null}" th:text="${pedigree.getTitle()}">_title_</h5>
         <p class="card-text" th:if="${pedigree.getNotes() != null}" th:text="${pedigree.getNotes()}">_notes_</p>
         <li class="btn btn-primary"><a class="nav-link" th:href="@{/pedigree(id=${pedigree.getPedigreeID()})}"
-            th:text="Modify"><span class="glyphicon glyphicon-user"></span> _id-link_</a></li>
+            th:text="#{profile.modify}"><span class="glyphicon glyphicon-user"></span>_id-link_</a></li>
         <form id="delete-pedigree" th:action="@{/pedigree/delete}" method="POST" th:object="${pedigree}">
             <input type="hidden" name="id" th:value="*{pedigreeID}"/>
             <input type="submit" id="delete-pedigree-button"
-                   class="btn btn-default" value="Delete Pedigree" aria-disabled="false">
+                   class="btn btn-default" th:value="#{profile.delete}" aria-disabled="false">
         </form>
     </div>
     <div class="card-footer text-muted" th:text="${pedigree.getLastModified()}">

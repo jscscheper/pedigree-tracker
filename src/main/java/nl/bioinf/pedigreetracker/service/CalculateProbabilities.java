@@ -7,7 +7,6 @@ package nl.bioinf.pedigreetracker.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.json.JSONArray;
-import org.json.JSONObject;
 import java.io.IOException;
 import java.util.*;
 import java.util.regex.Matcher;
