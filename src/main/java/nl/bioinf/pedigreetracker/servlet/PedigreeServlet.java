@@ -56,25 +56,26 @@ public class PedigreeServlet extends HttpServlet {
             throws ServletException, IOException {
         // Get current pedigree data
         String data = request.getParameter("data");
-
+        //System.out.println(data);
         // Calculate probabilities
         CalculateProbabilities prob = new CalculateProbabilities();
-        prob.start(data);
+        String transformedData = prob.start(data);
+
 
         // Get the updated information
-        String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true}," +
-                "{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true}," +
-                "{\"name\":\"YRrs\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}," +
-                "{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true}]";
+        //String newData = "[{\"name\":\"m21\",\"display_name\":\"father\",\"sex\":\"M\",\"top_level\":true}," +
+        //        "{\"name\":\"f21\",\"display_name\":\"mother\",\"sex\":\"F\",\"top_level\":true}," +
+        //        "{\"name\":\"YRrs\",\"sex\":\"M\",\"mother\":\"f21\",\"father\":\"m21\"}," +
+        //        "{\"name\":\"ch1\",\"display_name\":\"me\",\"sex\":\"F\",\"mother\":\"f21\",\"father\":\"m21\",\"proband\":true}]";
 
         // Tmp
         HttpSession session = request.getSession();
-        session.setAttribute("pedData", newData);
+        session.setAttribute("pedData", prob.start(transformedData));
 
         // Return data to pedigree
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(newData);
+        response.getWriter().write(transformedData);
     }
 }
 
