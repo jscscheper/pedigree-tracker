@@ -22,7 +22,7 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
     // .my.cnf
-    compile files('C:/Users/marti/Desktop/Jars/DButils-1.0.2.jar')
+    compile files('C:/Users/Dennis/Desktop/Libs/DButils-1.0.2.jar')
     // JSON
     implementation 'com.google.code.gson:gson:2.8.6'
     implementation 'org.json:json:20171018'

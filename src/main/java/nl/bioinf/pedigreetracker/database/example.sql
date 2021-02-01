@@ -1,10 +1,10 @@
 DROP TABLE IF EXISTS Users;
 CREATE TABLE Users (
     user_id INT NOT NULL auto_increment,
-    user_name varchar(100) NOT NU,
-    user_password varchar(100),
-    user_email varchar(225),
-    user_role varchar(100),
+    user_name varchar(100) NOT NULL,
+    user_password varchar(100) NOT NULL,
+    user_email varchar(225) NOT NULL,
+    user_role varchar(100) NOT NULL,
     PRIMARY KEY (user_id)
 );
 
