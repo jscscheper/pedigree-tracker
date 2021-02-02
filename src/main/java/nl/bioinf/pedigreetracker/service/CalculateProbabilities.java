@@ -34,7 +34,6 @@ public class CalculateProbabilities {
         }
         return array;
     }
-
     /* Only for recessive trait */
     public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
 
@@ -168,7 +167,7 @@ public class CalculateProbabilities {
             Set<String> nodeKeys = node.keySet();
             for (String key : nodeKeys) {
                 if (key.contains("diagnosis_age") && outerKeys.contains(node.get("name"))) {
-                    System.out.println("this person is ill");
+                    //System.out.println("this person is ill");
                     for (String keyOuter : outerKeys) {
                         if (keyOuter.equals(node.get("name")))
                             outerMap.remove(keyOuter);
@@ -184,10 +183,27 @@ public class CalculateProbabilities {
         }
 
         System.out.println(outerMap);
+
+        for (var Entry : outerMap.entrySet()) {
+            String keys = Entry.getKey();
+            // ...
+            for (var nameEntry : Entry.getValue().entrySet()) {
+                String nodeId = nameEntry.getKey();
+                String nodeProb = nameEntry.getValue();
+                for (Map<String, String> finalNodes : nodesToMap) {
+                    if (finalNodes.containsKey(nodeId)) {
+                        finalNodes.put("probability", nodeProb);
+                    }
+                }
+            }
+        }
+
         ObjectMapper mapper = new ObjectMapper();
         ArrayList<String> jsonPedigreeInput = new ArrayList<>();
         for (Map<String, String> map : nodesToMap) {
+
             try {
+
                 // convert map to JSON string
                 String json = mapper.writeValueAsString(map);
 
@@ -195,12 +211,15 @@ public class CalculateProbabilities {
 
                 json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(map);
 
+                //System.out.println(json);   // pretty-print
+
             } catch (JsonProcessingException e) {
                 e.printStackTrace();
             }
         }
         String jsonPedigreeInputString = "";
         jsonPedigreeInputString = jsonPedigreeInput.toString();
+        System.out.println(jsonPedigreeInputString);
 
         return jsonPedigreeInputString;
     }
