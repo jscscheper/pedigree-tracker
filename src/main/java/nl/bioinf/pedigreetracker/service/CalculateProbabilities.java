@@ -25,15 +25,16 @@ public class CalculateProbabilities {
 
     public ArrayList<String> createPedigree(String jsonString) {
         ArrayList<String> array = new ArrayList<>();
-        JSONArray jsonArray = new JSONArray(jsonString);
+        JSONObject data = new JSONObject(jsonString);
+        JSONArray jsonArray = data.getJSONArray("data");
+
         for(int i=0; i<jsonArray.length(); i++) {
-            JSONObject jsonObject = jsonArray.getJSONObject(i);
-            String jsonObjectAsString = jsonObject.toString();
-            array.add(jsonObjectAsString);
+            String jsonObject = jsonArray.getJSONObject(i).toString();
+            array.add(jsonObject);
         }
         return array;
-
     }
+
     /* Only for recessive trait */
     public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
 
@@ -187,7 +188,6 @@ public class CalculateProbabilities {
         ArrayList<String> jsonPedigreeInput = new ArrayList<>();
         for (Map<String, String> map : nodesToMap) {
             try {
-
                 // convert map to JSON string
                 String json = mapper.writeValueAsString(map);
 
@@ -195,15 +195,12 @@ public class CalculateProbabilities {
 
                 json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(map);
 
-                //System.out.println(json);   // pretty-print
-
             } catch (JsonProcessingException e) {
                 e.printStackTrace();
             }
         }
         String jsonPedigreeInputString = "";
         jsonPedigreeInputString = jsonPedigreeInput.toString();
-        //System.out.println(jsonPedigreeInputString);
 
         return jsonPedigreeInputString;
     }
