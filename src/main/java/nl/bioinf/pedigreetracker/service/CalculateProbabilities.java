@@ -34,6 +34,7 @@ public class CalculateProbabilities {
         }
         return array;
     }
+
     /* Only for recessive trait */
     public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
 
