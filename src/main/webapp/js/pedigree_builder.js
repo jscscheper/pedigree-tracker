@@ -1317,7 +1317,6 @@
 (function(ptree, $, undefined) {
 	ptree.roots = {};
 
-
 	ptree.build = function(options) {
 		var opts = $.extend({ // defaults
 			targetDiv: 'pedigree_edit',
@@ -1330,7 +1329,7 @@
 			zoomIn: 1.0,
 			zoomOut: 1.0,
 			diseases: [	{'type': 'Cystic fibrosis', 'colour': '#F68F35'} ],
-			labels: ['stillbirth', 'age', 'yob', 'alleles'],
+			labels: ['stillbirth', 'age', 'yob', 'alleles', 'probability'],
 			keep_proband_on_reset: false,
 			font_size: '.75em',
 			font_family: 'Helvetica',
@@ -1339,6 +1338,13 @@
 			node_background: '#fdfdfd',
 			validate: true,
 			DEBUG: false}, options );
+
+		var data = localStorage.getItem('tmpDataset');
+		if(data !== undefined && data !== null){
+			console.log("HERE!");
+			opts.dataset = JSON.parse(data);
+		}
+		console.log("new: " + JSON.stringify(opts.dataset));
 
 		if ( $( "#fullscreen" ).length === 0 ) {
 			// add undo, redo, fullscreen buttons and event listeners once
@@ -1577,6 +1583,8 @@
 							return d.data[label] +'y';
 						} else if(label === 'stillbirth') {
 							return "SB";
+						} else if(label == 'probability') {
+							return d.data[label] + '%';
 						}
 						return d.data[label];
 					}
@@ -2120,27 +2128,26 @@
 			.attr("font-weight", opts.font_weight)
 			.text(ftext);
 	}
-
 	ptree.rebuild = function(opts) {
 		$("#"+opts.targetDiv).empty();
-		// Send data to servlet and fetch it back with probability calculation
-		$.ajax({
-			method: "POST",
-			url: "/pedigree",
-			data: {"data": JSON.stringify(opts.dataset)},
-			success: function(result) {
-				opts.dataset = result;
-			}
-		});
-
 		pedcache.add(opts);
 
-		try {
-			ptree.build(opts);
-		} catch(e) {
-			console.error(e);
-			throw e;
-		}
+		let data = {"data": opts.dataset};
+
+		// Send data to servlet and fetch it back with probability calculation
+		fetch('/pedigree', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', },
+			body: JSON.stringify(data)
+		}).then(response => response.json()).then(function (result) {
+			opts.dataset = result;
+			try {
+				ptree.build(opts);
+			} catch(e) {
+				console.error(e);
+				throw e;
+			}
+		});
 
 		try {
 			templates.update(opts);
@@ -3705,8 +3712,9 @@
 	function openEditDialog(opts, d) {
 		$('#node_properties').dialog({
 			autoOpen: false,
+			height: ($(window).height() > 750 ? 650 : $(window).height() - 30),
 			title: d.data.display_name,
-			width: ($(window).width() > 400 ? 450 : $(window).width()- 30)
+			width: ($(window).width() > 300 ? 350 : $(window).width()- 30)
 		});
 
 		var table = "<table id='person_details' class='table'>";
@@ -3721,6 +3729,9 @@
 
 		table += "<tr><td style='text-align:right'>Year Of Birth</td><td><input class='form-control' type='number' id='id_yob' min='1900' max='2050' name='yob' style='width:7em' value="+
 			(d.data.yob ? d.data.yob : "")+"></td></tr>";
+
+		table += "<tr><td style='text-align:right'>Total Probability</td><td><input class='form-control' type='number' id='id_prob' min='0' max='100' name='probability' style='width:7em' value="+
+			(d.data.probability ? d.data.probability : "")+"></td></tr>";
 
 		table += '<tr><td colspan="2" id="id_sex">' +
 			'<label class="radio-inline"><input type="radio" name="sex" value="M" '+(d.data.sex === 'M' ? "checked" : "")+'>Male</label>' +
@@ -3753,7 +3764,7 @@
 		//
 		var exclude = ["children", "name", "parent_node", "top_level", "id", "noparents",
 			"level", "age", "sex", "status", "display_name", "mother", "father",
-			"yob", "mztwin", "dztwin", "diagnosis_age"];
+			"yob", "mztwin", "dztwin", "diagnosis_age", "yob", "probability"];
 		$.merge(exclude, switches);
 		table += '<tr><td colspan="2"><strong>Age of Diagnosis:</strong></td></tr>';
 		$.each(opts.diseases, function(k, v) {
