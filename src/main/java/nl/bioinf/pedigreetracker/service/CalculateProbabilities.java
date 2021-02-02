@@ -4,18 +4,32 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.IOException;
-import java.lang.reflect.Array;
-import java.text.DecimalFormat;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+/**
+ *  The CalculateProbabilities class uses the pedigree data fetched from the PedigreesServlet and calculates the
+ *  probability offspring will contract a hereditary disease.
+ *
+ * @author Martijn van der Werff & Dennis Scheper
+ * @version 1.0
+ * @since 2021-02-03
+ */
+
 public class CalculateProbabilities {
 
+    /**
+     * This method is the engine of the program. It uses methods created later to converts the JSON String from the
+     * PedigreeServlet into the right data formats which can be used to do the probability calculations.
+     *
+     * @param jsonData The String from the PedigreeServlet
+     * @return String JSON data as String to update the pedigree
+     */
     public String start(String jsonData) {
+
         CalculateProbabilities pedigreeGenerator = new CalculateProbabilities();
         ArrayList<String> formatForDiseaseFinder =  pedigreeGenerator.createPedigree(jsonData);
         ArrayList<String> diseaseNodes = pedigreeGenerator.findCalcNodes(formatForDiseaseFinder);
@@ -24,6 +38,11 @@ public class CalculateProbabilities {
 
     }
 
+    /**
+     * Method creating an ArrayList of Strings which is used for further processing.
+     * @param jsonString JSON string form the PedigreeServlet
+     * @return the ArrayList of JSON Strings
+     */
     public ArrayList<String> createPedigree(String jsonString) {
         ArrayList<String> array = new ArrayList<>();
         JSONObject data = new JSONObject(jsonString);
@@ -36,7 +55,13 @@ public class CalculateProbabilities {
         return array;
     }
 
-    /* Only for recessive trait */
+    /**
+     * This method uses a pattern to find the JSON Strings which contain a disease. These are used later to calculate
+     * the probabilities.
+     * @param jsonStrings ArrayList of strings
+     * @return an ArrayList of the Strings which contain a disease.
+     */
+
     public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
 
         Pattern diseasePattern = Pattern.compile("diagnosis_age");
@@ -51,6 +76,14 @@ public class CalculateProbabilities {
         return nodesWithDisease;
     }
 
+    /**
+     * Because the model works with dominant and recessive diseases, this method checks if the disease which is added
+     * by the user is dominant or recessive. This is done because both types have different probability values. After
+     * this check is done the amount of diseases are measured and using the amount the probabilities are carefully
+     * calculated. At last these probabilities are added to the map.
+     * @param diseaseNodes the Strings which contain a disease
+     * @return Maps stored in an ArrayList containing the calculated probabilities per person
+     */
     public List<Map<String, String>> checkDiseaseType(ArrayList<String> diseaseNodes) {
 
         String[] acceptedDiseasesListRec = {
@@ -110,6 +143,14 @@ public class CalculateProbabilities {
         return listOfMaps;
     }
 
+    /**
+     * This laste method uses a nested HashMap to keep track of the parents of children and if the are carrying a
+     * disease. If they carry a disease the parents their ID's (inner map) are linked to the to the child (outer map).
+     * After this is done, the Maps are transformed to JSON objects and these JSON objects are turned into Strings.
+     * @param probParents The calculated probabilities which must be added to the JSON data
+     * @param nodes The persons (nodes) that are present in the pedigree
+     * @return String of JSON object which is send back to the user and updates the pedigree
+     */
     public String probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
         List<Map<String, String>> nodesToMap =
                 new ArrayList<>();
