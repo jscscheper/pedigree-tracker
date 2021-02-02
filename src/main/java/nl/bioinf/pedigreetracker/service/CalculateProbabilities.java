@@ -5,6 +5,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.IOException;
 import java.lang.reflect.Array;
+import java.text.DecimalFormat;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -96,23 +97,12 @@ public class CalculateProbabilities {
             node.put("Dominant", String.valueOf(dominantDisease));
             node.put("Recessive", String.valueOf(recessiveDisease));
         }
-        //System.out.println(listOfMaps);
 
         for (Map<String, String> map : listOfMaps) {
-            int amountDominantDiseases = 0;
-            int amountRecessiveDiseases = 0;
-            double probDom = 0;
-            double probRec = 0;
-            double totalProb = 0;
-            amountDominantDiseases = Integer.parseInt(map.get("Dominant"));
-            amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
-            for (int i = 0; i < amountDominantDiseases; i++) {
-                probDom += 1;
-            }
-            for (int i = 0; i < amountRecessiveDiseases; i++) {
-                probRec += ((double)3/2);
-            }
-            totalProb = (probDom * probRec);
+            int amountDominantDiseases = Integer.parseInt(map.get("Dominant"));
+            int amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
+            float totalProb = (float) (Math.pow(0.8125, amountDominantDiseases) *
+                                Math.pow(0.33, amountRecessiveDiseases) * 100);
             map.put("probability", String.valueOf(totalProb));
             map.remove("Dominant");
             map.remove("Recessive");
@@ -120,7 +110,7 @@ public class CalculateProbabilities {
         return listOfMaps;
     }
 
-    public String  probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
+    public String probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
         List<Map<String, String>> nodesToMap =
                 new ArrayList<>();
         for (String jsonString : nodes) {
