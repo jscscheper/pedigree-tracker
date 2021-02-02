@@ -39,10 +39,9 @@
                 <li class="nav-item" th:if="${session.user} != null">
                     <a class="nav-link" th:href="@{/profile}" th:text="${session.user.userName}"></a>
                 </li>
-                <li class="nav-link" th:if="${session.user} != null">
+                <li class="nav-item" th:if="${session.user} != null">
                     <form th:action="@{/logout}" method="post" class="nav-link">
-                        <button type="submit" th:text="#{logout.navcap}"
-                                class="btn btn-primary pull-right"></button>
+                        <button class="astext" th:text="#{logout.navcap}"></button>
                     </form>
                 </li>
             </ul>

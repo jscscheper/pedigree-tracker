@@ -55,7 +55,6 @@ public class PedigreeServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         // Get current pedigree data
-        //String data = request.getParameter("data");
         String data = request.getReader().lines()
                 .reduce("", (accumulator, actual) -> accumulator + actual);
 
@@ -63,7 +62,7 @@ public class PedigreeServlet extends HttpServlet {
         CalculateProbabilities prob = new CalculateProbabilities();
         String transformedData = prob.start(data);
 
-        // Tmp
+        // Set variable for saving
         HttpSession session = request.getSession();
         session.setAttribute("pedData", transformedData);
 

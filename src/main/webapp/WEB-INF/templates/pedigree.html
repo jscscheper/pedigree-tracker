@@ -8,7 +8,8 @@
     <link href="https://code.jquery.com/ui/1.12.1/themes/cupertino/jquery-ui.css" rel="stylesheet" type="text/css" media="all" />
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"
           rel="stylesheet" type="text/css" media="all" />
-    <link rel="icon" type="image/png" th:src="@{images/favicon.png}">
+    <link rel="icon" type="image/png" th:href="@{images/favicon.png}">
+    <link rel="stylesheet" th:href="@{css/general.css}">
     <link rel="stylesheet" th:href="@{css/ped.css}">
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3@5.16.0/dist/d3.min.js"></script>
@@ -37,21 +38,33 @@
     <label class="btn btn-primary">
         <input id="png_download" type="button" style="display: none;"/>PNG
     </label>
-    <div id="popupAdd" th:if="${param.id == null}">
-        <form id="addPedigree" method="post" th:action="@{/pedigree/add}">
-            <label for="inputAddTitle" th:text="#{form.title}"> _title_</label>
-            <input id="inputAddTitle" type="text" th:placeholder="#{title.placeholder}" name="title"/>
-            <label for="inputAddNotes" th:text="#{form.notes}"> _notes_</label>
-            <input id="inputAddNotes" type="text" th:placeholder="#{notes.placeholder}" name="notes"/>
-            <input type="submit" id="add-pedigree-button"
-               class="btn btn-primary" th:text="#{form.button.save}" aria-disabled="false">
-        </form>
-        <button id="closeMenuButton" onclick="div_hide('popupAdd')" class="btn btn-primary"
-                th:text="#{form.button.close}"></button>
-    </div>
     <button id="popupAddButton" th:if="${param.id == null}" onclick="div_show('popupAdd')"
             class="btn btn-primary" th:text="#{form.button.save}">_pedigree_</button>
+    <button id="popupUpdateButton" th:if="${param.id != null}" onclick="div_show('popupUpdate')"
+            class="btn btn-primary " th:text="#{form.button.update}"></button>
+    <label class="btn btn-primary">
+        <input id="fh_edit_settings" type="button" style="display: none;"/><i class="fa fa-cog" aria-hidden="true"></i>
+    </label>
+</div>
+<div class="container text-center">
+    <div id="popupAdd" th:if="${param.id == null}">
+            <div class="container">
+                <form id="addPedigree" method="post" th:action="@{/pedigree/add}">
+                    <label for="inputAddTitle" th:text="#{form.title}"> _title_</label>
+                    <input id="inputAddTitle" type="text" th:placeholder="#{title.placeholder}" name="title"/>
+                    <label for="inputAddNotes" th:text="#{form.notes}"> _notes_</label>
+                    <input id="inputAddNotes" type="text" th:placeholder="#{notes.placeholder}" name="notes"/>
+                    <input type="submit" id="add-pedigree-button"
+                           class="btn btn-primary" aria-disabled="false">
+                </form>
+                <button id="closeMenuButton" onclick="div_hide('popupAdd')" class="btn btn-primary"
+                        th:text="#{form.button.close}"></button>
+            </div>
+        </div>
+    </div>
+<div class="container text-center">
     <div id="popupUpdate" th:if="${param.id != null}">
+            <div class="container">
         <form id="updatePedigree" method="post" th:action="@{/pedigree/update}">
             <label for="inputUpdateTitle" th:text="#{form.title}"> _title_</label>
             <input id="inputUpdateTitle" type="text" th:placeholder="#{title.placeholder}" name="title"/>
@@ -59,16 +72,14 @@
             <input id="inputUpdateNotes" type="text" th:placeholder="#{notes.placeholder}" name="notes"/>
             <input id="idPed" type="hidden" name="id" th:value="${param.id}"/>
             <input type="submit" id="update-pedigree-button"
-               class="btn btn-primary" th:text="#{form.button.update}" aria-disabled="false">
-            </form>
+                   class="btn btn-primary" aria-disabled="false">
+        </form>
         <button id="closeMenuButton" onclick="div_hide('popupUpdate')" class="btn btn-primary"
                 th:text="#{form.button.close}"></button>
+            </div>
+        </div>
     </div>
-    <button id="popupUpdateButton" th:if="${param.id != null}" onclick="div_show('popupUpdate')"
-            class="btn btn-primary " th:text="#{form.button.update}"></button>
-    <label class="btn btn-primary">
-        <input id="fh_edit_settings" type="button" style="display: none;"/><i class="fa fa-cog" aria-hidden="true"></i>
-    </label>
+<div class="text-center">
     <div id="pedigree_data"></div>
     <div id="pedigree_edit"></div>
     <div id="node_properties"></div>
@@ -103,7 +114,6 @@
 
     if (pedID !== null && pedID !== undefined) {
         $.holdReady(true);      // Hold before document is loaded
-        sessionStorage.clear(); // Avoid conflicts with previous builds
         var load_url = "/pedigree/load";
         $.getJSON({
             url: load_url,

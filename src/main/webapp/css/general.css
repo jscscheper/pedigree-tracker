@@ -1,0 +1,26 @@
+.astext {
+    background:none;
+    border:none;
+    margin:0;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+}
+
+.astext:hover, .astext:focus {
+    text-decoration: none;
+}
+
+.astext.disabled {
+    color: #888;
+    pointer-events: none;
+    cursor: default;
+}
+
+.nav-pills .astext.active,
+.nav-pills .show > .astext {
+    color: #fff;
+    background-color: #78c2ad;
+}
+
+

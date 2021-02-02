@@ -5,33 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css"
           integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
-    <link rel="icon" type="image/png" th:src="@{images/favicon.png}">
+    <link rel="icon" type="image/png" th:href="@{images/favicon.png}">
+    <link rel="stylesheet" th:href="@{css/general.css}">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-    <title th:title="${session.user.userName}"></title>
+    <title>Profile</title>
 </head>
 <body>
 <div th:insert="template :: navbar"></div>
-
-<div id="container" th:each="pedigree:${allUserPedigrees}">
-<div class="card text-center">
-    <div class="card-header" th:text="#{profile.title}">
+<br>
+<br>
+<br>
+<div class="container" th:each="pedigree:${allUserPedigrees}">
+    <div class="row">
+        <div class="col-lg-12 d-flex1">
+            <div class="card text-center">
+                <div class="card-header" th:text="#{profile.title}">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title" th:if="${pedigree.getTitle() != null}" th:text="${pedigree.getTitle()}">_title_</h5>
+                    <hr>
+                    <p class="card-text" th:if="${pedigree.getNotes() != null}" th:text="${pedigree.getNotes()}">_notes_</p>
+                    <a class="btn btn-primary" th:href="@{/pedigree(id=${pedigree.getPedigreeID()})}"
+                       th:text="#{profile.modify}">_id-link_</a>
+                </div>
+                <form id="delete-pedigree" th:action="@{/pedigree/delete}" method="POST" th:object="${pedigree}">
+                    <input type="hidden" name="id" th:value="*{pedigreeID}"/>
+                    <input type="submit" id="delete-pedigree-button"
+                    class="btn btn-primary" th:value="#{profile.delete}" aria-disabled="false">
+                </form>
+                <br>
+                <div class="card-footer text-muted" th:text="${pedigree.getCreatedDate()}">
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="card-body">
-        <h5 class="card-title" th:if="${pedigree.getTitle() != null}" th:text="${pedigree.getTitle()}">_title_</h5>
-        <p class="card-text" th:if="${pedigree.getNotes() != null}" th:text="${pedigree.getNotes()}">_notes_</p>
-        <li class="btn btn-primary"><a class="nav-link" th:href="@{/pedigree(id=${pedigree.getPedigreeID()})}"
-            th:text="#{profile.modify}"><span class="glyphicon glyphicon-user"></span>_id-link_</a></li>
-        <form id="delete-pedigree" th:action="@{/pedigree/delete}" method="POST" th:object="${pedigree}">
-            <input type="hidden" name="id" th:value="*{pedigreeID}"/>
-            <input type="submit" id="delete-pedigree-button"
-                   class="btn btn-default" th:value="#{profile.delete}" aria-disabled="false">
-        </form>
-    </div>
-    <div class="card-footer text-muted" th:text="${pedigree.getLastModified()}">
-    </div>
+    <br>
 </div>
-</div>
+<br>
 <div th:insert="template :: footer"></div>
 </body>
 </html>
