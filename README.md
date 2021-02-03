@@ -42,7 +42,11 @@ A library that is used for converting Java Objects into JSON representation, and
 
 - [JSON][json] (version 20171018)
 
-Just as GSON, JSON is used as a serializer and deserializer for JSON representations. JSON libraries are nonstandardized and some function better in areas that others do not.
+Just as GSON, JSON is used as a serializer and deserializer for JSON representations.
+
+- [Jackson Databind][jackson] (version 2.2.1)
+
+A general data-binding library for JSON formats. JSON libraries are nonstandardized and some function better in some areas than others.
 
 Gradle makes it quite easy to install new dependencies; this can be achieved by defining them in a `build.gradle` file. It can be done as follows.
 
@@ -56,15 +60,17 @@ dependencies {
   implementation 'mysql:mysql-connector-java:8.0.21'
   // DButils (local)
   compile files('<path-to-your-cnf-file/DButils-1.0.2.jar>')
-  // JSON
+  // JSON-related
   implementation 'com.google.code.gson:gson:2.8.6'
   implementation 'org.json:json:20171018'
+  // Jackson Databind
+  compile group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.2.1'
 }
 ```
 
 **Step 4: A Web Server**
 
-The running of this application is served by [Tomcat][tomcat] (version 9.0.41). Tomcat implements Java applications to run on local servers and needs to be installed outside of Gradle. After downloading and extracting to a suitable location, test if Tomcat can make a connection by making `bin/*.sh` an executable, running `startup.sh` and directing your browser to `http://localhost:8080/`. If all went well, you should see the management page. For integration in an IDE of your choice, please check instructions.
+The running of this application is served by [Tomcat][tomcat] (version 9.0.41). Tomcat implements Java applications to run on local servers and needs to be installed outside of Gradle. After downloading and extracting to a suitable location, test if Tomcat can make a connection by making `bin/*.sh` an executable, running `startup.sh` and directing your browser to `http://localhost:8080/`. If all went well, you should see the management page. For integration in an IDE of your choice, please check the instructions.
 
 **Step 5: Configure Web Settings**
 
@@ -72,7 +78,7 @@ To ensure local storage of uploaded files, the adjustment of some parameters in 
 
 **Step 6: Creating A Database**
 
-To create a functional database, a (local) MySQL server is a necessity. Instructions on setup can be followed [here][mysql-instructions]. Most modern-day Java-based IDEs offer some sort of database integration. For example, one of the most used IDEs, IntelliJ, came up with a tutorial you can follow [here][intellij-instructions]. Next, it is essential to create the tables for database storage; under `./src/main/java/nl/bioinf/pedigreetracker/database` is a file called `createDatabase.sql`. Execute this file to create all involved tables. After that, make sure a `.my.cnf` file is in the root of your home directory - with all necessary information - to ensure a smooth connection is made. An example of such a file can be seen underneath. 
+To create a functional database, a (local) MySQL server is a necessity. Instructions on setup can be followed [here][mysql-instructions]. Most modern-day Java-based IDEs offer some sort of database integration. For example, one of the most used IDEs, IntelliJ, came up with a tutorial you can follow [here][intellij-instructions]. Next, it is essential to create the tables for database storage; under `.src/main/resources` is a file called `createDatabase.sql`. Execute this file to create all involved tables. After that, make sure a `.my.cnf` file is in the root of your home directory - with all necessary information - to ensure a smooth connection is made. An example of such a file can be seen underneath. 
 
 ```console
 [client]
@@ -84,7 +90,7 @@ database=<default database>
 
 **Step 7: Run Configuration**
 
-As every IDE has a different method of running configuration, please check instructions. However, the base url must be pointed to `/home` (`http://localhost:8080/home` (depending on your port number)).
+As every IDE has a different method of running configuration, please check instructions. However, the base URL must be pointed to `/home` (`http://localhost:8080/home` (depending on your port number)).
 
 ## Usage
 
@@ -109,3 +115,4 @@ If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl]
 [gson]: https://mvnrepository.com/artifact/com.google.code.gson/gson/2.7
 [json]: https://mvnrepository.com/artifact/org.json/json
 [tomcat]: http://tomcat.apache.org/
+[jackson]: https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind

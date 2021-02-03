@@ -3712,7 +3712,7 @@
 	function openEditDialog(opts, d) {
 		$('#node_properties').dialog({
 			autoOpen: false,
-			height: ($(window).height() > 750 ? 650 : $(window).height() - 30),
+			height: ($(window).height() > 300 ? 350 : $(window).height() - 30),
 			title: d.data.display_name,
 			width: ($(window).width() > 300 ? 350 : $(window).width()- 30)
 		});
