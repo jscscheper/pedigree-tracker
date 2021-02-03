@@ -134,8 +134,11 @@ public class CalculateProbabilities {
         for (Map<String, String> map : listOfMaps) {
             int amountDominantDiseases = Integer.parseInt(map.get("Dominant"));
             int amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
-            float totalProb = (float) (Math.pow(0.8125, amountDominantDiseases) *
-                                Math.pow(0.33, amountRecessiveDiseases) * 100);
+            float totalProb = (float) (0.8125 * (float)amountDominantDiseases *
+                    (0.33 * (float)amountRecessiveDiseases) * 100);
+            if (totalProb > 100) {
+                totalProb = 100;
+            }
             map.put("probability", String.valueOf(totalProb));
             map.remove("Dominant");
             map.remove("Recessive");
