@@ -16,6 +16,10 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+/**
+ * A servlet that deletes a pedigree entry from the database
+ */
+
 @WebServlet(name = "PedigreeDeleteServlet", urlPatterns = "/pedigree/delete")
 public class PedigreeDeleteServlet extends HttpServlet {
     final DatabaseInterface source = DatabaseInitializer.getDataSource();
@@ -29,6 +33,5 @@ public class PedigreeDeleteServlet extends HttpServlet {
             ex.printStackTrace();
         }
         response.sendRedirect("/profile");
-        // message?
     }
 }

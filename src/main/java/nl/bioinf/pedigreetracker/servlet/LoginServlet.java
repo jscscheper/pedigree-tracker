@@ -58,6 +58,7 @@ public class LoginServlet extends HttpServlet {
                 request.getLocale());
 
         HttpSession session = request.getSession();
+        // Gets URL parameter 'next' if given
         String next = request.getParameter("next");
 
         if (session.getAttribute("user") == null) {
@@ -67,6 +68,7 @@ public class LoginServlet extends HttpServlet {
                                                             userAuthenticated.getUserName(),
                                                             userAuthenticated.getEmail(),
                                                             userAuthenticated.getRole()));
+                // If no next is given, redirect to profile
                 if (next == null || next.equals("")) {
                     next = "profile";
                 }
@@ -94,6 +96,7 @@ public class LoginServlet extends HttpServlet {
         HttpSession session = request.getSession();
         String message = "";
 
+        // Check whether a message from the web filter is filled in
         if (session.getAttribute("message") != null) {
             message = session.getAttribute("message").toString();
         }

@@ -60,11 +60,13 @@ public class FileUploadServlet extends HttpServlet {
         String notes = request.getParameter("notes");
         User user = (User) session.getAttribute("user");
 
+        // Checks whether an upload directory exists
         File fileSaveDir = new File(this.uploadDir);
         if (! fileSaveDir.exists()) {
             throw new IllegalStateException("Upload dir does not exist: " + this.uploadDir);
         }
 
+        // Handles every file that a user uploads
         for (Part part : request.getParts()) {
             if (part.getName().equals("fileData")) {
                 String extension = "";
@@ -73,10 +75,12 @@ public class FileUploadServlet extends HttpServlet {
                 if (i > 0) {
                     extension = fileName.substring(i + 1);
                 }
+                // Checks if extension is txt
                 if (extension.equals("txt")) {
                     String wholeLocation = this.uploadDir + File.separator + fileName;
                     part.write(wholeLocation);
                     FileHandler handler = new FileHandler();
+                    // Save to database
                     handler.SaveToDB(title, notes, wholeLocation, user.getUserID());
                     message = "Upload successful! Go to your profile to load it into the pedigree build environment.";
                 } else {

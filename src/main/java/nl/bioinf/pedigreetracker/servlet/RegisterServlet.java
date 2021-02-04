@@ -83,6 +83,7 @@ public class RegisterServlet extends HttpServlet {
         if (session.isNew() || session.getAttribute("user")  == null) {
             boolean uniqueUser = checkUser(user, password, passwordConfirm, email);
             if(uniqueUser) {
+                // Add a newly registered user to the database
                 addUser(user, password, email, Role.USER);
                 nextPage = "home";
             } else {
@@ -101,7 +102,6 @@ public class RegisterServlet extends HttpServlet {
         } catch (DatabaseException ex) {
             ex.printStackTrace();
         }
-        // Has to be deleted, but no solution has been found yet!
         return true;
     }
 

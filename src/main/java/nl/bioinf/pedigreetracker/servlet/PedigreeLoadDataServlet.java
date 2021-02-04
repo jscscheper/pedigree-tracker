@@ -19,6 +19,10 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
+/**
+ * A servlet that loads a specific requested pedigree from the database
+ */
+
 @WebServlet(name = "PedigreeLoadDataServlet", urlPatterns = "/pedigree/load")
 public class PedigreeLoadDataServlet extends HttpServlet {
     final DatabaseInterface source = DatabaseInitializer.getDataSource();

@@ -19,6 +19,10 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+/**
+ * A servlet that adds pedigree data to the database
+ */
+
 @WebServlet(name = "PedigreeAddServlet", urlPatterns = "/pedigree/add")
 public class PedigreeAddServlet extends HttpServlet {
     final DatabaseInterface source = DatabaseInitializer.getDataSource();
@@ -27,7 +31,7 @@ public class PedigreeAddServlet extends HttpServlet {
             ServletException, IOException {
         HttpSession session = request.getSession();
 
-        // Get the essentials
+        // Get the essential parameters
         String title = request.getParameter("title");
         String notes = request.getParameter("notes");
         String jsonData = (String) session.getAttribute("pedData");
@@ -43,6 +47,5 @@ public class PedigreeAddServlet extends HttpServlet {
             ex.printStackTrace();
         }
         response.sendRedirect("/pedigree");
-        // message?
     }
 }

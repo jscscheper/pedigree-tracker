@@ -58,6 +58,7 @@ public class ProfileServlet extends HttpServlet {
                 request.getServletContext(),
                 request.getLocale());
         try {
+            // Gets all pedigrees a user has made
             List<Pedigree> allPedigrees = source.getAllPedigrees(user.getUserID());
             ctx.setVariable("allUserPedigrees", allPedigrees);
         } catch (DatabaseException ex) {

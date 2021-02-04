@@ -19,6 +19,10 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+/**
+ * A servlet that updates a pedigree entry
+ */
+
 @WebServlet(name = "PedigreeUpdateServlet", urlPatterns = "/pedigree/update")
 public class PedigreeUpdateServlet extends HttpServlet {
     final DatabaseInterface source = DatabaseInitializer.getDataSource();
