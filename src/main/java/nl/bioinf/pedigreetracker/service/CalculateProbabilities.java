@@ -29,13 +29,11 @@ public class CalculateProbabilities {
      * @return String JSON data as String to update the pedigree
      */
     public String start(String jsonData) {
-
         CalculateProbabilities pedigreeGenerator = new CalculateProbabilities();
         ArrayList<String> formatForDiseaseFinder =  pedigreeGenerator.createPedigree(jsonData);
         ArrayList<String> diseaseNodes = pedigreeGenerator.findCalcNodes(formatForDiseaseFinder);
         List<Map<String, String>> diseasesChecked = checkDiseaseType(diseaseNodes);
         return probChilds(diseasesChecked, formatForDiseaseFinder);
-
     }
 
     /**
@@ -43,7 +41,7 @@ public class CalculateProbabilities {
      * @param jsonString JSON string form the PedigreeServlet
      * @return the ArrayList of JSON Strings
      */
-    public ArrayList<String> createPedigree(String jsonString) {
+    private ArrayList<String> createPedigree(String jsonString) {
         ArrayList<String> array = new ArrayList<>();
         JSONObject data = new JSONObject(jsonString);
         JSONArray jsonArray = data.getJSONArray("data");
@@ -61,9 +59,7 @@ public class CalculateProbabilities {
      * @param jsonStrings ArrayList of strings
      * @return an ArrayList of the Strings which contain a disease.
      */
-
-    public ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
-
+    private ArrayList<String> findCalcNodes(ArrayList<String> jsonStrings) {
         Pattern diseasePattern = Pattern.compile("diagnosis_age");
         ArrayList<String> nodesWithDisease = new ArrayList<>();
         for (String s : jsonStrings) {
@@ -72,7 +68,6 @@ public class CalculateProbabilities {
                 nodesWithDisease.add(s);
             }
         }
-        //System.out.println(nodesWithDisease);
         return nodesWithDisease;
     }
 
@@ -84,7 +79,7 @@ public class CalculateProbabilities {
      * @param diseaseNodes the Strings which contain a disease
      * @return Maps stored in an ArrayList containing the calculated probabilities per person
      */
-    public List<Map<String, String>> checkDiseaseType(ArrayList<String> diseaseNodes) {
+    private List<Map<String, String>> checkDiseaseType(ArrayList<String> diseaseNodes) {
 
         String[] acceptedDiseasesListRec = {
                 "Cystic fibrosis", "Sickle-cell disease", "Tay-Sachs disease", "Oculocutaneous Albinism",
@@ -92,7 +87,7 @@ public class CalculateProbabilities {
                 "Glycogen storage disease", "Gaucher disease", "Canavan disease",
                 "Neutropenia", "Ellis-van Creveld syndrome", "Niemann-Pick disease", "Robert's syndrome"};
 
-        String[] acceptedDiseasesListDominant = {"Huntington's disease", "Neurofibromatosis type 1",
+        String[] acceptedDiseasesListDominant = {"Huntington disease", "Neurofibromatosis type 1",
                 "Neurofibromatosis type 2", "Marfan syndrome", "Hereditary nonpolyposis colorectal cancer",
                 "Hereditary multiple exostoses", "Exostoses", "Tuberous sclerosis", "Von Willebrand disease",
                 "Acute intermittent porphyria"};
@@ -134,11 +129,8 @@ public class CalculateProbabilities {
         for (Map<String, String> map : listOfMaps) {
             int amountDominantDiseases = Integer.parseInt(map.get("Dominant"));
             int amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
-            float totalProb = (float) (0.8125 * (float)amountDominantDiseases *
-                    (0.33 * (float)amountRecessiveDiseases) * 100);
-            if (totalProb > 100) {
-                totalProb = 100;
-            }
+            float totalProb = (float) (Math.pow(0.8125, amountDominantDiseases) *
+                    Math.pow(0.33, amountRecessiveDiseases) * 100);
             map.put("probability", String.valueOf(totalProb));
             map.remove("Dominant");
             map.remove("Recessive");
@@ -147,14 +139,14 @@ public class CalculateProbabilities {
     }
 
     /**
-     * This laste method uses a nested HashMap to keep track of the parents of children and if the are carrying a
+     * This last method uses a nested HashMap to keep track of the parents of children and if the are carrying a
      * disease. If they carry a disease the parents their ID's (inner map) are linked to the to the child (outer map).
      * After this is done, the Maps are transformed to JSON objects and these JSON objects are turned into Strings.
      * @param probParents The calculated probabilities which must be added to the JSON data
      * @param nodes The persons (nodes) that are present in the pedigree
      * @return String of JSON object which is send back to the user and updates the pedigree
      */
-    public String probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
+    private String probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
         List<Map<String, String>> nodesToMap =
                 new ArrayList<>();
         for (String jsonString : nodes) {
@@ -174,11 +166,9 @@ public class CalculateProbabilities {
         ArrayList<String> innerKeys = new ArrayList<>();
         while (iteratorParents.hasNext()) {
             Map<String, String> parent = iteratorParents.next();
-            System.out.println(parent);
             innerMap1.put(parent.get("name"), parent.get("probability"));
             innerKeys.add(parent.get("name"));
         }
-        //System.out.println(parentNamesProbs);
 
         Iterator<Map<String, String>> iteratorNodes =
                 nodesToMap.iterator();
@@ -187,7 +177,6 @@ public class CalculateProbabilities {
 
             probs += Double.parseDouble(innerMap1.get(key));
         }
-        //System.out.println(probs);
         ArrayList<String> outerKeys = new ArrayList<>();
         while (iteratorNodes.hasNext()) {
             Map<String, String> node = iteratorNodes.next();
@@ -202,7 +191,6 @@ public class CalculateProbabilities {
             Set<String> nodeKeys = node.keySet();
             for (String key : nodeKeys) {
                 if (key.contains("diagnosis_age") && outerKeys.contains(node.get("name"))) {
-                    //System.out.println("this person is ill");
                     for (String keyOuter : outerKeys) {
                         if (keyOuter.equals(node.get("name")))
                             outerMap.remove(keyOuter);
@@ -210,18 +198,12 @@ public class CalculateProbabilities {
                 }
             }
         }
-
         for (String key : innerKeys) {
             if (outerKeys.contains(key)) {
                 innerMap1.remove(key);
             }
         }
-
-        System.out.println(outerMap);
-
         for (var Entry : outerMap.entrySet()) {
-            String keys = Entry.getKey();
-            // ...
             for (var nameEntry : Entry.getValue().entrySet()) {
                 String nodeId = nameEntry.getKey();
                 String nodeProb = nameEntry.getValue();
@@ -232,30 +214,18 @@ public class CalculateProbabilities {
                 }
             }
         }
-
         ObjectMapper mapper = new ObjectMapper();
         ArrayList<String> jsonPedigreeInput = new ArrayList<>();
         for (Map<String, String> map : nodesToMap) {
-
             try {
-
                 // convert map to JSON string
                 String json = mapper.writeValueAsString(map);
-
                 jsonPedigreeInput.add(json);
-
-                json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(map);
-
-                //System.out.println(json);   // pretty-print
-
             } catch (JsonProcessingException e) {
                 e.printStackTrace();
             }
         }
-        String jsonPedigreeInputString = "";
-        jsonPedigreeInputString = jsonPedigreeInput.toString();
-        System.out.println(jsonPedigreeInputString);
 
-        return jsonPedigreeInputString;
+        return jsonPedigreeInput.toString();
     }
 }

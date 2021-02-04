@@ -17,10 +17,10 @@
         <servlet-class>nl.bioinf.pedigreetracker.servlet.FileUploadServlet</servlet-class>
         <init-param>
             <param-name>upload_dir</param-name>
-            <param-value>C:\Users\Dennis\Desktop\repos\schoolprojecten\thema10\src\main\webapp/data</param-value>
+            <param-value>...</param-value>
         </init-param>
         <multipart-config>
-            <location>C:\Users\Dennis\Desktop\repos\schoolprojecten\thema10\src\main\webapp/data</location>
+            <location>...</location>
             <max-file-size>20848820</max-file-size>
             <max-request-size>418018841</max-request-size>
             <file-size-threshold>1048576</file-size-threshold>

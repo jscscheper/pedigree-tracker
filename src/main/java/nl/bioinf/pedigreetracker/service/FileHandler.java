@@ -15,6 +15,9 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class FileHandler {
+    /**
+     * @param Title,
+     */
     final DatabaseInterface source = DatabaseInitializer.getDataSource();
 
     public void SaveToDB(String title, String notes, String jsonData, int userID){
