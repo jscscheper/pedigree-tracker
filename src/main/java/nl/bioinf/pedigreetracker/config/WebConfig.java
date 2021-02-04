@@ -15,12 +15,19 @@ import javax.servlet.ServletContextListener;
 import javax.servlet.annotation.WebListener;
 import javax.servlet.http.HttpServletResponse;
 
+/**
+ * A class that defines basic configuration of the entire web application
+ */
+
 @WebListener
 public class WebConfig implements ServletContextListener {
     private static TemplateEngine templateEngine;
 
     @Override
     public void contextInitialized(ServletContextEvent servletContextEvent) {
+        /**
+         * A method that initializes the template engine
+         */
         System.out.println("[WebConfig] Initializing template engine");
         createTemplateEngine(servletContextEvent.getServletContext());
         String dbType = servletContextEvent.getServletContext().getInitParameter("db-type");
@@ -51,7 +58,7 @@ public class WebConfig implements ServletContextListener {
     }
 
     /**
-     * serves the template engine that was created at application startup.
+     * Serves the template engine that was created at application startup.
      * @return
      */
     public static TemplateEngine getTemplateEngine() {

@@ -11,6 +11,10 @@ import nl.bioinf.pedigreetracker.models.User;
 
 import java.util.List;
 
+/**
+ * An interface that covers every database-interaction possible
+ */
+
 public interface DatabaseInterface {
     void connect() throws DatabaseException;
 

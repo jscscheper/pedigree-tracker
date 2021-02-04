@@ -5,6 +5,9 @@
 
 package nl.bioinf.pedigreetracker.database;
 
+/**
+ * A class that handles every possible database exception
+ */
 
 public class DatabaseException extends Exception {
     public DatabaseException() {
