@@ -5,6 +5,14 @@
 
 package nl.bioinf.pedigreetracker.models;
 
+/**
+ *  The User class is used to fetch the correct information from the servlet and stores this in a User object.
+ *
+ * @author Martijn van der Werff & Dennis Scheper
+ * @version 1.0
+ * @since 2021-02-03
+ */
+
 public class User {
     private int userID;
     private String userName;

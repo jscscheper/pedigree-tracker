@@ -14,6 +14,15 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
+/**
+ *  The AuthenticationFilter class is used to validate whether a user in logged in or not. When a user is not logged in
+ *  the user is redirected to the login page.
+ *
+ * @author Martijn van der Werff & Dennis Scheper
+ * @version 1.0
+ * @since 2021-02-03
+ */
+
 @WebFilter(urlPatterns = {"/pedigree/*", "/profile/*"})
 public class AuthenticationFilter implements Filter {
 
@@ -32,8 +41,10 @@ public class AuthenticationFilter implements Filter {
             if (user == null) {
                 System.out.println("[AuthenticationFilter] STATUS: This is no authenticated user, " +
                         "you'll be redirected to '/login'");
-                // This is not working too great at this moment! Adjustment is needed.
+
                 session.setAttribute("message", "You need to login to view this page!");
+                // Establishes an URL next parameter that redirects a user to the previously requested page,
+                // instead of redirecting to the standard profile page
                 String nextUrl = req.getRequestURL().toString();
                 String parameter = nextUrl.substring(nextUrl.lastIndexOf(':') + 6);
                 ((HttpServletResponse) response).sendRedirect("/login?next=" + parameter);

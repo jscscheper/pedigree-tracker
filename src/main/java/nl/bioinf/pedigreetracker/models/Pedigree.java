@@ -5,6 +5,14 @@
 
 package nl.bioinf.pedigreetracker.models;
 
+/**
+ *  The Pedigree class is used to fetch the correct information from the user to store this in the database.
+ *
+ * @author Martijn van der Werff & Dennis Scheper
+ * @version 1.0
+ * @since 2021-02-03
+ */
+
 public class Pedigree {
     private int pedigreeID;
     private String title;
