@@ -93,6 +93,7 @@ public class CalculateProbabilities {
                 "Acute intermittent porphyria"};
         List<Map<String, String>> listOfMaps =
                 new ArrayList<>();
+        // Builds a map for each node (as String) in the Arraylist
         for (String jsonString : diseaseNodes) {
             try {
                 ObjectMapper mapper = new ObjectMapper();
@@ -103,19 +104,26 @@ public class CalculateProbabilities {
                 e.printStackTrace();
             }
         }
+
+        // Creates iterator object
         Iterator<Map<String, String>> iterator =
                 listOfMaps.iterator();
+
+        // Loops through the list op maps, in which each map is a node
         while (iterator.hasNext()) {
             int dominantDisease = 0;
             int recessiveDisease = 0;
             Map<String, String> node = iterator.next();
+            // Loops all keys per node and replaces the "_" for " "
             for (String key : node.keySet()) {
                 key = key.replaceAll("_", " ");
+                // Checks if the key contains one of the diseases in the dominant list
                 for (String s : acceptedDiseasesListDominant) {
                     if (key.contains(s)) {
                         dominantDisease++;
                     }
                 }
+                // Checks if the key contains one of the diseases in the recessive list
                 for (String s : acceptedDiseasesListRec) {
                     if (key.contains(s)) {
                         recessiveDisease++;
@@ -126,11 +134,13 @@ public class CalculateProbabilities {
             node.put("Recessive", String.valueOf(recessiveDisease));
         }
 
+        // Counts the amount if dominant and recessive diseases per node and calculates the probability
         for (Map<String, String> map : listOfMaps) {
             int amountDominantDiseases = Integer.parseInt(map.get("Dominant"));
             int amountRecessiveDiseases = Integer.parseInt(map.get("Recessive"));
             float totalProb = (float) (Math.pow(0.8125, amountDominantDiseases) *
                     Math.pow(0.33, amountRecessiveDiseases) * 100);
+            // Probability added to the node
             map.put("probability", String.valueOf(totalProb));
             map.remove("Dominant");
             map.remove("Recessive");
@@ -149,6 +159,7 @@ public class CalculateProbabilities {
     private String probChilds(List<Map<String, String>> probParents, ArrayList<String> nodes) {
         List<Map<String, String>> nodesToMap =
                 new ArrayList<>();
+        // Each node transformed to a map
         for (String jsonString : nodes) {
             try {
                 ObjectMapper mapper = new ObjectMapper();
@@ -160,10 +171,15 @@ public class CalculateProbabilities {
             }
         }
 
+        // Iterator object to loop through the the parent maps with probabilities and id's
         Iterator<Map<String, String>> iteratorParents = probParents.iterator();
+
+        // Inner and outer map for link the child id's to the id's and probabilities of the parents
         HashMap<String, HashMap<String, String>> outerMap = new HashMap<String, HashMap<String, String>>();
         HashMap<String, String> innerMap1 = new HashMap<String, String>();
         ArrayList<String> innerKeys = new ArrayList<>();
+
+        // Adds the id and probability of a parent te the inner map
         while (iteratorParents.hasNext()) {
             Map<String, String> parent = iteratorParents.next();
             innerMap1.put(parent.get("name"), parent.get("probability"));
@@ -173,11 +189,17 @@ public class CalculateProbabilities {
         Iterator<Map<String, String>> iteratorNodes =
                 nodesToMap.iterator();
         double probs = 0;
+        // Adds the probability value to each key
         for (String key : innerMap1.keySet()) {
 
             probs += Double.parseDouble(innerMap1.get(key));
         }
         ArrayList<String> outerKeys = new ArrayList<>();
+        /*
+         If node values of father and mother are in the map with the parent id's and probabilities then the key
+         of the child is added to the outer map like this: {child1={mother1=1.0, father1=-.0}}. This keeps track
+         of the carrying parents per child.
+         */
         while (iteratorNodes.hasNext()) {
             Map<String, String> node = iteratorNodes.next();
             if (innerMap1.containsKey(node.get("father")) || innerMap1.containsKey(node.get("mother"))) {
@@ -185,9 +207,12 @@ public class CalculateProbabilities {
                 outerKeys.add(node.get("name"));
                 node.put("probability", String.valueOf(probs));
             }
+            // When key "noparents" is present the child can't have a probability
             if (node.containsKey("noparents")) {
                 node.remove("probability");
             }
+
+            // When a child is sick the probability is removed because it is no longer needed
             Set<String> nodeKeys = node.keySet();
             for (String key : nodeKeys) {
                 if (key.contains("diagnosis_age") && outerKeys.contains(node.get("name"))) {
@@ -203,6 +228,8 @@ public class CalculateProbabilities {
                 innerMap1.remove(key);
             }
         }
+
+        // Adds the probability to the nodes when they are present in outer map as key
         for (var Entry : outerMap.entrySet()) {
             for (var nameEntry : Entry.getValue().entrySet()) {
                 String nodeId = nameEntry.getKey();
@@ -214,6 +241,8 @@ public class CalculateProbabilities {
                 }
             }
         }
+
+        // Maps transformed to JSON objects string which are used to store the data.
         ObjectMapper mapper = new ObjectMapper();
         ArrayList<String> jsonPedigreeInput = new ArrayList<>();
         for (Map<String, String> map : nodesToMap) {
