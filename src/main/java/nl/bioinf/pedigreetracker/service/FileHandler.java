@@ -16,7 +16,13 @@ import java.util.Date;
 
 public class FileHandler {
     /**
-     * @param Title,
+     * This class handles whenever a user uploads a text file with pedigree data in
+     * JSON format and stores it into the database.
+     * @param Title of the pedigree
+     * @param Notes of the pedigree
+     * @param jsonData, the text file containing json representation with the pedigree data
+     * @param userID, the ID of the user that is uploading a file
+     * @throws Exception if unable to insert into database
      */
     final DatabaseInterface source = DatabaseInitializer.getDataSource();
 
