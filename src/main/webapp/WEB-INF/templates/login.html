@@ -1,36 +1,65 @@
 <!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Login</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css"
-          integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
+        integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
     <link th:href="@{css/login.css}" rel="stylesheet">
     <link rel="icon" type="image/png" th:href="@{images/favicon.png}">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 </head>
-<body class="text-center">
-<form class="form-signin" action="login" method="POST">
-    <h1 class="h3 mb-3 font-weight-normal" th:text="#{login.title}">_login_</h1>
-    <a th:href="@{/home}">
-        <img class="img mb-4" th:src="@{images/favicon.png}" width="72" height="72">
-    </a>
-    <div class="form-group">
-        <label for="inputUsername" class="control-label" th:text="#{login.username}"></label>
-        <input id="inputUsername" type="text" class="form-control" th:placeholder="#{username.placeholder}" name="username" required autofocus>
+
+<body>
+    <div class="login-container">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <a th:href="@{/home}">
+                        <img class="img mb-3" th:src="@{images/favicon.png}" width="72" height="72" alt="Logo">
+                    </a>
+                    <h1 class="h3 font-weight-normal" th:text="#{login.title}">_login_</h1>
+                </div>
+
+                <form action="login" method="POST">
+                    <div class="form-group">
+                        <label for="inputUsername" class="control-label" th:text="#{login.username}"></label>
+                        <input id="inputUsername" type="text" class="form-control"
+                            th:placeholder="#{username.placeholder}" name="username" required autofocus>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputPassword" class="control-label" th:text="#{login.password}"></label>
+                        <input id="inputPassword" type="password" class="form-control"
+                            th:placeholder="#{password.placeholder}" name="password" required>
+                    </div>
+                    <input id="nextPage" type="hidden" th:value="${param.next}" name="next" />
+
+                    <div th:if="${message}" class="alert alert-danger mt-3" role="alert">
+                        <span th:text="${message}"></span>
+                    </div>
+
+                    <button class="btn btn-lg btn-primary btn-block mt-4" type="submit"
+                        th:text="#{login.signin}">_sign-in_</button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted mb-0">
+                        <span th:text="#{login.noaccount}">Don't have an account?</span>
+                        <a th:href="@{/register}" th:text="#{login.register}" class="text-primary">_register_</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a th:href="@{/home}" class="text-muted">
+                <small>← Back to Home</small>
+            </a>
+        </div>
     </div>
-    <div class="form-group">
-        <label for="inputPassword" class="control-label" th:text="#{login.password}"></label>
-        <input id="inputPassword" type="password" class="form-control" th:placeholder="#{password.placeholder}" name="password" required>
-    </div>
-    <input id="nextPage" type="hidden" th:value="${param.next}" name="next"/>
-    <p th:text="${message}" style="color:red;"></p>
-    <p><a th:href="@{/register}" th:text="#{login.register}"> _register_</a></p>
-    <button class="btn btn-lg btn-primary btn-block" type="submit" th:text="#{login.signin}">_sign-in_</button>
-</form>
 </body>
+
 </html>
-
-

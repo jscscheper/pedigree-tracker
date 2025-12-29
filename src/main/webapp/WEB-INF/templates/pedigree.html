@@ -1,13 +1,16 @@
 <!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
     <title>Pedigree Builder</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css" integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
-    <link href="https://code.jquery.com/ui/1.12.1/themes/cupertino/jquery-ui.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"
-          rel="stylesheet" type="text/css" media="all" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css"
+        integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
+    <link href="https://code.jquery.com/ui/1.12.1/themes/cupertino/jquery-ui.css" rel="stylesheet" type="text/css"
+        media="all" />
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet"
+        type="text/css" media="all" />
     <link rel="icon" type="image/png" th:href="@{images/favicon.png}">
     <link rel="stylesheet" th:href="@{css/general.css}">
     <link rel="stylesheet" th:href="@{css/ped.css}">
@@ -16,82 +19,132 @@
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
     <script type="text/javascript" th:src="@{js/bouwer.js}"></script>
 </head>
+
 <body>
 
-<div th:insert="template :: navbar"></div>
+    <div th:insert="template :: navbar"></div>
 
-<div class="text-center">
-    <br>
-    <br>
-    <br>
-    <h2 th:text="#{pedigree.title}"></h2>
-    <div id="title"></div>
-    <label class="btn btn-primary">
-        <input id="print" type="button" style="display: none;"/>Print
-    </label>
-    <label class="btn btn-primary">
-        <input id="save" type="button" style="display: none;"/>TXT
-    </label>
-    <label class="btn btn-primary">
-        <input id="svg_download" type="button" style="display: none;"/>SVG
-    </label>
-    <label class="btn btn-primary">
-        <input id="png_download" type="button" style="display: none;"/>PNG
-    </label>
-    <button id="popupAddButton" th:if="${param.id == null}" onclick="div_show('popupAdd')"
-            class="btn btn-primary" th:text="#{form.button.save}">_pedigree_</button>
-    <button id="popupUpdateButton" th:if="${param.id != null}" onclick="div_show('popupUpdate')"
-            class="btn btn-primary " th:text="#{form.button.update}"></button>
-    <label class="btn btn-primary">
-        <input id="fh_edit_settings" type="button" style="display: none;"/><i class="fa fa-cog" aria-hidden="true"></i>
-    </label>
-</div>
-<div class="container text-center">
-    <div id="popupAdd" th:if="${param.id == null}">
-            <div class="container">
-                <form id="addPedigree" method="post" th:action="@{/pedigree/add}">
-                    <label for="inputAddTitle" th:text="#{form.title}"> _title_</label>
-                    <input id="inputAddTitle" type="text" th:placeholder="#{title.placeholder}" name="title"/>
-                    <label for="inputAddNotes" th:text="#{form.notes}"> _notes_</label>
-                    <input id="inputAddNotes" type="text" th:placeholder="#{notes.placeholder}" name="notes"/>
-                    <input type="submit" id="add-pedigree-button"
-                           class="btn btn-primary" aria-disabled="false">
-                </form>
-                <button id="closeMenuButton" onclick="div_hide('popupAdd')" class="btn btn-primary"
-                        th:text="#{form.button.close}"></button>
+    <div class="container-fluid mt-4">
+        <div class="text-center pedigree-header">
+            <h2 th:text="#{pedigree.title}" class="mb-3"></h2>
+            <div id="title" class="font-weight-bold"></div>
+
+            <div class="btn-toolbar justify-content-center" role="toolbar" aria-label="Pedigree Controls">
+                <div class="btn-group mr-2 mb-2" role="group">
+                    <button id="popupAddButton" th:if="${param.id == null}" onclick="div_show('popupAdd')"
+                        class="btn btn-primary" type="button">
+                        <i class="fa fa-floppy-o" aria-hidden="true"></i> <span
+                            th:text="#{form.button.save}">_save_</span>
+                    </button>
+                    <button id="popupUpdateButton" th:if="${param.id != null}" onclick="div_show('popupUpdate')"
+                        class="btn btn-primary" type="button">
+                        <i class="fa fa-floppy-o" aria-hidden="true"></i> <span
+                            th:text="#{form.button.update}">_update_</span>
+                    </button>
+                </div>
+
+                <div class="btn-group mr-2 mb-2" role="group">
+                    <label class="btn btn-secondary mb-0">
+                        <input id="print" type="button" style="display: none;" /><i class="fa fa-print"
+                            aria-hidden="true"></i> Print
+                    </label>
+                    <label class="btn btn-secondary mb-0">
+                        <input id="save" type="button" style="display: none;" /><i class="fa fa-file-text-o"
+                            aria-hidden="true"></i> TXT
+                    </label>
+                    <label class="btn btn-secondary mb-0">
+                        <input id="svg_download" type="button" style="display: none;" /><i class="fa fa-download"
+                            aria-hidden="true"></i> SVG
+                    </label>
+                    <label class="btn btn-secondary mb-0">
+                        <input id="png_download" type="button" style="display: none;" /><i class="fa fa-picture-o"
+                            aria-hidden="true"></i> PNG
+                    </label>
+                </div>
+
+                <div class="btn-group mb-2" role="group">
+                    <label class="btn btn-info mb-0" title="Settings">
+                        <input id="fh_edit_settings" type="button" style="display: none;" />
+                        <i class="fa fa-cog" aria-hidden="true"></i> Settings
+                    </label>
+                </div>
             </div>
         </div>
-    </div>
-<div class="container text-center">
-    <div id="popupUpdate" th:if="${param.id != null}">
-            <div class="container">
-        <form id="updatePedigree" method="post" th:action="@{/pedigree/update}">
-            <label for="inputUpdateTitle" th:text="#{form.title}"> _title_</label>
-            <input id="inputUpdateTitle" type="text" th:placeholder="#{title.placeholder}" name="title"/>
-            <label for="inputUpdateNotes" th:text="#{form.notes}"> _notes_</label>
-            <input id="inputUpdateNotes" type="text" th:placeholder="#{notes.placeholder}" name="notes"/>
-            <input id="idPed" type="hidden" name="id" th:value="${param.id}"/>
-            <input type="submit" id="update-pedigree-button"
-                   class="btn btn-primary" aria-disabled="false">
-        </form>
-        <button id="closeMenuButton" onclick="div_hide('popupUpdate')" class="btn btn-primary"
-                th:text="#{form.button.close}"></button>
+
+        <!-- Popups -->
+        <div class="container">
+            <div id="popupAdd" th:if="${param.id == null}" class="card shadow">
+                <div class="card-body">
+                    <h4 class="card-title text-center mb-4">Save Pedigree</h4>
+                    <form id="addPedigree" method="post" th:action="@{/pedigree/add}">
+                        <div class="form-group">
+                            <label for="inputAddTitle" th:text="#{form.title}" class="font-weight-bold">_title_</label>
+                            <input id="inputAddTitle" class="form-control" type="text"
+                                th:placeholder="#{title.placeholder}" name="title" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="inputAddNotes" th:text="#{form.notes}" class="font-weight-bold">_notes_</label>
+                            <textarea id="inputAddNotes" class="form-control" th:placeholder="#{notes.placeholder}"
+                                name="notes" rows="3"></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <button type="button" onclick="div_hide('popupAdd')" class="btn btn-secondary"
+                                th:text="#{form.button.close}">Close</button>
+                            <input type="submit" id="add-pedigree-button" class="btn btn-primary px-4" value="Save"
+                                aria-disabled="false">
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="popupUpdate" th:if="${param.id != null}" class="card shadow">
+                <div class="card-body">
+                    <h4 class="card-title text-center mb-4">Update Pedigree</h4>
+                    <form id="updatePedigree" method="post" th:action="@{/pedigree/update}">
+                        <div class="form-group">
+                            <label for="inputUpdateTitle" th:text="#{form.title}"
+                                class="font-weight-bold">_title_</label>
+                            <input id="inputUpdateTitle" class="form-control" type="text"
+                                th:placeholder="#{title.placeholder}" name="title" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="inputUpdateNotes" th:text="#{form.notes}"
+                                class="font-weight-bold">_notes_</label>
+                            <textarea id="inputUpdateNotes" class="form-control" th:placeholder="#{notes.placeholder}"
+                                name="notes" rows="3"></textarea>
+                        </div>
+                        <input id="idPed" type="hidden" name="id" th:value="${param.id}" />
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <button type="button" onclick="div_hide('popupUpdate')" class="btn btn-secondary"
+                                th:text="#{form.button.close}">Close</button>
+                            <input type="submit" id="update-pedigree-button" class="btn btn-primary px-4" value="Update"
+                                aria-disabled="false">
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
+
+        <!-- Canvas Area -->
+        <div class="text-center mt-4">
+            <div id="pedigree_data"></div>
+            <div id="pedigree_edit"
+                style="display: inline-block; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+            </div>
+            <div id="node_properties"></div>
+            <div id="fh_settings"></div>
+            <div id="reset_dialog" title="Confirmation Disease Reset"></div>
+        </div>
     </div>
-<div class="text-center">
-    <div id="pedigree_data"></div>
-    <div id="pedigree_edit"></div>
-    <div id="node_properties"></div>
-    <div id="fh_settings"></div>
-    <div id="reset_dialog" title="Confirmation Disease Reset"></div>
-</div>
+
+    <div class="mb-5"></div>
+
 </body>
 <script type="text/javascript">
     function div_show(name) {
         document.getElementById(name).style.display = "block";
     }
-    function div_hide(name){
+    function div_hide(name) {
         document.getElementById(name).style.display = "none";
     }
 
@@ -108,8 +161,10 @@
         var notes = result.notes;
         sessionStorage.setItem("loadedDataset", result.jsonData);
         // Fill in previous data in form so it can be adjusted
-        document.forms['updatePedigree'].elements['inputUpdateTitle'].value = title;
-        document.forms['updatePedigree'].elements['inputUpdateNotes'].value = notes;
+        if (document.forms['updatePedigree']) {
+            document.forms['updatePedigree'].elements['inputUpdateTitle'].value = title;
+            document.forms['updatePedigree'].elements['inputUpdateNotes'].value = notes;
+        }
     }
 
     if (pedID !== null && pedID !== undefined) {
@@ -117,7 +172,7 @@
         var load_url = "/pedigree/load";
         $.getJSON({
             url: load_url,
-            data: {PedID: pedID},
+            data: { PedID: pedID },
             success: function (result) {
                 processJson(result);
                 $.holdReady(false);
@@ -137,13 +192,13 @@
 
 
     var DEFAULT_DISEASES = [
-        {'type': 'Cystic fibrosis', 'colour': '#F68F35'}
+        { 'type': 'Cystic fibrosis', 'colour': '#F68F35' }
     ];
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var parent_width = $('#pedigree_edit').parent().width();
-        var margin = ($(window).width()-parent_width > 10 ? 100 : 30);
-        var svg_width = (parent_width > 750 ? (parent_width*8/12 - margin) : parent_width- margin);
+        var margin = ($(window).width() - parent_width > 10 ? 100 : 30);
+        var svg_width = (parent_width > 750 ? (parent_width * 8 / 12 - margin) : parent_width - margin);
         var loaded_dataset = sessionStorage.getItem("loadedDataset");
 
         var opts = {
@@ -168,25 +223,25 @@
         }
 
         var dis = localStorage.getItem('diseases');
-        if(dis !== undefined && dis !== null){
+        if (dis !== undefined && dis !== null) {
             opts.diseases = JSON.parse(dis);
         }
 
         opts = ptree.build(opts);
 
         <!-- edit disease configuration -->
-        $('#fh_edit_settings').on( "click", function() {
+        $('#fh_edit_settings').on("click", function () {
             $('#fh_settings').dialog({
                 autoOpen: false,
                 title: "Disease Configuration",
                 buttons: [
                     {
                         text: "RESET",
-                        click: function() {
+                        click: function () {
                             $("#reset_dialog").dialog({
                                 modal: true,
                                 buttons: {
-                                    Yes: function() {
+                                    Yes: function () {
                                         newdataset = ptree.copy_dataset(pedcache.current(opts));
                                         opts.dataset = newdataset;
                                         opts.diseases = $.extend(true, [], DEFAULT_DISEASES);
@@ -195,7 +250,7 @@
                                         localStorage.setItem('diseases', JSON.stringify(opts.diseases));
                                         $(this).dialog("close");
                                     },
-                                    No: function() {
+                                    No: function () {
                                         $(this).dialog("close");
                                     }
                                 }
@@ -204,32 +259,33 @@
                     },
                     {
                         text: "OK",
-                        click: function() {
-                            $( this ).dialog( "close" );
+                        click: function () {
+                            $(this).dialog("close");
                             newdataset = ptree.copy_dataset(pedcache.current(opts));
                             opts.dataset = newdataset;
                             ptree.rebuild(opts);
                         }
                     }
                 ],
-                width: ($(window).width() > 400 ? 450 : $(window).width()- 30)
+                width: ($(window).width() > 400 ? 550 : $(window).width() - 30) // Increased width for better layout
             });
             var html_dis =
-                '<br><div class="row">'+
-                '<div class="col-md-4 text-right">'+
-                '<label for="dis_name">Add Disease:</label>' +
+                '<br><div class="container-fluid">' +
+                '<div class="row align-items-center mb-3">' +
+                '<div class="col-md-4 text-right">' +
+                '<label for="dis_name" class="mb-0 font-weight-bold">Add Disease:</label>' +
                 '</div>' +
-                '<div class="col-md-6">'+
+                '<div class="col-md-6">' +
                 '<select id="dis_name" class="form-control">' +
                 'Choose a disorder' +
                 '</select>' +
                 '</div>' +
-                '<div class="col-md-2">'+
-                '<label class="btn btn-default btn-file">' +
+                '<div class="col-md-2">' +
+                '<label class="btn btn-success btn-sm mb-0">' +
                 '<input id="add_disease" type="button" style="display: none;"/><i class="fa fa-plus" aria-hidden="true"></i>' +
                 '</label>' +
                 '</div>' +
-                '</div><br><div id="disease_table"></div>';
+                '</div><div id="disease_table" class="table-responsive"></div></div>';
 
             function validTextColour(stringToTest) {
                 //Alter the following conditions according to your need.
@@ -249,31 +305,31 @@
             }
 
             function update_diseases() {
-                var tab = "<table class='table table-condensed table-striped table-bordered'>" +
-                    "<thead><tr><th>Disease</th><th>Colour</th><th></th></tr></thead>";
-                $.each(opts.diseases, function(k, v) {
-                    var disease_colour = '&thinsp;<span style="padding-left:5px;background:'+opts.diseases[k].colour+'"></span>';
+                var tab = "<table class='table table-hover table-bordered'>" +
+                    "<thead><tr class='bg-light'><th>Disease</th><th>Colour</th><th>Action</th></tr></thead><tbody>";
+                $.each(opts.diseases, function (k, v) {
+                    var disease_colour = '&thinsp;<span style="display:inline-block; width:15px; height:15px; border-radius:3px; vertical-align:middle; background:' + opts.diseases[k].colour + '"></span>';
                     tab += "<tr>" +
-                        "<td style='text-align:right'>"+capitaliseFirstLetter(v.type.replace(/_/g , " "))+
-                        disease_colour+"&nbsp;</td>" +
-                        "<td>" +
-                        "<input type='text' class='form-control' id='disease_colour-"+v.type+"' value='" + opts.diseases[k].colour + "'>" +
+                        "<td class='align-middle'>" + capitaliseFirstLetter(v.type.replace(/_/g, " ")) +
+                        " " + disease_colour + "</td>" +
+                        "<td class='align-middle'>" +
+                        "<input type='text' class='form-control form-control-sm' id='disease_colour-" + v.type + "' value='" + opts.diseases[k].colour + "'>" +
                         "</td>" +
-                        "<td>" +
-                        "<label class='btn btn-default btn-sm'>" +
-                        "<input id='delete_disease-"+v.type+"' type='button' style='display: none;'/>" +
-                        "<i class='fa fa-times' aria-hidden='true' style='color:#8B0000'></i>" +
+                        "<td class='text-center align-middle'>" +
+                        "<label class='btn btn-danger btn-sm mb-0' title='Remove'>" +
+                        "<input id='delete_disease-" + v.type + "' type='button' style='display: none;'/>" +
+                        "<i class='fa fa-times' aria-hidden='true'></i>" +
                         "</label>" +
                         "</td>" +
                         "</tr>";
                 });
-                tab += "</table>";
+                tab += "</tbody></table>";
                 $('#disease_table').html(tab);
 
-                $("input[id^='delete_disease-']").on( "click", function() {
+                $("input[id^='delete_disease-']").on("click", function () {
                     var this_disease = $(this).attr('id').replace('delete_disease-', '');
                     var new_diseases = $.extend(true, [], opts.diseases);
-                    new_diseases = new_diseases.filter(function(el) {
+                    new_diseases = new_diseases.filter(function (el) {
                         return el.type !== this_disease;
                     });
                     opts.diseases = new_diseases;
@@ -281,19 +337,19 @@
                     update_diseases();
                 });
 
-                $('input[id^="disease_colour-"]').on('keypress mouseleave', function(e) {
+                $('input[id^="disease_colour-"]').on('keypress mouseleave', function (e) {
                     var code = (e.keyCode ? e.keyCode : e.which);
                     if (code == 13 || code == 0) {
                         var this_disease = $(this).attr('id').replace('disease_colour-', '');
                         var this_colour = $(this).val();
                         // test if valid colour string or hex
-                        if(!validTextColour(this_colour) && !/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(this_colour)){
+                        if (!validTextColour(this_colour) && !/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(this_colour)) {
                             console.error('Invalid colour!', this_colour);
                             return;
                         }
                         var new_diseases = $.extend(true, [], opts.diseases);
-                        $.each(new_diseases, function(index, value) {
-                            if(value.type == this_disease) {
+                        $.each(new_diseases, function (index, value) {
+                            if (value.type == this_disease) {
                                 value.colour = this_colour;
                             }
                         });
@@ -307,7 +363,7 @@
             $('#fh_settings').html(html_dis);
 
             var select = document.getElementById("dis_name");
-            for(var i = 0; i < acceptedDiseasesList.length; i++) {
+            for (var i = 0; i < acceptedDiseasesList.length; i++) {
                 var opt = acceptedDiseasesList[i];
                 var element = document.createElement("option");
                 element.textContent = opt;
@@ -318,9 +374,9 @@
             update_diseases();
             $('#fh_settings').dialog('open');
 
-            $('#add_disease').on( "click", function() {
+            $('#add_disease').on("click", function () {
                 var new_diseases = $.extend(true, [], opts.diseases);
-                new_diseases.push({'type': $('#dis_name').val().replace(/\s/g, "_"), 'colour': 'red'});
+                new_diseases.push({ 'type': $('#dis_name').val().replace(/\s/g, "_"), 'colour': 'red' });
                 opts.diseases = new_diseases;
                 localStorage.setItem('diseases', JSON.stringify(opts.diseases));
                 update_diseases();
@@ -328,4 +384,5 @@
         });
     });
 </script>
+
 </html>

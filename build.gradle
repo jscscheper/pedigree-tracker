@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'war'
     id 'idea'
+    id 'org.gretty' version '3.1.1'
 }
 
 group 'nl.bioinf.pedigreetracker'
@@ -11,25 +12,21 @@ repositories {
     mavenCentral()
 }
 
-dependencies {
-    // Servlets
-    implementation 'javax.servlet:javax.servlet-api:3.1.0'
-    // Thymeleaf
-    implementation 'org.thymeleaf:thymeleaf:3.0.11.RELEASE'
-    // MySQL
-    implementation 'mysql:mysql-connector-java:8.0.21'
-    // JUnit5
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
-    // .my.cnf
-    compile files('C:/Users/Dennis/Desktop/Libs/DButils-1.0.2.jar')
-    // JSON
-    implementation 'com.google.code.gson:gson:2.8.6'
-    implementation 'org.json:json:20171018'
+gretty {
+    servletContainer = 'tomcat9'
+    contextPath = '/'
+    httpPort = 8080
+}
 
-    compile 'com.fasterxml.jackson.core:jackson-databind:2.2.1'
-    // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
-    compile group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.0.1'
+dependencies {
+    implementation 'javax.servlet:javax.servlet-api:4.0.1'
+    implementation 'org.thymeleaf:thymeleaf:3.0.15.RELEASE'
+    implementation 'mysql:mysql-connector-java:8.0.33'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'org.json:json:20231013'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
 }
 
 test {

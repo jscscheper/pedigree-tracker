@@ -1,90 +1,92 @@
 <!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <title>_TITLE_</title>
 </head>
-<body>
-<!-- Navbar -->
-<nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary" th:fragment="navbar">
-    <div class="container">
-        <a class="navbar-brand" th:href="@{/home}" th:text="#{pedigree.title}">_pedigree_title_</a>
-        <button class="navbar-toggler navbar-toggler-right" type="button"
-                data-toggle="collapse" data-target="#navbarResponsive"
-                aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/home}" th:text="#{home.navcap}"></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/home#about}" th:text="#{about.navcap}"></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/home#contact}" th:text="#{contact.navcap}"></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/pedigree}" th:text="#{dropdown.pedigree}"></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/pedigree/data-upload}" th:text="#{dropdown.upload}"></a>
-                </li>
-                <li class="nav-item" th:if="${session.user} == null">
-                    <a class="nav-link" th:href="@{/register}" th:text="#{register.navcap}"></a>
-                <li class="nav-item" th:if="${session.user} == null">
-                    <a class="nav-link" th:href="@{/login}" th:text="#{login.navcap}"></a>
-                </li>
-                <li class="nav-item" th:if="${session.user} != null">
-                    <a class="nav-link" th:href="@{/profile}" th:text="${session.user.userName}"></a>
-                </li>
-                <li class="nav-item" th:if="${session.user} != null">
-                    <form th:action="@{/logout}" method="post" class="nav-link">
-                        <button class="astext" th:text="#{logout.navcap}"></button>
-                    </form>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
 
-<!-- Footer -->
-<footer class="py-5 bg-primary" th:fragment="footer">
-    <div class="container text-center text-md-left mt-5">
-        <div class="row mt-3">
-            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-                <h6 class="text-uppercase font-weight-bold" th:text="#{footer.title}"></h6>
-                <hr class="mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
-                <p class="text-white" th:text="#{footer.subtext}"></p>
-            </div>
-            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-9 mb-4">
-                <h6 class="text-uppercase font-weight-bold" th:text="#{footer.links}"></h6>
-                <hr class="mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
-                <p>
-                    <a class="text-white" th:href="@{/pedigree}" th:text="#{footer.pedigree}"></a>
-                </p>
-                <p>
-                    <a class="text-white" th:href="@{/pedigree/data-upload}" th:text="#{footer.upload}"></a>
-                </p>
-                <p>
-                    <a  class="text-white"th:href="@{/home#contact}" th:text="#{footer.contact}"></a>
-                </p>
-                <p>
-                    <a class="text-white" th:href="@{/home#about}" th:text="#{footer.about}"></a>
-                </p>
-            </div>
-            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
-                <h6 class="text-uppercase font-weight-bold" th:text="#{footer.info}"></h6>
-                <hr class="mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
-                <p class="text-white"> Dennis Scheper - d.j.scheper@st.hanze.nl</p>
-                <p class="text-white"> Martijn van der Werff - m.w.van.der.werff@st.hanze.nl</p>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary" th:fragment="navbar">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/home}" th:text="#{pedigree.title}">_pedigree_title_</a>
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
+                data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/home}" th:text="#{home.navcap}"></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/home#about}" th:text="#{about.navcap}"></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/home#contact}" th:text="#{contact.navcap}"></a>
+                    </li>
+                    <li class="nav-item" th:if="${session.user} != null">
+                        <a class="nav-link" th:href="@{/pedigree}" th:text="#{dropdown.pedigree}"></a>
+                    </li>
+                    <li class="nav-item" th:if="${session.user} != null">
+                        <a class="nav-link" th:href="@{/pedigree/data-upload}" th:text="#{dropdown.upload}"></a>
+                    </li>
+                    <li class="nav-item" th:if="${session.user} == null">
+                        <a class="nav-link" th:href="@{/register}" th:text="#{register.navcap}"></a>
+                    </li>
+                    <li class="nav-item" th:if="${session.user} == null">
+                        <a class="nav-link" th:href="@{/login}" th:text="#{login.navcap}"></a>
+                    </li>
+                    <li class="nav-item" th:if="${session.user} != null">
+                        <a class="nav-link" th:href="@{/profile}" th:text="${session.user.userName}"></a>
+                    </li>
+                    <li class="nav-item" th:if="${session.user} != null">
+                        <form th:action="@{/logout}" method="post" class="nav-link">
+                            <button class="astext" th:text="#{logout.navcap}"></button>
+                        </form>
+                    </li>
+                </ul>
             </div>
         </div>
-    </div>
-    <div class="container">
-        <p class="m-0 text-center text-white">Copyright &copy; Pedigree Tracker, 2021</p>
-    </div>
-</footer>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-primary" th:fragment="footer">
+        <div class="container text-center text-md-left mt-5">
+            <div class="row mt-3">
+                <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                    <h6 class="text-uppercase font-weight-bold" th:text="#{footer.title}"></h6>
+                    <hr class="mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
+                    <p class="text-white" th:text="#{footer.subtext}"></p>
+                </div>
+                <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-9 mb-4">
+                    <h6 class="text-uppercase font-weight-bold" th:text="#{footer.links}"></h6>
+                    <hr class="mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
+                    <p>
+                        <a class="text-white" th:href="@{/pedigree}" th:text="#{footer.pedigree}"></a>
+                    </p>
+                    <p>
+                        <a class="text-white" th:href="@{/pedigree/data-upload}" th:text="#{footer.upload}"></a>
+                    </p>
+                    <p>
+                        <a class="text-white" th:href="@{/home#contact}" th:text="#{footer.contact}"></a>
+                    </p>
+                    <p>
+                        <a class="text-white" th:href="@{/home#about}" th:text="#{footer.about}"></a>
+                    </p>
+                </div>
+                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                    <h6 class="text-uppercase font-weight-bold" th:text="#{footer.info}"></h6>
+                    <hr class="mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
+                    <p class="text-white"> Jamie Scheper - j.s.c.scheper@st.hanze.nl</p>
+                    <p class="text-white"> Martijn van der Werff - m.w.van.der.werff@st.hanze.nl</p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <p class="m-0 text-center text-white">Copyright &copy; Pedigree Tracker, 2021</p>
+        </div>
+    </footer>
 </body>
+
 </html>

@@ -1,43 +1,75 @@
 <!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
     <title>Register</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css" integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css"
+        integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
     <link rel="icon" type="image/png" th:href="@{images/favicon.png}">
     <link th:href="@{css/login.css}" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 </head>
-<body class="text-center">
-<form class="form-signin" action="register" method="POST">
-    <h1 class="h3 mb-3 font-weight-normal" th:text="#{register.title}">_title_</h1>
-    <a th:href="@{/home}">
-        <img class="img mb-4" th:src="@{images/favicon.png}" width="72" height="72">
-    </a>
-    <div class="form-group">
-        <label for="inputUsername" class="control-label" th:text="#{register.username}"></label>
-        <input id="inputUsername" type="text" class="form-control" th:placeholder="#{username.placeholder}"
-            name="username" required autofocus>
+
+<body>
+    <div class="login-container">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <a th:href="@{/home}">
+                        <img class="img mb-3" th:src="@{images/favicon.png}" width="72" height="72" alt="Logo">
+                    </a>
+                    <h1 class="h3 font-weight-normal" th:text="#{register.title}">_title_</h1>
+                </div>
+
+                <form action="register" method="POST">
+                    <div class="form-group">
+                        <label for="inputUsername" class="control-label" th:text="#{register.username}"></label>
+                        <input id="inputUsername" type="text" class="form-control"
+                            th:placeholder="#{username.placeholder}" name="username" required autofocus>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputEmail" class="control-label" th:text="#{register.email}"></label>
+                        <input id="inputEmail" type="email" class="form-control" th:placeholder="#{email.placeholder}"
+                            name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputPassword" class="control-label" th:text="#{register.password}"></label>
+                        <input id="inputPassword" type="password" class="form-control"
+                            th:placeholder="#{password.placeholder}" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputPasswordConfirmation" class="control-label"
+                            th:text="#{register.confirm}"></label>
+                        <input id="inputPasswordConfirmation" type="password" class="form-control"
+                            th:placeholder="#{confirm.placeholder}" name="passwordConfirm" required>
+                    </div>
+
+                    <div th:if="${message}" class="alert alert-danger mt-3" role="alert">
+                        <span th:text="${message}"></span>
+                    </div>
+
+                    <button class="btn btn-lg btn-primary btn-block mt-4" type="submit"
+                        th:text="#{register.submit}">_submit_</button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted mb-0">
+                        Already have an account?
+                        <a th:href="@{/login}" class="text-primary">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a th:href="@{/home}" class="text-muted">
+                <small>← Back to Home</small>
+            </a>
+        </div>
     </div>
-    <div class="form-group">
-        <label for="inputEmail" class="control-label" th:text="#{register.email}"></label>
-        <input id="inputEmail" type="email" class="form-control" th:placeholder="#{email.placeholder}" name="email" required>
-    </div>
-    <div class="form-group">
-        <label for="inputPassword" class="control-label" th:text="#{register.password}"></label>
-        <input id="inputPassword" type="password" class="form-control" th:placeholder="#{password.placeholder}" name="password" required>
-    </div>
-    <div class="form-group">
-        <label for="inputPasswordConfirmation" class="control-label" th:text="#{register.confirm}"></label>
-        <input id="inputPasswordConfirmation" type="password" class="form-control"
-               th:placeholder="#{confirm.placeholder}" name="passwordConfirm" required>
-    </div>
-    <button class="btn btn-lg btn-primary btn-block" type="submit" th:text="#{register.submit}">_submit_</button>
-</form>
-<div id="formFooter">
-    <p id="error" th:text="${message}">_message_</p>
-</div>
 </body>
+
 </html>

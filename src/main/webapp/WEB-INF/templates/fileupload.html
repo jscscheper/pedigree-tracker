@@ -1,9 +1,11 @@
 <!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css" integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/minty/bootstrap.min.css"
+        integrity="sha384-H4X+4tKc7b8s4GoMrylmy2ssQYpDHoqzPa9aKXbDwPoPUA3Ra8PA5dGzijN+ePnH" crossorigin="anonymous">
     <link rel="stylesheet" th:href="@{css/general.css}">
     <link rel="stylesheet" th:href="@{css/file.css}">
     <link rel="icon" type="image/png" th:href="@{images/favicon.png}">
@@ -11,37 +13,75 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <title>Upload your file</title>
 </head>
+
 <body>
-<div th:insert="template :: navbar"></div>
+    <div th:insert="template :: navbar"></div>
 
-<div class="container text-center">
-    <br>
-    <br>
-    <br>
-    <h1 th:text="#{file.head}"></h1>
-    <hr>
-    <form id="upload-form" class="upload-data" method="post" enctype="multipart/form-data" th:action="@{/pedigree/data-upload}">
-        <div class="form-group">
-            <b><p id="fileTitle" th:text="#{file.title}"></p></b>
-            <label><input type="text" id="title_pedigree" name="title" th:placeholder="#{title.placeholder}"/></label>
-        </div>
-        <div class="form-group">
-            <b><p id="fileNotes" th:text="#{file.notes}"></p></b>
-            <label><input type="textarea" id="notes_pedigree" th:placeholder="#{notes.placeholder}" name="notes"/></label>
-        </div>
-        <hr>
-        <div class="form-group mt-3">
-            <label><input type="file" id="file-input" accept=".txt" name="fileData"/></label>
-        </div>
-        <hr>
-        <button id="file-submit" type="submit" class="btn btn-primary" th:text="#{file.upload}">_submit_</button>
-    </form>
-</div>
-<div class="container text-center">
-    </br>
-    <p th:text="${message}" style="color:darkred;"></p>
-</div>
+    <div class="container mt-5 pt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0" th:text="#{file.head}">Upload File</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="upload-form" class="upload-data" method="post" enctype="multipart/form-data"
+                            th:action="@{/pedigree/data-upload}">
 
-<div th:insert="template :: footer"></div>
+                            <div class="form-group">
+                                <label for="title_pedigree" class="font-weight-bold"
+                                    th:text="#{file.title}">Title</label>
+                                <input type="text" id="title_pedigree" name="title" class="form-control"
+                                    th:placeholder="#{title.placeholder}">
+                                <small class="form-text text-muted">Give your pedigree a descriptive name</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes_pedigree" class="font-weight-bold"
+                                    th:text="#{file.notes}">Notes</label>
+                                <textarea id="notes_pedigree" name="notes" class="form-control" rows="3"
+                                    th:placeholder="#{notes.placeholder}"></textarea>
+                                <small class="form-text text-muted">Optional notes about this pedigree</small>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <div class="form-group">
+                                <label class="font-weight-bold">Select File</label>
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="file-input" accept=".txt"
+                                        name="fileData">
+                                    <label class="custom-file-label" for="file-input">Choose .txt file...</label>
+                                </div>
+                                <small class="form-text text-muted">Only .txt files are accepted</small>
+                            </div>
+
+                            <div th:if="${message}" class="alert alert-danger mt-3" role="alert">
+                                <span th:text="${message}"></span>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <button id="file-submit" type="submit" class="btn btn-primary btn-lg px-5"
+                                    th:text="#{file.upload}">_submit_</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5"></div>
+    <div th:insert="template :: footer"></div>
+
+    <script>
+        // Update file input label with selected filename
+        document.getElementById('file-input').addEventListener('change', function (e) {
+            var fileName = e.target.files[0] ? e.target.files[0].name : 'Choose .txt file...';
+            var label = document.querySelector('.custom-file-label');
+            label.textContent = fileName;
+        });
+    </script>
 </body>
+
 </html>

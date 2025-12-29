@@ -1,20 +1,139 @@
-.disabled{color:grey}.addparents,.addpartner,.delete,.popup_selection,.settings{cursor:pointer}.addchild,.addsibling{cursor:default}svg{overflow:hidden}
-
-#popupAdd {
-    width:50%;
-    height:50%;
-    opacity:.95;
-    top:0;
-    left:0;
-    display:none;
-    overflow:auto
+.disabled {
+    color: grey
 }
+
+.addparents,
+.addpartner,
+.delete,
+.popup_selection,
+.settings {
+    cursor: pointer
+}
+
+.addchild,
+.addsibling {
+    cursor: default
+}
+
+svg {
+    overflow: hidden
+}
+
+/* Fix for fixed navbar overlapping content */
+body {
+    padding-top: 100px;
+}
+
+/* Button toolbar styling */
+.btn-toolbar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.btn-toolbar .btn {
+    margin: 0.25rem;
+}
+
+/* Popup form styling */
+#popupAdd,
 #popupUpdate {
-    width: 50%;
-    height: 50%;
-    opacity: .95;
-    top: 0;
-    left: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.15);
+    padding: 1.5rem;
+    margin: 1rem auto;
+    max-width: 500px;
     display: none;
-    overflow: auto
+    /* Ensure popups appear above everything else */
+    position: relative;
+    z-index: 1000;
+}
+
+#popupAdd .container,
+#popupUpdate .container {
+    padding: 0;
+}
+
+#popupAdd form,
+#popupUpdate form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#popupAdd label,
+#popupUpdate label {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+#popupAdd input[type="text"],
+#popupUpdate input[type="text"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#popupAdd input[type="text"]:focus,
+#popupUpdate input[type="text"]:focus {
+    border-color: #78c2ad;
+    box-shadow: 0 0 0 0.2rem rgba(120, 194, 173, 0.25);
+    outline: none;
+}
+
+#popupAdd .btn,
+#popupUpdate .btn {
+    margin-top: 0.5rem;
+}
+
+#popupAdd #closeMenuButton,
+#popupUpdate #closeMenuButton {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    margin-top: 0.5rem;
+}
+
+#popupAdd #closeMenuButton:hover,
+#popupUpdate #closeMenuButton:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* Title display */
+#title {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+/* Pedigree page header spacing */
+.pedigree-header {
+    padding-top: 1rem;
+}
+
+/* Make all buttons in the toolbar same size */
+.text-center>.btn,
+.text-center>label.btn {
+    min-width: 60px;
+    margin: 0.25rem;
+}
+
+/* Settings dialog improvements */
+#fh_settings {
+    font-size: 0.95rem;
+}
+
+#fh_settings .table {
+    margin-top: 1rem;
+}
+
+#fh_settings select.form-control {
+    padding: 0.5rem;
 }

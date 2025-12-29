@@ -1,5 +1,64 @@
-h1 {
-    font-size: 20px;
-    margin-top: 24px;
-    margin-bottom: 24px;
+/* File upload page styles */
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.form-control {
+    border-radius: 5px;
+    padding: 12px 15px;
+}
+
+.form-control:focus {
+    border-color: #78c2ad;
+    box-shadow: 0 0 0 0.2rem rgba(120, 194, 173, 0.25);
+}
+
+.custom-file-label {
+    padding: 12px 15px;
+    border-radius: 5px;
+}
+
+.custom-file-label::after {
+    padding: 12px 20px;
+    background-color: #78c2ad;
+    color: white;
+    border-radius: 0 5px 5px 0;
+}
+
+.custom-file-input:focus~.custom-file-label {
+    border-color: #78c2ad;
+    box-shadow: 0 0 0 0.2rem rgba(120, 194, 173, 0.25);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(120, 194, 173, 0.4);
+}
+
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.form-text {
+    font-size: 0.85rem;
 }

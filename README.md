@@ -1,8 +1,15 @@
 # Pedigree Tracker Web Application
 
-This tool is developed by Dennis Scheper and Martijn van der Werff.
+![Java](https://img.shields.io/badge/Java-11-orange?logo=openjdk)
+![Gradle](https://img.shields.io/badge/Gradle-6.7-02303A?logo=gradle)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.0-green)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql)
+![License](https://img.shields.io/badge/License-GPL--3-blue)
 
----
+This tool is developed by Jamie Scheper and Martijn van der Werff.
+
+--- 
+
 This tool can be used to build pedigrees. Some nodes depict, depending on which disease a user chose from a predefined list, a probability reflecting on the chance that an individual might contract a given disease. Probability calculations are based on the detection of a diseased individual and will be calculated for the entire offspring, if not infected already. The pedigree tool is an adjusted version of pedigreejs, an interactive graphical pedigree builder written in JavaScript.
 
 ## Deploying
@@ -100,7 +107,7 @@ If every step was followed successfully, you still need to register for an accou
 The included license covers the code in this repository. See `License`.
 
 ## Support
-If any issue or question remains, please contact us at [d.j.scheper@st.hanze.nl](mailto:d.j.scheper@st.hanze.nl) or [m.w.van.der.werff@st.hanze.nl](mailto:m.w.van.der.werff@st.hanze.nl)
+If any issue or question remains, please contact us at [j.c.s.scheper@st.hanze.nl](mailto:j.c.s.scheper@st.hanze.nl) or [m.w.van.der.werff@st.hanze.nl](mailto:m.w.van.der.werff@st.hanze.nl)
 
 [clone]: https://djscheper@bitbucket.org/djscheper/thema10.git
 [download]: https://bitbucket.org/djscheper/thema10/src/master/
