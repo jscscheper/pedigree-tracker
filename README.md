@@ -8,9 +8,35 @@
 
 This tool is developed by Jamie Scheper and Martijn van der Werff.
 
---- 
+---
 
-This tool can be used to build pedigrees. Some nodes depict, depending on which disease a user chose from a predefined list, a probability reflecting on the chance that an individual might contract a given disease. Probability calculations are based on the detection of a diseased individual and will be calculated for the entire offspring, if not infected already. The pedigree tool is an adjusted version of pedigreejs, an interactive graphical pedigree builder written in JavaScript.
+A web-based tool for building and visualizing pedigrees with disease probability calculations. Based on the detection of a diseased individual, the tool calculates inheritance probabilities for the entire offspring. Built on [pedigreejs](https://github.com/tcarver/PedigreJS), an interactive graphical pedigree builder.
+
+## Features
+
+- Interactive pedigree builder - Create and edit family pedigrees with an intuitive graphical interface
+- Disease probability calculation - Automatically calculate inheritance probabilities based on detected diseased individuals
+- User account system - Register and save multiple pedigrees
+- Data persistence - Pedigrees stored in MySQL database
+- Export capabilities - Save and share pedigree visualizations
+
+## Project structure
+
+```
+pedigree-builder/
+├── src/
+│   ├── main/
+│   │   ├── java/nl/bioinf/     # Java backend (servlets, models, controllers)
+│   │   ├── resources/          # SQL scripts and configuration
+│   │   └── webapp/             # Frontend assets
+│   │       ├── WEB-INF/        # Thymeleaf templates and web config
+│   │       ├── css/            # Stylesheets
+│   │       ├── js/             # JavaScript (pedigreejs)
+│   │       └── data/           # Disease data files
+│   └── test/                   # Unit tests
+├── build.gradle                # Gradle build configuration
+└── README.md
+```
 
 ## Deploying
 To deploy the app, please follow the steps stated below.
@@ -57,21 +83,14 @@ A general data-binding library for JSON formats. JSON libraries are nonstandardi
 
 Gradle makes it quite easy to install new dependencies; this can be achieved by defining them in a `build.gradle` file. It can be done as follows.
 
-```java
+```groovy
 dependencies {
-  // Servlets
-  implementation 'javax.servlet:javax.servlet-api:3.1.0'
-  // Thymeleaf
-  implementation 'org.thymeleaf:thymeleaf:3.0.11.RELEASE'
-  // MySQL
-  implementation 'mysql:mysql-connector-java:8.0.21'
-  // DButils (local)
-  compile files('<path-to-your-cnf-file/DButils-1.0.2.jar>')
-  // JSON-related
-  implementation 'com.google.code.gson:gson:2.8.6'
-  implementation 'org.json:json:20171018'
-  // Jackson Databind
-  compile group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.2.1'
+    implementation 'javax.servlet:javax.servlet-api:4.0.1'
+    implementation 'org.thymeleaf:thymeleaf:3.0.15.RELEASE'
+    implementation 'mysql:mysql-connector-java:8.0.33'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'org.json:json:20231013'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
 }
 ```
 
@@ -109,8 +128,8 @@ The included license covers the code in this repository. See `License`.
 ## Support
 If any issue or question remains, please contact us at [j.c.s.scheper@st.hanze.nl](mailto:j.c.s.scheper@st.hanze.nl) or [m.w.van.der.werff@st.hanze.nl](mailto:m.w.van.der.werff@st.hanze.nl)
 
-[clone]: https://djscheper@bitbucket.org/djscheper/thema10.git
-[download]: https://bitbucket.org/djscheper/thema10/src/master/
+[clone]: https://github.com/jscscheper/pedigree-builder.git
+[download]: https://github.com/jscscheper/pedigree-builder/archive/refs/heads/main.zip
 [gradle]: https://gradle.org/
 [installing]: https://gradle.org/install/
 [servlet]: https://mvnrepository.com/artifact/javax.servlet/javax.servlet-api
